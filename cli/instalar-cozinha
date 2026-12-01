@@ -1,0 +1,90 @@
+#!/usr/bin/env python3
+"""Liga as skills da cozinha (kitchen/skills/*) em ~/.claude/skills, como links simbólicos.
+
+Uso:
+    cli/instalar-cozinha [--verificar] [--substituir]
+
+- Cria o link para cada skill que ainda não está instalada.
+- Remove links que apontam para skills apagadas da cozinha.
+- Não mexe numa pasta ou link com o mesmo nome que não seja da cozinha, a menos que receba
+  --substituir: aí a pasta antiga vai para ~/.claude/skills/.trash/<nome>-<data> (nada é apagado).
+- --verificar: só mostra o que faria; sai com 1 se algo estiver fora do lugar.
+- No fim, mostra os plugins que a cozinha usa (pstack e skills do Matt Pocock).
+
+CLAUDE_SKILLS_DIR troca a pasta de destino (usado nos testes).
+"""
+import os
+import shutil
+import sys
+import time
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _comum import RAIZ, hash_pasta  # noqa: E402
+
+PLUGINS = """
+Plugins da cozinha (instale uma vez por máquina, dentro do Claude Code):
+  /plugin marketplace add cursor/plugins
+  /plugin install pstack@cursor-plugins
+  skills do Matt Pocock (grilling, to-issues, to-prd, domain-modeling): https://github.com/mattpocock/skills
+"""
+
+
+def main() -> int:
+    verificar = "--verificar" in sys.argv
+    substituir = "--substituir" in sys.argv
+    origem = RAIZ / "skills"
+    destino = Path(os.environ.get("CLAUDE_SKILLS_DIR", Path.home() / ".claude" / "skills"))
+    skills = sorted(p for p in origem.iterdir() if (p / "SKILL.md").is_file())
+    acoes, avisos = [], []
+
+    for skill in skills:
+        alvo = destino / skill.name
+        if alvo.is_symlink() and Path(os.readlink(alvo)).resolve() == skill.resolve():
+            continue
+        if not alvo.exists() and not alvo.is_symlink():
+            acoes.append(("ligar", skill, alvo))
+            continue
+        tipo = "link para outro lugar" if alvo.is_symlink() else "pasta"
+        igual = alvo.is_dir() and hash_pasta(alvo) == hash_pasta(skill)
+        if substituir:
+            acoes.append(("substituir", skill, alvo))
+        else:
+            avisos.append(f"{skill.name}: já existe uma {tipo} {'idêntica' if igual else 'DIFERENTE'} em {alvo}; "
+                          f"rode com --substituir para trocar pelo link da cozinha")
+
+    if destino.is_dir():
+        for item in destino.iterdir():
+            if item.is_symlink():
+                # realpath normaliza "..", links no caminho e funciona com destino inexistente
+                apontado = Path(os.path.realpath(item.parent / os.readlink(item)))
+                if str(apontado).startswith(str(origem.resolve()) + os.sep) and not apontado.exists():
+                    acoes.append(("remover link quebrado", None, item))
+
+    for verbo, skill, alvo in acoes:
+        print(f"{'faria: ' if verificar else ''}{verbo} {alvo}" + (f" -> {skill}" if skill else ""))
+    for a in avisos:
+        print("AVISO:", a)
+    if not acoes and not avisos:
+        print(f"em dia: {len(skills)} skill(s) da cozinha ligadas em {destino}")
+
+    if not verificar:
+        destino.mkdir(parents=True, exist_ok=True)
+        for verbo, skill, alvo in acoes:
+            if verbo == "remover link quebrado":
+                alvo.unlink()
+                continue
+            if verbo == "substituir":
+                lixeira = destino / ".trash"
+                lixeira.mkdir(exist_ok=True)
+                shutil.move(str(alvo), str(lixeira / f"{alvo.name}-{time.strftime('%Y%m%d-%H%M%S')}"))
+            alvo.symlink_to(skill)
+
+    print(PLUGINS)
+    if verificar:
+        return 1 if (acoes or avisos) else 0
+    return 1 if avisos else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

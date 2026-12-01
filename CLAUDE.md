@@ -1,0 +1,29 @@
+# kitchen
+
+Repositório da minha cozinha: o fluxo de desenvolvimento com agentes que vale para todos os projetos.
+
+- Responda e escreva em português do Brasil.
+- Decisões já tomadas estão em `docs/decisoes.md`. Não as reabra; se algo parecer errado, pergunte.
+  Decisão nova entra lá numa rodada datada; ideia para depois entra no Backlog.
+- Este repositório vai ser público: nunca coloque aqui dado, segredo ou código de projeto de
+  cliente nem do Blotit.
+
+## Onde cada coisa mora
+
+| Pasta | Conteúdo | Instalação |
+|---|---|---|
+| `skills/` | Skills da cozinha (como trabalhar) | Globais: `cli/instalar-cozinha` liga cada uma em `~/.claude/skills` |
+| `dominios/` | Skills de domínio (o que saber sobre uma área) | Por projeto: `cli/sincronizar-dominios` lê o `cozinha.yaml` do projeto |
+| `agentes/` | Definição de cada papel da brigada | Brief dos agentes no OpenBot ou no Claude Code |
+| `modelos/` | Modelos para um projeto novo (`cozinha.yaml`) | Copiar para a raiz do projeto |
+| `cli/` | Scripts determinísticos da cozinha | Rodar daqui |
+| `metricas/` | Registro e definição das métricas de confiança | — |
+| `docs/` | Desenho, decisões, estudos e prompts | — |
+
+## Regras para mudar a cozinha
+
+- Trabalho mecânico vai para script em `cli/` ou dentro da skill; o `SKILL.md` fica enxuto.
+- Erro que um agente repete vira regra com quem a garanta (script, lint, teste), não mais texto.
+- Skill nova de domínio: issue → aprovação do Adrian → playbook `eval` do pstack → `dominios/`.
+- Depois de mudar `docs/cozinha-estrutura.desenho.json`, regere o desenho e exporte o PNG com a
+  skill `desenho`.

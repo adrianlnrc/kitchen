@@ -1,0 +1,21 @@
+# cozinha.yaml — copie para a raiz do projeto e ajuste.
+# Lido pelo Chef (plano e escolha de skills) e por kitchen/cli/sincronizar-dominios.
+
+projeto: nome-do-projeto
+
+# Skills de domínio de kitchen/dominios/ que este projeto usa.
+# Depois de mudar a lista: kitchen/cli/sincronizar-dominios <pasta do projeto>
+dominios:
+  - exemplo
+
+# Skill de verificação do projeto (gerada com /pstack:create-verification-skill).
+verificacao: verify-app
+
+# O que torna uma mudança de risco alto (chama o Verificador independente).
+risco:
+  # Arquivo de regras do próprio projeto, quando houver (ex.: semaforo.json da loja-mini).
+  semaforo: semaforo.json
+  # Caminhos que sempre são risco alto.
+  alto:
+    - "*auth*"
+    - "migrations/*"

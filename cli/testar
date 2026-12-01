@@ -1,0 +1,55 @@
+#!/usr/bin/env bash
+# Testa as CLIs da cozinha numa pasta temporária. Não toca em ~/.claude nem em projeto real.
+# Uso: cli/testar
+set -uo pipefail
+CLI="$(cd "$(dirname "$0")" && pwd)"
+TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
+falhas=0
+confere() {  # confere <descrição> <código esperado> <texto esperado na saída> -- comando...
+  local desc="$1" esperado="$2" texto="$3"; shift 4
+  local saida; saida="$("$@" 2>&1)"; local cod=$?
+  if [[ $cod -eq $esperado && "$saida" == *"$texto"* ]]; then echo "ok    $desc"
+  else echo "FALHA $desc (código $cod, esperado $esperado)"; echo "$saida" | sed 's/^/      /'; falhas=$((falhas+1)); fi
+}
+
+# ── sincronizar-dominios ─────────────────────────────────────────────
+export KITCHEN_DOMINIOS="$TMP/dominios"
+for d in alfa beta; do mkdir -p "$TMP/dominios/$d"; echo "# $d" > "$TMP/dominios/$d/SKILL.md"; done
+P="$TMP/projeto"; mkdir -p "$P"
+printf 'projeto: teste  # comentário\ndominios:\n  - alfa\n  - "beta"\n' > "$P/cozinha.yaml"
+
+confere "instala dois domínios"            0 "instalar beta" -- "$CLI/sincronizar-dominios" "$P"
+confere "rodar de novo não muda nada"      0 "em dia: 2"     -- "$CLI/sincronizar-dominios" "$P"
+echo "v2" >> "$TMP/dominios/alfa/SKILL.md"
+confere "--verificar acusa mudança"        1 "faria: atualizar alfa" -- "$CLI/sincronizar-dominios" "$P" --verificar
+confere "atualiza o domínio mudado"        0 "atualizar alfa" -- "$CLI/sincronizar-dominios" "$P"
+grep -q v2 "$P/.claude/skills/alfa/SKILL.md" && echo "ok    cópia tem o conteúdo novo" || { echo "FALHA cópia sem conteúdo novo"; falhas=$((falhas+1)); }
+printf 'dominios:\n  - alfa\n' > "$P/cozinha.yaml"
+confere "remove domínio que saiu da lista" 0 "remover beta"  -- "$CLI/sincronizar-dominios" "$P"
+[[ ! -e "$P/.claude/skills/beta" ]] && echo "ok    pasta beta apagada" || { echo "FALHA beta continua lá"; falhas=$((falhas+1)); }
+mkdir -p "$P/.claude/skills/beta" && echo propria > "$P/.claude/skills/beta/SKILL.md"
+printf 'dominios:\n  - alfa\n  - beta\n' > "$P/cozinha.yaml"
+confere "não sobrescreve skill do projeto" 2 "não foi instalado pela cozinha" -- "$CLI/sincronizar-dominios" "$P"
+rm -rf "$P/.claude/skills/beta"; printf 'dominios:\n  - alfa\n' > "$P/cozinha.yaml"
+echo "edição local" >> "$P/.claude/skills/alfa/SKILL.md"
+confere "recusa cópia editada no projeto"  2 "editado dentro do projeto" -- "$CLI/sincronizar-dominios" "$P"
+printf 'dominios:\n  - gama\n' > "$P/cozinha.yaml"
+confere "domínio inexistente é erro"       2 "sem SKILL.md" -- "$CLI/sincronizar-dominios" "$P"
+confere "projeto sem cozinha.yaml é erro"  2 "não existe"   -- "$CLI/sincronizar-dominios" "$TMP"
+confere "modelo cozinha.yaml é lido"       0 "'semaforo': 'semaforo.json'" -- python3 -c "
+import sys; sys.path.insert(0, '$CLI'); from _comum import ler_yaml, RAIZ; print(ler_yaml(RAIZ / 'modelos/cozinha.yaml'))"
+
+# ── instalar-cozinha ─────────────────────────────────────────────────
+export CLAUDE_SKILLS_DIR="$TMP/skills-home"
+mkdir -p "$CLAUDE_SKILLS_DIR"
+cp -R "$CLI/../skills/desenho" "$CLAUDE_SKILLS_DIR/desenho"          # cópia idêntica pré-existente
+ln -s "$CLI/../skills/nao-existe-mais" "$CLAUDE_SKILLS_DIR/velha"     # link quebrado da cozinha
+confere "avisa pasta idêntica, não mexe"   1 "desenho: já existe uma pasta idêntica" -- "$CLI/instalar-cozinha"
+confere "remove link quebrado da cozinha"  0 "em dia"        -- bash -c "[[ ! -e '$CLAUDE_SKILLS_DIR/velha' && ! -L '$CLAUDE_SKILLS_DIR/velha' ]] && echo 'em dia'"
+confere "--substituir manda para .trash"   0 "substituir"    -- "$CLI/instalar-cozinha" --substituir
+ls "$CLAUDE_SKILLS_DIR/.trash" | grep -q '^desenho-' && echo "ok    pasta antiga guardada em .trash" || { echo "FALHA .trash vazio"; falhas=$((falhas+1)); }
+confere "rodar de novo não muda nada"      0 "em dia"        -- "$CLI/instalar-cozinha"
+confere "--verificar em dia sai com 0"     0 "em dia"        -- "$CLI/instalar-cozinha" --verificar
+
+echo; [[ $falhas -eq 0 ]] && echo "todos os testes passaram" || echo "$falhas teste(s) falharam"
+exit $falhas

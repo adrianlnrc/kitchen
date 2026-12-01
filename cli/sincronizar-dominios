@@ -1,0 +1,102 @@
+#!/usr/bin/env python3
+"""Instala num projeto as skills de domínio que o cozinha.yaml dele declara.
+
+Uso:
+    cli/sincronizar-dominios <pasta_do_projeto> [--verificar]
+
+- Copia kitchen/dominios/<nome>/ para <projeto>/.claude/skills/<nome>/ para cada domínio da lista.
+- Remove do projeto os domínios que saíram da lista (só os que esta CLI instalou).
+- Guarda o que instalou em <projeto>/.claude/skills/.kitchen-dominios.json. Rodar de novo sem
+  mudança não muda nada.
+- Recusa sobrescrever uma skill do próprio projeto com o mesmo nome, e recusa apagar uma cópia
+  editada dentro do projeto: edição de domínio é feita em kitchen/dominios/, não no projeto.
+- --verificar: só mostra o que faria; sai com 1 se o projeto estiver fora de sincronia.
+
+KITCHEN_DOMINIOS troca a pasta de origem (usado nos testes).
+"""
+import json
+import os
+import shutil
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _comum import RAIZ, hash_pasta, ler_yaml  # noqa: E402
+
+TRAVA = ".kitchen-dominios.json"
+
+
+def main() -> int:
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    verificar = "--verificar" in sys.argv
+    if len(args) != 1:
+        print(__doc__)
+        return 2
+    projeto = Path(args[0]).resolve()
+    manifesto = projeto / "cozinha.yaml"
+    if not manifesto.is_file():
+        print(f"ERRO: {manifesto} não existe. Copie kitchen/modelos/cozinha.yaml para o projeto.")
+        return 2
+    origem = Path(os.environ.get("KITCHEN_DOMINIOS", RAIZ / "dominios"))
+    config = ler_yaml(manifesto)
+    pedidos = config.get("dominios") or []
+    if not isinstance(pedidos, list):
+        print("ERRO: 'dominios' no cozinha.yaml precisa ser uma lista.")
+        return 2
+
+    faltando = [d for d in pedidos if not (origem / d / "SKILL.md").is_file()]
+    if faltando:
+        print(f"ERRO: domínio(s) sem SKILL.md em {origem}: {', '.join(faltando)}")
+        return 2
+
+    destino = projeto / ".claude" / "skills"
+    trava_arq = destino / TRAVA
+    trava = json.loads(trava_arq.read_text()) if trava_arq.is_file() else {}
+
+    acoes, erros = [], []
+    for nome in pedidos:
+        alvo = destino / nome
+        novo = hash_pasta(origem / nome)
+        if alvo.exists() and nome not in trava:
+            erros.append(f"'{nome}' já existe no projeto e não foi instalado pela cozinha: renomeie um dos dois")
+        elif alvo.exists() and hash_pasta(alvo) != trava[nome]:
+            erros.append(f"'{nome}' foi editado dentro do projeto: leve a mudança para kitchen/dominios/{nome} e rode de novo")
+        elif not alvo.exists() or trava.get(nome) != novo:
+            acoes.append(("instalar" if not alvo.exists() else "atualizar", nome, novo))
+    for nome in sorted(set(trava) - set(pedidos)):
+        alvo = destino / nome
+        if alvo.exists() and hash_pasta(alvo) != trava[nome]:
+            erros.append(f"'{nome}' saiu do cozinha.yaml mas foi editado no projeto: não apago; resolva à mão")
+        else:
+            acoes.append(("remover", nome, None))
+
+    for e in erros:
+        print("ERRO:", e)
+    for verbo, nome, _ in acoes:
+        print(f"{'faria: ' if verificar else ''}{verbo} {nome}")
+    if not acoes and not erros:
+        print(f"em dia: {len(pedidos)} domínio(s) em {destino}")
+    if erros:
+        return 2
+    if verificar:
+        return 1 if acoes else 0
+
+    destino.mkdir(parents=True, exist_ok=True)
+    for verbo, nome, novo in acoes:
+        alvo = destino / nome
+        if alvo.exists():
+            shutil.rmtree(alvo)
+        if verbo == "remover":
+            trava.pop(nome, None)
+        else:
+            shutil.copytree(origem / nome, alvo, ignore=shutil.ignore_patterns(".DS_Store", "__pycache__"))
+            trava[nome] = novo
+    if trava:
+        trava_arq.write_text(json.dumps(dict(sorted(trava.items())), indent=2) + "\n")
+    elif trava_arq.exists():
+        trava_arq.unlink()
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

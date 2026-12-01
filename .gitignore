@@ -1,0 +1,10 @@
+.DS_Store
+__pycache__/
+*.pyc
+# trilhas de decisão locais do show-me-your-work (commitar só quando um revisor precisar)
+.audit/
+decisions.tsv
+# evidências e prints de verificação ficam no projeto verificado, não aqui
+evidencias/
+.env
+.env.*

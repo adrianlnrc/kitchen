@@ -1,0 +1,543 @@
+{
+ "titulo": "A cozinha · fluxo de desenvolvimento agêntico",
+ "subtitulo": "Verification + Environment = Confidence  ·  pstack + Matt Pocock + skills próprias",
+ "quadros": [
+  {
+   "titulo": "1 · Fluxo: do canal ao merge",
+   "x": 20,
+   "y": 0,
+   "w": 2060,
+   "h": 575
+  },
+  {
+   "titulo": "Outer loop · reúne contexto e alinha a intenção",
+   "x": 40,
+   "y": 55,
+   "w": 1100,
+   "h": 175,
+   "fonte": 18
+  },
+  {
+   "titulo": "Inner loop · a brigada executa",
+   "x": 1160,
+   "y": 55,
+   "w": 910,
+   "h": 505,
+   "fonte": 18
+  },
+  {
+   "titulo": "2 · Skills em camadas (e de onde vêm)",
+   "x": 20,
+   "y": 600,
+   "w": 1000,
+   "h": 560
+  },
+  {
+   "titulo": "3 · O ambiente melhora sozinho",
+   "x": 1060,
+   "y": 600,
+   "w": 1020,
+   "h": 560
+  },
+  {
+   "titulo": "4 · Onde roda",
+   "x": 20,
+   "y": 1200,
+   "w": 2060,
+   "h": 360
+  }
+ ],
+ "caixas": [
+  {
+   "id": "canais",
+   "texto": "Canais\nGitHub Issues · Discord\nchat do OpenBot",
+   "x": 60,
+   "y": 110,
+   "w": 250,
+   "h": 90,
+   "cor": "azul",
+   "fonte": 15
+  },
+  {
+   "id": "cron",
+   "texto": "cron 1 h\n+ ao ligar",
+   "x": 370,
+   "y": 110,
+   "w": 150,
+   "h": 90,
+   "cor": "cinza"
+  },
+  {
+   "id": "contexto",
+   "texto": "Agente de contexto\nreúne, reproduz na main,\njunta padrões (buffer)",
+   "x": 580,
+   "y": 110,
+   "w": 240,
+   "h": 90,
+   "cor": "amarelo",
+   "fonte": 15
+  },
+  {
+   "id": "grilling",
+   "texto": "Grilling com VOCÊ\nintenção + pronto quando\n(Discord @bot ou OpenBot)",
+   "x": 880,
+   "y": 110,
+   "w": 250,
+   "h": 90,
+   "cor": "vermelho",
+   "fonte": 14
+  },
+  {
+   "id": "chef",
+   "texto": "Chef\nsó planeja\nlê cozinha.yaml",
+   "x": 1270,
+   "y": 110,
+   "w": 200,
+   "h": 90,
+   "cor": "amarelo"
+  },
+  {
+   "id": "dev",
+   "texto": "Dev\nimplementa\n(poteto-mode)",
+   "x": 1530,
+   "y": 110,
+   "w": 210,
+   "h": 90,
+   "cor": "amarelo"
+  },
+  {
+   "id": "risco",
+   "texto": "verificar-entrega + semáforo\nclassificam o risco",
+   "x": 1485,
+   "y": 275,
+   "w": 300,
+   "h": 80,
+   "cor": "roxo",
+   "fonte": 16
+  },
+  {
+   "id": "auto",
+   "texto": "Dev se verifica\nverify-<projeto>\n(Launch · Drive · Evidence)",
+   "x": 1180,
+   "y": 410,
+   "w": 300,
+   "h": 95,
+   "cor": "verde",
+   "fonte": 16
+  },
+  {
+   "id": "verificador",
+   "texto": "Verificador independente\nrecebe ticket + código,\nnunca a conclusão",
+   "x": 1800,
+   "y": 410,
+   "w": 260,
+   "h": 95,
+   "cor": "verde",
+   "fonte": 16
+  },
+  {
+   "id": "pr",
+   "texto": "PR verificado\nbot faz o merge",
+   "x": 880,
+   "y": 410,
+   "w": 240,
+   "h": 90,
+   "cor": "azul"
+  },
+  {
+   "id": "main",
+   "texto": "main\n(deploy)",
+   "x": 560,
+   "y": 410,
+   "w": 240,
+   "h": 90,
+   "cor": "azul"
+  },
+  {
+   "id": "amostra",
+   "texto": "VOCÊ\nprova por amostragem",
+   "x": 240,
+   "y": 410,
+   "w": 240,
+   "h": 90,
+   "cor": "vermelho"
+  },
+  {
+   "id": "pstack",
+   "texto": "pstack (Lauren Tan)\npoteto-mode · create/maintain-\nverification-skill · correct · reflect\nshow-me-your-work · blast-radius\nprincípios",
+   "x": 50,
+   "y": 700,
+   "w": 360,
+   "h": 150,
+   "cor": "amarelo",
+   "fonte": 14
+  },
+  {
+   "id": "matt",
+   "texto": "Matt Pocock\ngrilling · to-issues\nto-prd · domain-modeling",
+   "x": 430,
+   "y": 700,
+   "w": 260,
+   "h": 150,
+   "cor": "laranja",
+   "fonte": 14
+  },
+  {
+   "id": "suas",
+   "texto": "suas\nverificar-entrega\n(política de risco)\ndesenho",
+   "x": 710,
+   "y": 700,
+   "w": 280,
+   "h": 150,
+   "cor": "verde",
+   "fonte": 14
+  },
+  {
+   "id": "dominio",
+   "texto": "2 · BIBLIOTECA DE DOMÍNIO (neste repo · dominios/ · não é global)\nprojeto-qlik-cloud · supabase · pwa-offline · lgpd · ...",
+   "x": 50,
+   "y": 880,
+   "w": 940,
+   "h": 90,
+   "cor": "roxo",
+   "fonte": 16
+  },
+  {
+   "id": "projeto",
+   "texto": "3 · PROJETO (dentro de cada repositório)\ncozinha.yaml → domínios, verificação, regras de risco (semáforo)\n.claude/skills/verify-<projeto> + domínios copiados",
+   "x": 50,
+   "y": 1050,
+   "w": 940,
+   "h": 100,
+   "cor": "verde",
+   "fonte": 15
+  },
+  {
+   "id": "falha",
+   "texto": "Agente falha\nou erra de novo",
+   "x": 1100,
+   "y": 680,
+   "w": 210,
+   "h": 90,
+   "cor": "vermelho"
+  },
+  {
+   "id": "correct",
+   "texto": "correct / reflect\n(arquitetura → tipo →\nlint → teste → doc)",
+   "x": 1380,
+   "y": 680,
+   "w": 260,
+   "h": 90,
+   "cor": "amarelo",
+   "fonte": 16
+  },
+  {
+   "id": "lint",
+   "texto": "Lint rule · script/CLI ·\nskill nova (issue → você aprova\n→ eval → dominios/)",
+   "x": 1710,
+   "y": 680,
+   "w": 330,
+   "h": 90,
+   "cor": "verde",
+   "fonte": 16
+  },
+  {
+   "id": "ambiente",
+   "texto": "ambiente\n(repo + skills + CLIs)",
+   "x": 1100,
+   "y": 850,
+   "w": 240,
+   "h": 80,
+   "cor": "azul",
+   "fonte": 16
+  },
+  {
+   "id": "metricas",
+   "texto": "Métricas (metricas/) · fonte: log TSV show-me-your-work + GitHub\nverificação correta · escapes · lint rules e reincidência\ncusto/turnos por PR · intervenções humanas\n→ critério para subir na escada de confiança",
+   "x": 1100,
+   "y": 990,
+   "w": 940,
+   "h": 130,
+   "cor": "azul",
+   "fonte": 15
+  },
+  {
+   "id": "mac",
+   "texto": "Mac (dia a dia)\napp OpenBot",
+   "x": 50,
+   "y": 1280,
+   "w": 260,
+   "h": 100,
+   "cor": "cinza"
+  },
+  {
+   "id": "iphone",
+   "texto": "iPhone\napp OpenBot",
+   "x": 50,
+   "y": 1420,
+   "w": 260,
+   "h": 90,
+   "cor": "cinza"
+  },
+  {
+   "id": "desktop",
+   "x": 520,
+   "y": 1270,
+   "w": 1000,
+   "h": 270,
+   "cor": "cinza"
+  },
+  {
+   "id": "docker",
+   "texto": "Docker (isolamento)\nOpenBot server · Claude Code · Playwright\n2 tarefas em paralelo",
+   "x": 550,
+   "y": 1330,
+   "w": 430,
+   "h": 180,
+   "cor": "amarelo",
+   "fonte": 16
+  },
+  {
+   "id": "ssd",
+   "texto": "SSD 120 GB\nsistema",
+   "x": 1010,
+   "y": 1330,
+   "w": 220,
+   "h": 80,
+   "cor": "branco",
+   "fonte": 16
+  },
+  {
+   "id": "hd",
+   "texto": "HD 1 TB\nDocker, worktrees,\nevidências",
+   "x": 1010,
+   "y": 1420,
+   "w": 220,
+   "h": 90,
+   "cor": "branco",
+   "fonte": 14
+  },
+  {
+   "id": "croninfra",
+   "texto": "cron 1 h\ngh issue list\n→ Agente de contexto",
+   "x": 1260,
+   "y": 1330,
+   "w": 230,
+   "h": 180,
+   "cor": "branco",
+   "fonte": 15
+  },
+  {
+   "id": "github",
+   "texto": "GitHub\nloja-mini (teste) · Blotit\neste repo (cozinha)",
+   "x": 1700,
+   "y": 1355,
+   "w": 340,
+   "h": 130,
+   "cor": "azul"
+  }
+ ],
+ "textos": [
+  {
+   "texto": "1 · COZINHA (global · ~/.claude/skills · em toda sessão)",
+   "x": 50,
+   "y": 668,
+   "tamanho": 16
+  },
+  {
+   "texto": "Desktop Ubuntu Server 24.04 · Ryzen 5 3600 · 16 GB · seg–sex 09h–22h",
+   "x": 540,
+   "y": 1282,
+   "tamanho": 18
+  }
+ ],
+ "setas": [
+  {
+   "de": "canais",
+   "para": "cron"
+  },
+  {
+   "de": "cron",
+   "para": "contexto"
+  },
+  {
+   "de": "contexto",
+   "para": "grilling"
+  },
+  {
+   "de": "grilling",
+   "para": "chef",
+   "rotulo": "brief"
+  },
+  {
+   "de": "chef",
+   "para": "dev"
+  },
+  {
+   "de": "dev",
+   "para": "risco",
+   "lado_de": "baixo",
+   "lado_para": "cima",
+   "rotulo": "plano + skills de domínio"
+  },
+  {
+   "de": "risco",
+   "para": "auto",
+   "lado_de": "esquerda",
+   "lado_para": "cima",
+   "via": [
+    [
+     1330,
+     315
+    ]
+   ],
+   "rotulo": "normal"
+  },
+  {
+   "de": "risco",
+   "para": "verificador",
+   "lado_de": "direita",
+   "lado_para": "cima",
+   "via": [
+    [
+     1930,
+     315
+    ]
+   ],
+   "rotulo": "alto"
+  },
+  {
+   "de": "verificador",
+   "para": "dev",
+   "lado_de": "cima",
+   "lado_para": "direita",
+   "desloca_de": 100,
+   "via": [
+    [
+     2030,
+     155
+    ]
+   ],
+   "tracejada": true,
+   "cor": "vermelho",
+   "rotulo": "REPROVADO: volta ao Dev",
+   "rotulo_em": [
+    1780,
+    172
+   ]
+  },
+  {
+   "de": "auto",
+   "para": "pr",
+   "lado_de": "esquerda",
+   "lado_para": "direita"
+  },
+  {
+   "de": "verificador",
+   "para": "pr",
+   "lado_de": "baixo",
+   "lado_para": "baixo",
+   "via": [
+    [
+     1930,
+     543
+    ],
+    [
+     1000,
+     543
+    ]
+   ],
+   "rotulo": "APROVADO",
+   "rotulo_em": [
+    1580,
+    512
+   ]
+  },
+  {
+   "de": "pr",
+   "para": "main"
+  },
+  {
+   "de": "main",
+   "para": "amostra"
+  },
+  {
+   "de": "amostra",
+   "para": "canais",
+   "lado_de": "cima",
+   "lado_para": "baixo",
+   "via": [
+    [
+     360,
+     300
+    ],
+    [
+     185,
+     300
+    ]
+   ],
+   "tracejada": true,
+   "cor": "vermelho",
+   "rotulo": "achou problema: volta ao canal",
+   "rotulo_em": [
+    380,
+    335
+   ]
+  },
+  {
+   "de": "dominio",
+   "para": "projeto",
+   "lado_de": "baixo",
+   "lado_para": "cima",
+   "rotulo": "cli/sincronizar-dominios (lê cozinha.yaml)"
+  },
+  {
+   "de": "falha",
+   "para": "correct"
+  },
+  {
+   "de": "correct",
+   "para": "lint"
+  },
+  {
+   "de": "lint",
+   "para": "ambiente",
+   "lado_de": "baixo",
+   "lado_para": "direita",
+   "via": [
+    [
+     1875,
+     890
+    ]
+   ],
+   "rotulo": "o ambiente lembra por ele"
+  },
+  {
+   "de": "ambiente",
+   "para": "falha",
+   "lado_de": "cima",
+   "lado_para": "baixo",
+   "tracejada": true,
+   "rotulo": "próxima tarefa"
+  },
+  {
+   "de": "mac",
+   "para": "desktop",
+   "lado_para": "esquerda",
+   "desloca_para": -60,
+   "rotulo": "Tailscale"
+  },
+  {
+   "de": "iphone",
+   "para": "desktop",
+   "lado_para": "esquerda",
+   "desloca_para": 60,
+   "rotulo": "Tailscale"
+  },
+  {
+   "de": "croninfra",
+   "para": "github",
+   "rotulo": "gh issue list"
+  }
+ ]
+}

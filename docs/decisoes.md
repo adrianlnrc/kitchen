@@ -1,0 +1,89 @@
+# Decisões (grilling)
+
+## Rodada 1 — 2026-11-30
+
+| # | Decisão |
+|---|---|
+| Q1 | O projeto é **o meu fluxo de desenvolvimento com agentes**, usado como **portfólio** de como trabalho no dia a dia. |
+| Q2 | OpenBot **usado como está** (runtime); skills, CLIs, rotinas e agentes ficam neste repositório. |
+| Q3 | Uso **pessoal agora, comercial depois** (atenção: OpenBot é PolyForm Noncommercial). |
+| Q4 | O ambiente deve servir a **outras pessoas** (produtivas desde o dia 1). |
+| Q5 | Outer loop: **GitHub Issues** primeiro; avaliar Linear. |
+| Q6 | Esta pasta = **docs + executável** (`docs/`, `skills/`, `cli/`, `agents/`). |
+| Q7 | **Só Claude Code** por enquanto (única assinatura); outros provedores depois, para teste. |
+
+## Rodada 2 — 2026-11-30
+
+| # | Decisão |
+|---|---|
+| Q8 | Projeto de teste: **Blotit** (`adrianlnrc/Blotit`). Comparar desenvolvimento **com e sem** o fluxo, o self-improvement do ambiente e a verificação dos agentes. Reaproveitar `workflow/skill-verificar-entrega 2`. |
+| Q9 | Tudo em **português** inicialmente. |
+| Q10 | Provas de portfólio (log falha → ferramenta, métricas, GIFs, issues públicas): **backlog**. |
+| Q11 | Skills e CLIs funcionam **também no Claude Code puro**, sem o OpenBot. |
+| Q12 | Começa no **Mac**, vai para servidor depois. RAM do Mac a avaliar (16 GB, ~13,5 GB em uso, swap 2,4 GB). |
+| Q13 | Brigada: **Triagem** (outer loop) · **Chef** (só planeja) · **Dev** (implementa e se verifica em risco normal) · **Verificador independente** (risco alto). |
+| Q14 | Degrau **(b)**: merge sozinho de PRs pequenos que passaram na verificação, **com métricas** de verificação, erros, lint rules e evolução, para que a confiança seja baseada em resultados. |
+
+## Rodada 3 — 2026-11-30
+
+| # | Decisão |
+|---|---|
+| — | Base de skills: **pstack** (`cursor/plugins/pstack`), já validado em uso real. Avaliação em [pstack-avaliacao.md](pstack-avaliacao.md). |
+| Q15 | Branch **`staging`**: PRs de impacto significativo vão para lá; você promove para a main. Blotit é uso pessoal. |
+| Q16 | Os agentes rodam no **desktop Linux** (não no Mac). |
+| Q17 | Métricas aprovadas; comparar com o que o pstack faz (ver avaliação). |
+| Q18 | A cozinha é **agnóstica de projeto**, para todos os projetos. A expertise de domínio entra como **skills acionadas sob demanda** (ex.: `projeto-qlik-cloud`) que o Dev carrega, em vez de criar mais agentes. |
+| Q19 | Login de teste: **modo local com usuário de seed**. |
+| Q20 | Blotit continua **privado**; portfólio sem dados dele. |
+
+## Rodada 4 — 2026-11-30
+
+| # | Decisão |
+|---|---|
+| Q21 | **pstack como base** + `verificar-entrega` como **política de risco** (quem prova e quando chamar o verificador independente). |
+| Q22 | **pstack é a base**; do Matt Pocock ficam só `grilling`, `to-issues`, `to-prd`, `domain-modeling`. |
+| Q23 | Desktop Linux = **máquina dedicada à cozinha**, comandada pelo app OpenBot (Mac e iPhone). Liga **seg–sex, 09h–22h**. Ryzen 5 3600 (6c/12t), 16 GB RAM, SSD 120 GB, HD 1 TB livre, RTX 2060 (não usada). **Ubuntu Server 24.04**, sem interface gráfica. **2 tarefas em paralelo** no início, aumentar só depois de medir memória, disco e tempo. Nativo × Docker: **comparar isolamento antes de decidir**. |
+| Q24 | Skills em **camadas**: cozinha global + domínio por projeto, declarado num manifesto. Explicação e prompt em [prompt-estrutura-skills.md](prompt-estrutura-skills.md). |
+| Q25 | Criação de skill de domínio: `reflect` propõe → Chef abre issue → você aprova → `eval`. **Testar na prática** para aprender. |
+| Q26 | **Tailscale** já configurado (nós: iPhone, MacBook e `bots`). Gatilho a definir na rodada 5. |
+
+## Rodada 5 — 2026-12-01
+
+| # | Decisão |
+|---|---|
+| Q27 | **Docker**, com o diretório de dados do Docker e os volumes no **HD de 1 TB**; teste curto (RAM, disco, tempo) antes de fechar. |
+| Q28 | O nó `bots` da tailnet é de **outro projeto**. O acesso ao desktop vai ser levantado por outra sessão: [prompt-acesso-desktop.md](prompt-acesso-desktop.md). |
+| Q29 | Gatilho: **cron no Linux de 1 em 1 hora** durante o expediente + varredura ao ligar. Action via tailnet no backlog. |
+| Q30 | Toda issue passa pela **Triagem**, que classifica e comenta; a implementação só começa com a label **`cozinha`**. |
+| Q31 | Ordem: **estruturar este repositório → alavanca do Blotit (no Mac) → servidor**. Desenho: [cozinha-estrutura.excalidraw](cozinha-estrutura.excalidraw). |
+| Q32 | Mais uma rodada curta só para **credenciais**; métricas e backup decididos na implementação. |
+
+## Rodada 6 — 2026-12-01
+
+| # | Decisão |
+|---|---|
+| Q33 | **Conta bot** separada no GitHub, colaboradora só nos repositórios da cozinha, com token fine-grained com validade. |
+| Q34 | Os bots **entregam PRs na main** depois da verificação; você fica com a **amostragem**. (Substitui a branch `staging` da Q15.) |
+| Q35 | `claude login` uma vez no container, credencial num volume no HD, fora do repositório. |
+| Q36 | Repositório de teste passa a ser **`adrianlnrc/loja-mini-teste-lote2`** (privado): o app de brinquedo do bench, que já tem `verify-app`, `semaforo.json`, registro de merges e 8 issues. |
+| — | **Outer loop é um agente, não um gatilho.** O Agente de contexto lê os canais (GitHub Issues hoje; Linear, WhatsApp e e-mail depois), reúne contexto, reproduz, junta padrões no buffer, faz o **grilling com você** (intenção + condição de pronto) e só então entrega o brief ao Chef. O grilling substitui a label `cozinha` da Q30 como portão de entrada. |
+| — | Skill **`desenho`** criada em `skills/desenho` (gerador determinístico + prévia) e ligada em `~/.claude/skills/desenho`. |
+
+## Rodada 7 — 2026-12-01
+
+| # | Decisão |
+|---|---|
+| — | **Grilling acontece nos canais**: Discord (canais com o time; o bot manda mensagens e pode ser marcado com @) e no chat do OpenBot. |
+| — | **Blotit fica** como segundo projeto, depois da loja-mini. |
+| — | O repositório da cozinha passa a se chamar **`kitchen`**. |
+| — | Skill `desenho`: regra de folga (rótulo a ≥ 12 px de caixa e de seta), texto solto com sobra de largura, exportação PNG/SVG para README. |
+
+## Backlog
+
+- Outer loop via Linear (avaliar).
+- Outer loop via WhatsApp e e-mail (Discord já entra como canal do grilling).
+- Bot de customer support, caso surja um produto.
+- Conectar outros provedores (Codex, Grok…) para comparação.
+- Licença comercial do OpenBot antes do uso comercial.
+- Gatilho imediato: GitHub Action entrando na tailnet como nó efêmero (`tailscale/github-action`).
+- Provas de portfólio: log falha → ferramenta, métricas públicas, GIFs/vídeos, issues e PRs públicos.
