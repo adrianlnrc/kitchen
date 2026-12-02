@@ -8,3 +8,5 @@ decisions.tsv
 evidencias/
 .env
 .env.*
+# baixado pelo servidor/subir.sh da release fixada
+servidor/seccomp.json

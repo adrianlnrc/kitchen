@@ -1,0 +1,19 @@
+# OpenBot da cozinha. Baseado em docker/compose.yaml do OpenBot (nightly-labs/openbot).
+# Diferenças: versão fixada, dados num bind mount em /srv/cozinha e limite de memória.
+services:
+  openbot:
+    image: ghcr.io/nightly-labs/openbot:${OPENBOT_VERSAO:-0.81.3}
+    container_name: openbot
+    restart: unless-stopped
+    security_opt:
+      - seccomp=./seccomp.json
+      - no-new-privileges:true
+    shm_size: 1g
+    stop_grace_period: 60s
+    # 16 GB no desktop: 12 GB para a cozinha, o resto para o sistema.
+    mem_limit: 12g
+    volumes:
+      - /srv/cozinha/openbot-data:/data
+    # Rede bridge (padrão) mantém o isolamento de rede que motivou o Docker (decisão Q27).
+    # Se a conexão do app pela tailnet ficar lenta (via TURN), a doc do OpenBot recomenda
+    # network_mode: host, que tira esse isolamento. Decida com medição antes de trocar.

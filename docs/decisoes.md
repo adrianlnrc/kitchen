@@ -78,6 +78,15 @@
 | — | O repositório da cozinha passa a se chamar **`kitchen`**. |
 | — | Skill `desenho`: regra de folga (rótulo a ≥ 12 px de caixa e de seta), texto solto com sobra de largura, exportação PNG/SVG para README. |
 
+## Rodada 8 — 2026-12-02
+
+Depois de ler o handoff da sessão paralela sobre o OpenBot (documento privado, fora deste repositório).
+
+| # | Decisão |
+|---|---|
+| — | **Conta oficial do OpenBot** (openbot.run) para login e sinalização. Mantém Discord e gatilho do GitHub, que ficam desligados no serviço auto-hospedado. Sem Cloudflare, domínio, VPS ou SMTP. |
+| — | Correção da Q28: o desktop da cozinha **é** o nó `bots` da tailnet (onde roda o Rakazo, a remover). Docker e Tailscale já estão instalados nele. |
+
 ## Backlog
 
 - Outer loop via Linear (avaliar).
@@ -85,5 +94,7 @@
 - Bot de customer support, caso surja um produto.
 - Conectar outros provedores (Codex, Grok…) para comparação.
 - Licença comercial do OpenBot antes do uso comercial.
+- Serviço de contas próprio do OpenBot (Cloudflare Worker + Signal/TURN numa VPS), se um dia a conta
+  oficial não servir. Antes, descobrir como fechar o cadastro.
 - Gatilho imediato: GitHub Action entrando na tailnet como nó efêmero (`tailscale/github-action`).
 - Provas de portfólio: log falha → ferramenta, métricas públicas, GIFs/vídeos, issues e PRs públicos.
