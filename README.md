@@ -32,7 +32,7 @@ estar lá, e eu provo por amostragem. O meu nome continua em cada entrega.
 | [`skills/`](skills/) | Skills da cozinha, globais: [`verificar-entrega`](skills/verificar-entrega/SKILL.md) e [`desenho`](skills/desenho/SKILL.md) |
 | [`dominios/`](dominios/README.md) | Biblioteca de skills de domínio, instaladas por projeto |
 | [`modelos/`](modelos/cozinha.yaml) | `cozinha.yaml` para um projeto novo |
-| [`cli/`](cli/) | `instalar-cozinha`, `sincronizar-dominios` e `testar` |
+| [`cli/`](cli/) | `instalar-cozinha`, `sincronizar-dominios`, `gerar-importacao` (brigada no OpenBot) e `testar` |
 | [`metricas/`](metricas/README.md) | Registro por PR e as métricas da escada de confiança |
 | [`docs/`](docs/) | Desenho, [decisões](docs/decisoes.md), estudo do pstack, bench da verificação e prompts |
 
