@@ -11,10 +11,10 @@ Acesso ao OpenBot pela **conta oficial** (openbot.run).
 | Remover o Rakazo | Claude | **feito**: containers, volumes, imagens, `tailscale serve`, pasta no desktop; a cópia do Mac foi para a Lixeira |
 | 0. Preparar a máquina (`preparar.sh`) | Claude, com sudo | **feito**, sem `--disco` (ver "HD de 1 TB") |
 | 1. Subir o OpenBot (`subir.sh`) | Claude | **feito**: versão 0.81.3, ~740 MB de RAM em repouso |
-| 1b. Login na conta do OpenBot | **você** | em andamento |
-| 2. Ferramentas dos agentes (`ferramentas.sh`) | Claude | **feito**: Node 22, `gh`, kitchen em `/data/kitchen`, skills ligadas em `/data/.claude/skills` |
+| 1b. Login na conta do OpenBot | **você** | **feito**; servidor chama-se `cozinha`; Claude conectado como provider |
+| 2. Ferramentas dos agentes (`ferramentas.sh`) | Claude | **feito**: Node 22, `gh`, kitchen em `/data/kitchen`, skills ligadas, plugins pstack e mattpocock-skills |
 | 3. Contas e acessos | **você** | conta bot no GitHub; Claude conectado como provider no app |
-| 4. A brigada | você no app + Claude nos textos | 4 agentes com as instruções de `agentes/` |
+| 4. A brigada | importação + `ligar-instrucoes.py` | **feito**: 4 agentes e canal Cozinha; cada workspace tem um `CLAUDE.md` que importa `agentes/` |
 | 5. Primeira volta | a cozinha | issue #1 da loja-mini até a main, com linha em `metricas/registro.tsv` |
 | 6. Medir | Claude | RAM, disco e tempo de 2 tarefas em paralelo |
 
