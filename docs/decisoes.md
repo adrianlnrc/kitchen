@@ -119,6 +119,13 @@ Depois de ler o handoff da sessão paralela sobre o OpenBot (documento privado, 
 | — | **Grilling só em feature nova ou projeto novo.** Bug vai da reprodução direto para o brief: o "pronto quando" é o cenário do relato acontecendo como esperado, mais um teste. Escolha que o relato não responde fica com a opção mais conservadora, escrita no brief em `Decidido pelo Contexto`; o Adrian vê no roteiro de teste. Melhoria e alavanca também não têm grilling, porque já chegam aprovadas por cartão. |
 | — | **Projeto novo entra sozinho.** O Adrian só cria o repositório, convida a conta bot e põe o topic `cozinha`. A varredura do Contexto (de hora em hora) acha o repositório sem `cozinha.yaml` e roda `cli/iniciar-projeto`, que cria a `dev`, aplica as labels e abre a issue de início. Essa issue passa pelo grilling (domínios, prévia sem segredos, risco) e vira o primeiro PR do Dev, com o `cozinha.yaml` e a `verify-<projeto>`, pela `dev` e pela promoção. A rotina de varredura só aponta para a seção "Varredura" do `contexto.md`, sem projeto fixo. |
 
+## Rodada 11 — 2026-12-03 (time de startup)
+
+| # | Decisão |
+|---|---|
+| — | **Time de startup à parte da brigada:** Growth, Produto (lidera o canal), Atendimento, Jurídico e Financeiro, em `times/startup/`. Não mexe em código nem em repositório de projeto, e não muda a regra de que expertise de código entra por skill de domínio. Testa três formas: pedido no canal com consolidação, rotina de cada um e atendimento com escalonamento. Empresa do teste: a fictícia Comandinha. Os bots recomendam; o Adrian decide e executa. |
+| — | Time novo nasce de `times/<time>/time.json` com `cli/gerar-importacao-time`; as instruções ficam no repositório e chegam pelo pull automático. |
+
 ## Backlog
 
 - Outer loop via Linear (avaliar).
