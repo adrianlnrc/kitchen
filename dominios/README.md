@@ -1,8 +1,18 @@
 # Biblioteca de domínio
 
-Uma pasta por área de conhecimento (Qlik, Supabase, LGPD…), cada uma uma skill com `SKILL.md`.
-Elas **não** são globais: um projeto declara as que usa no `cozinha.yaml` e
-`cli/sincronizar-dominios <projeto>` copia só essas para `<projeto>/.claude/skills/`.
+Uma pasta por área de conhecimento (Qlik, Supabase, LGPD…). Um domínio tem uma skill (`SKILL.md`
+na pasta) ou várias (uma subpasta com `SKILL.md` para cada). Eles **não** são globais: um projeto
+declara os que usa no `cozinha.yaml` e `cli/sincronizar-dominios <projeto>` copia só essas skills
+para `<projeto>/.claude/skills/`.
+
+## Duas fontes
+
+| Fonte | Onde | Para quê |
+|---|---|---|
+| Pública | esta pasta, `kitchen/dominios/` | domínios genéricos, que podem ser mostrados |
+| Privada | repositório `kitchen-dominios`, clonado ao lado do `kitchen` | domínios com padrão de trabalho próprio: `qlik`, `tarea` |
+
+O mesmo nome nas duas fontes é erro. Nenhuma das duas guarda dado de cliente.
 
 ## Diferença entre cozinha e domínio
 
@@ -22,5 +32,5 @@ Elas **não** são globais: um projeto declara as que usa no `cozinha.yaml` e
 4. O playbook `eval` compara a mesma tarefa com e sem a skill. Só entra se ganhar.
 5. O projeto adiciona o nome no `cozinha.yaml` e roda `cli/sincronizar-dominios`.
 
-Ainda não há domínios aqui. Os candidatos (`projeto-qlik-cloud`, `governanca-linhagem`) hoje são
-globais em `~/.claude/skills` e serão migrados quando forem usados num projeto da cozinha.
+Ainda não há domínios públicos. Os privados estão no `kitchen-dominios`: `qlik`
+(`projeto-qlik-cloud`, `governanca-linhagem`) e `tarea` (`image-slide-generator`).

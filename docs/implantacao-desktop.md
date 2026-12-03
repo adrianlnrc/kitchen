@@ -13,7 +13,7 @@ Acesso ao OpenBot pela **conta oficial** (openbot.run).
 | 1. Subir o OpenBot (`subir.sh`) | Claude | **feito**: versão 0.81.3, ~740 MB de RAM em repouso |
 | 1b. Login na conta do OpenBot | **você** | **feito**; servidor chama-se `cozinha`; Claude conectado como provider |
 | 2. Ferramentas dos agentes (`ferramentas.sh`) | Claude | **feito**: Node 22, `gh`, kitchen em `/data/kitchen`, skills ligadas, plugins pstack e mattpocock-skills |
-| 3. Contas e acessos | **você** | conta bot no GitHub; Claude conectado como provider no app |
+| 3. Contas e acessos | **você** | **feito**: Claude conectado como provider; `gh` logado como a conta bot, `kitchen-dominios` clonado em `/data/kitchen-dominios` |
 | 4. A brigada | importação + `ligar-instrucoes.py` | **feito**: 4 agentes e canal Cozinha; cada workspace tem um `CLAUDE.md` que importa `agentes/` |
 | 5. Primeira volta | a cozinha | issue #1 da loja-mini até a main, com linha em `metricas/registro.tsv` |
 | 6. Medir | Claude | RAM, disco e tempo de 2 tarefas em paralelo |
@@ -49,6 +49,10 @@ arquivos, a menos que receba `--apagar-dados-existentes`.
 - **Rede bridge** no container (isolada). Se o app ficar lento pela tailnet (via TURN), medir antes
   de trocar para `network_mode: host`.
 - **Limite de 12 GB** de memória no container.
+- **`gh` sem chaveiro.** Num `docker exec`, o `gh` tenta o chaveiro do sistema pelo D-Bus e trava
+  sem mostrar nada. O login usa `--insecure-storage` (token em `/data/.config/gh/hosts.yml`, modo
+  600) e roda fora de terminal, mostrando o código no log:
+  `docker exec -d -u openbot -e DBUS_SESSION_BUS_ADDRESS=unix:path=/nonexistent openbot sh -c "gh auth login --insecure-storage -h github.com -p https -w > /tmp/gl.log 2>&1 </dev/null"`.
 
 ## O que o OpenBot já faz sozinho (a decidir)
 

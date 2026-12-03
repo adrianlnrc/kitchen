@@ -36,6 +36,21 @@ confere "recusa cópia editada no projeto"  2 "editado dentro do projeto" -- "$C
 printf 'dominios:\n  - gama\n' > "$P/cozinha.yaml"
 confere "domínio inexistente é erro"       2 "sem SKILL.md" -- "$CLI/sincronizar-dominios" "$P"
 confere "projeto sem cozinha.yaml é erro"  2 "não existe"   -- "$CLI/sincronizar-dominios" "$TMP"
+# segunda fonte (privada) com um domínio de duas skills
+export KITCHEN_DOMINIOS="$TMP/dominios:$TMP/privado"
+for s in s1 s2; do mkdir -p "$TMP/privado/pacote/$s"; echo "# $s" > "$TMP/privado/pacote/$s/SKILL.md"; done
+rm -rf "$P/.claude"
+printf 'dominios:\n  - alfa\n  - pacote\n' > "$P/cozinha.yaml"
+confere "lê domínio da segunda fonte"      0 "instalar s2"   -- "$CLI/sincronizar-dominios" "$P"
+[[ -f "$P/.claude/skills/s1/SKILL.md" && -f "$P/.claude/skills/alfa/SKILL.md" ]] && echo "ok    skills das duas fontes instaladas" || { echo "FALHA faltou skill"; falhas=$((falhas+1)); }
+printf 'dominios:\n  - alfa\n' > "$P/cozinha.yaml"
+confere "remove as skills do domínio que saiu" 0 "remover s2" -- "$CLI/sincronizar-dominios" "$P"
+mkdir -p "$TMP/privado/alfa" && echo "# outra" > "$TMP/privado/alfa/SKILL.md"
+confere "mesmo domínio em duas fontes é erro" 2 "existe em duas fontes" -- "$CLI/sincronizar-dominios" "$P"
+rm -rf "$TMP/privado/alfa"; mkdir -p "$TMP/privado/outro/s1"; echo "# s1b" > "$TMP/privado/outro/s1/SKILL.md"
+printf 'dominios:\n  - pacote\n  - outro\n' > "$P/cozinha.yaml"
+confere "skill repetida entre domínios é erro" 2 "aparece em dois domínios" -- "$CLI/sincronizar-dominios" "$P"
+export KITCHEN_DOMINIOS="$TMP/dominios"
 confere "modelo cozinha.yaml é lido"       0 "'semaforo': 'semaforo.json'" -- python3 -c "
 import sys; sys.path.insert(0, '$CLI'); from _comum import ler_yaml, RAIZ; print(ler_yaml(RAIZ / 'modelos/cozinha.yaml'))"
 

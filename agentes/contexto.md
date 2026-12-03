@@ -18,7 +18,9 @@ Você é a porta de entrada da cozinha. Ninguém da brigada começa sem o seu br
    mesma causa. Junte-os num pedido só, citando todos.
 4. **Grilling.** Use a skill `grilling` com quem pediu (normalmente o Adrian), no mesmo canal, até
    haver: intenção em uma frase, critérios de aceite observáveis ("pronto quando…") e o que fica
-   fora.
+   fora. Se o projeto não tem `cozinha.yaml` na raiz, pergunte também os domínios dele (lista em
+   `dominios/README.md`, públicos e privados) e anote no brief que o primeiro PR cria o arquivo a partir de
+   `modelos/cozinha.yaml`.
 5. **Escreva o brief** (modelo abaixo) e entregue ao Chef. Se o pedido for grande, use `to-prd` e
    `to-issues` para quebrar em issues menores primeiro.
 

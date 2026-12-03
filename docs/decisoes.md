@@ -91,12 +91,26 @@ Depois de ler o handoff da sessão paralela sobre o OpenBot (documento privado, 
 | — | **Melhoria semanal**: rotina do Chef, sexta 16h, que roda `correct`, `reflect` e `maintain-verification-skill` sobre a semana e propõe melhorias como issues (label `melhoria`). Nada é editado pela rotina. Procedimento em `agentes/rotinas/melhoria-semanal.md`. |
 | — | A brigada entra no OpenBot por **importação** (`cli/gerar-importacao`). As instruções de cada agente apontam para `/data/kitchen/agentes/`: o repositório é a única fonte. |
 
+## Rodada 9 — 2026-12-03
+
+| # | Decisão |
+|---|---|
+| — | Um projeto pode declarar **vários domínios**, e um domínio pode ter **várias skills**. |
+| — | Primeiros domínios: **`qlik`** (`projeto-qlik-cloud` + `governanca-linhagem`) e **`tarea`** (`image-slide-generator`). A Tarea é a casa que entrega para vários clientes, então é domínio; o cliente continua sendo projeto. |
+| — | Domínios com padrão de trabalho próprio ficam num repositório **privado `kitchen-dominios`**, clonado ao lado do `kitchen`. O `sincronizar-dominios` lê as duas fontes. Sem dado de cliente em nenhuma das duas. |
+| — | Slides são feitos pelo Dev com a skill do domínio `tarea`, sem bot designer (o designer no Gemini fica no Backlog). |
+| — | O Qlik é o primeiro domínio testado. |
+| — | O servidor acessa o GitHub pela **conta bot** (Q33), que também abre os PRs. A conta bot é a **segunda conta do Adrian**, colaboradora com escrita só nos repositórios da cozinha. Uma deploy key não serve: ela só faz `git push`, não abre PR. O login é feito com `gh auth login` pelo navegador, entrando como a conta bot. Correção da Q33: um token fine-grained de outra conta não acessa repositórios pessoais do Adrian. |
+| — | **Fase 1:** o Adrian aprova cada PR e os agentes nunca dão merge. **Fase 2:** merge automático por tipo de mudança, quando a escada de `metricas/README.md` for atingida. |
+
 ## Backlog
 
 - Outer loop via Linear (avaliar).
 - Outer loop via WhatsApp e e-mail (Discord já entra como canal do grilling).
 - Bot de customer support, caso surja um produto.
 - Conectar outros provedores (Codex, Grok…) para comparação.
+- **Bot designer no Gemini**: agente que recebe do Chef o trabalho visual (slides, materiais) junto
+  com a skill de domínio `tarea`. Só depois de medir o Dev fazendo o mesmo trabalho, para comparar.
 - Licença comercial do OpenBot antes do uso comercial.
 - Serviço de contas próprio do OpenBot (Cloudflare Worker + Signal/TURN numa VPS), se um dia a conta
   oficial não servir. Antes, descobrir como fechar o cadastro.

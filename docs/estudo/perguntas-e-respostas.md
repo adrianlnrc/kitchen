@@ -74,6 +74,64 @@ quando o projeto declara `dominios: [qlik]`, e em Supabase em outro projeto. A b
 `scripts/` (a parte mecânica, como conferir números contra a fonte), como **provar** que o trabalho
 está certo, e `evals/` (o resultado com e sem a skill). "Validada" = o resultado do eval guardado.
 
+### Um projeto pode ter mais de um domínio?
+
+Pode. O `cozinha.yaml` aceita uma lista, por exemplo `dominios: [qlik, tarea]`, e o Dev recebe as
+duas skills. Cada domínio responde a uma pergunta diferente: `qlik` diz como fazer no Qlik e
+`tarea` diz como a Tarea entrega.
+
+### A Tarea é domínio? Cliente não era projeto?
+
+É domínio, porque a Tarea não é cliente: é **a casa** que entrega para vários clientes. O padrão dela
+(marca, slides, modelo de plano) vale em todos os projetos da Tarea, e o modelo não sabe disso
+sozinho. Isso passa no teste de domínio. O cliente (prefeitura, consórcio) continua sendo projeto.
+
+### Como o bot sabe que um projeto é Qlik da Tarea?
+
+Ele não adivinha: está escrito no `cozinha.yaml` da raiz do projeto (`dominios: [qlik, tarea]`). Quem
+escreve sou eu, ao ligar o projeto à cozinha. Se o projeto ainda não tem `cozinha.yaml`, o Contexto
+pergunta no grilling e o arquivo entra no primeiro PR. O Chef lê o arquivo, e o
+`sincronizar-dominios` instala as skills listadas no repositório do projeto.
+
+### Dá para guardar os domínios direto em `/data/.claude/skills` no servidor?
+
+Não como fonte. Essa pasta é onde as skills ficam **instaladas** para uso, não onde moram:
+
+- é **global**: tudo o que está lá vale em todo projeto, e domínio é por projeto;
+- não tem histórico nem backup (um SSD só), e um agente poderia mudar uma skill sem PR;
+- o Mac não teria as skills.
+
+A fonte é um repositório git, clonado no servidor como o `kitchen` (`/data/kitchen-dominios`). Daí
+o `sincronizar-dominios` copia para cada projeto as skills que ele declara.
+
+### Por que não um bot designer, para o Chef passar os slides para ele?
+
+Porque o designer precisaria da mesma skill da Tarea, e um agente a mais só acrescenta uma passagem
+de bastão. O Chef escreve no plano "slides com a skill `tarea`", o Dev gera e a verificação confere
+o resultado visualmente. Um agente separado só se justifica quando há algo que o Dev não tem: outro
+modelo melhor para o trabalho visual, ou duas tarefas em paralelo. Isso se mede antes de decidir.
+
+---
+
+## GitHub e PRs
+
+### Por que não uma chave de acesso (deploy key) para o servidor?
+
+Uma deploy key só faz `git clone` e `git push`. Ela não abre PR, não comenta e não lê issues, porque
+isso é a API do GitHub, que pede uma conta. Por isso o servidor entra como a **conta bot**: ela é
+convidada só para os repositórios da cozinha e faz tudo o que um colaborador faz neles.
+
+### Como vou de "eu aprovo cada PR" para merge automático?
+
+Em duas fases. **Fase 1:** a regra é eu aprovar cada PR, e cada um vira uma linha em
+`metricas/registro.tsv` dizendo se concordei. **Fase 2:** quando um tipo de mudança atinge a escada
+(≥ 20 PRs amostrados, 0 escapes, verificação correta ≥ 95 %), o bot passa a dar merge sozinho nesse
+tipo, e eu continuo provando por amostragem.
+
+Num repositório privado com o plano Free, o GitHub não deixa travar a `main` (branch protection é
+do Pro). Até lá, a regra da fase 1 é garantida pelas instruções dos agentes e pela melhoria semanal,
+que acusa qualquer merge feito sem a minha aprovação.
+
 ---
 
 ## O trabalho de um pedido

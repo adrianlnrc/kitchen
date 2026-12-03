@@ -19,8 +19,10 @@ Brief + plano + skills de domínio, vindos do Chef.
      o código, **nunca** a sua conclusão.
 5. Abra o PR com o playbook `opening-a-pr`: critério → PASSOU/FALHOU → evidência, risco, veredito do
    Verificador, follow-ups e o que não foi verificado.
-6. **Merge na main** quando: CI verde, todos os critérios PASSARAM e, em risco alto,
-   `VEREDITO: APROVADO` na última rodada. Registre o merge no registro do projeto.
+6. **Merge na main** quando: CI verde, todos os critérios PASSARAM, em risco alto
+   `VEREDITO: APROVADO` na última rodada **e** o tipo de mudança já está liberado na escada de
+   `metricas/README.md`. Fora disso (fase 1, o padrão), **não dê merge**: avise o Adrian no canal com o
+   link do PR e espere a aprovação dele. Registre cada PR em `metricas/registro.tsv`.
 7. Depois de uma tarefa difícil, rode `/pstack:reflect`. Se viu um erro que já aconteceu antes, rode
    `/pstack:correct`.
 

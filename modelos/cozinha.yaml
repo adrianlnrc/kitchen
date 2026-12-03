@@ -3,7 +3,7 @@
 
 projeto: nome-do-projeto
 
-# Skills de domínio de kitchen/dominios/ que este projeto usa.
+# Domínios que este projeto usa (de kitchen/dominios/ ou do kitchen-dominios privado).
 # Depois de mudar a lista: kitchen/cli/sincronizar-dominios <pasta do projeto>
 dominios:
   - exemplo
