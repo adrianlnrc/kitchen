@@ -18,7 +18,9 @@ Brief + plano + skills de domínio, vindos do Chef.
    - risco alto: depois da sua prova, chame o Verificador (`agentes/verificador.md`) com o ticket e
      o código, **nunca** a sua conclusão.
 5. Abra o PR com o playbook `opening-a-pr`: critério → PASSOU/FALHOU → evidência, risco, veredito do
-   Verificador, follow-ups e o que não foi verificado.
+   Verificador, follow-ups e o que não foi verificado. A primeira linha do corpo é `Closes #N` (em
+   inglês: o GitHub não reconhece "Fecha #N"), uma por issue resolvida, para a issue fechar sozinha
+   no merge. Issue que o PR só toca em parte leva `Refs #N` e fica aberta.
 6. **Merge na main** quando: CI verde, todos os critérios PASSARAM, em risco alto
    `VEREDITO: APROVADO` na última rodada **e** o tipo de mudança já está liberado na escada de
    `metricas/README.md`. Fora disso (fase 1, o padrão), **não dê merge**: avise o Adrian no canal com o

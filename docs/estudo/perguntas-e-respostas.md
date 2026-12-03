@@ -132,6 +132,14 @@ Num repositório privado com o plano Free, o GitHub não deixa travar a `main` (
 do Pro). Até lá, a regra da fase 1 é garantida pelas instruções dos agentes e pela melhoria semanal,
 que acusa qualquer merge feito sem a minha aprovação.
 
+### Como a issue fecha quando o PR que a corrige entra na main?
+
+O Dev começa o corpo do PR com `Closes #N`. No merge para a branch padrão, o GitHub fecha a issue
+sozinho e liga uma à outra. As palavras têm de ser as do GitHub em inglês (`Closes`, `Fixes`,
+`Resolves`): "Fecha #7" não conta, e foi por isso que a #7 ficou aberta depois do merge do #14. PR
+que só resolve parte de uma issue usa `Refs #N`, que liga sem fechar. Fechar o PR sem merge não
+fecha nada. A regra está no passo 5 de `agentes/dev.md`.
+
 ---
 
 ### Dá para aprovar com um botão, sem digitar "ok"?
