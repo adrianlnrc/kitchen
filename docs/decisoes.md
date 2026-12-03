@@ -125,6 +125,7 @@ Depois de ler o handoff da sessão paralela sobre o OpenBot (documento privado, 
 |---|---|
 | — | **Time de startup à parte da brigada:** Growth, Produto (lidera o canal), Atendimento, Jurídico e Financeiro, em `times/startup/`. Não mexe em código nem em repositório de projeto, e não muda a regra de que expertise de código entra por skill de domínio. Testa três formas: pedido no canal com consolidação, rotina de cada um e atendimento com escalonamento. Empresa do teste: a fictícia Comandinha. Os bots recomendam; o Adrian decide e executa. |
 | — | Time novo nasce de `times/<time>/time.json` com `cli/gerar-importacao-time`; as instruções ficam no repositório e chegam pelo pull automático. |
+| — | **Descrição de agente e instruções de canal só apontam para os arquivos.** Nada de resumo do papel no OpenBot: o texto diz quem o agente é, que a fonte da verdade são `agentes/` (ou `times/<time>/`) e que eles mudam por PR. Mudar uma regra é mudar o arquivo; o OpenBot não precisa ser editado de novo. Vale para a brigada e para os times (`cli/gerar-importacao`, `cli/gerar-importacao-time`). |
 
 ## Backlog
 

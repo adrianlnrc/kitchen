@@ -251,6 +251,13 @@ dela. Depois disso:
 O topic fica no GitHub, não num arquivo do `kitchen`, porque o `kitchen` é público e o nome do
 repositório de um cliente não pode aparecer nele.
 
+### Preciso atualizar a descrição dos bots no OpenBot quando uma regra muda?
+
+Não. A descrição de cada bot e as instruções de cada canal só dizem quem ele é e mandam ler os
+arquivos do kitchen (`agentes/` ou `times/<time>/`), que são a fonte da verdade. A regra muda por PR
+no arquivo, o servidor puxa em até 5 min e o bot lê a versão nova na próxima tarefa. A memória do bot
+guarda só fatos (quem é o dono, onde fica a cozinha), nunca regra.
+
 ### Por que o topic `cozinha` no repositório?
 
 É como a varredura sabe quais repositórios são projetos da cozinha, sem lista. A conta bot é

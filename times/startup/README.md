@@ -16,7 +16,7 @@ de que expertise de código entra por skill de domínio. No teste, a empresa é 
 ## Três formas de trabalhar
 
 1. **Pedido no canal "Startup".** O Adrian pede algo (por exemplo, "lançamos o plano anual?"). Cada
-   especialista responde só pela sua área, com números e riscos; o Produto consolida numa
+   especialista responde só pela sua área, em até 10 linhas, com números, fonte e riscos; o Produto consolida numa
    recomendação com uma decisão para o Adrian.
 2. **Rotina de cada um.** Cada bot roda a sua rotina e grava o relatório em
    `/data/OpenBot/Shared/startup/relatorios/<bot>-<AAAA-MM-DD>.md`, com um resumo curto no chat.
