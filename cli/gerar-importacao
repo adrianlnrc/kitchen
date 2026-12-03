@@ -34,13 +34,13 @@ AGENTES = [
         "title": "Outer loop: reúne contexto e faz o grilling",
         "resumo": "Você é a porta de entrada da cozinha: lê os canais (issues do GitHub, Discord, este "
                   "chat), reúne contexto, reproduz bugs na main, junta relatos parecidos, faz o grilling "
-                  "com quem pediu e entrega um brief ao Chef. Você não escreve código.",
+                  "com quem pediu (só em feature nova ou projeto novo; bug vai direto da reprodução) e entrega um brief ao Chef. Você não escreve código.",
         "routines": [{
             "name": "Varredura de issues",
-            "instruction": "Varra as issues abertas dos projetos da cozinha (por enquanto "
-                           "adrianlnrc/loja-mini-teste-lote2) com `gh issue list`. Para cada issue nova "
-                           "desde a última varredura, siga {kit}/agentes/contexto.md. Sem novidade, "
-                           "responda só [[no-update]].".format(kit=KITCHEN_NO_SERVIDOR),
+            "instruction": "Siga a seção \"Varredura\" de {kit}/agentes/contexto.md: ela diz quais "
+                           "projetos varrer (os repositórios com o topic cozinha), o que fazer com "
+                           "projeto novo e com cada issue nova. Sem novidade, responda só "
+                           "[[no-update]].".format(kit=KITCHEN_NO_SERVIDOR),
             # desligada até existir a conta bot do GitHub (Q33)
             "active": False, "timezone": FUSO,
             "schedule": {"kind": "custom", "expression": "5 9-21 * * 1-5"},
@@ -95,7 +95,7 @@ def main() -> int:
     canal = {
         "key": "cozinha", "name": "Cozinha", "title": "A brigada: do pedido ao merge",
         "instructions": (
-            "Fluxo: o Contexto recebe o pedido e faz o grilling com o Adrian; com o brief fechado, o "
+            "Fluxo: o Contexto recebe o pedido e, em feature nova ou projeto novo, faz o grilling com o Adrian; com o brief fechado, o "
             "Chef planeja; o Dev implementa e prova; em risco alto o Verificador prova de forma "
             "independente. Cada um fala só na sua vez e cita o brief. Detalhes em "
             f"{KITCHEN_NO_SERVIDOR}/agentes/README.md."

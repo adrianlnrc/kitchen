@@ -4,7 +4,7 @@ Quatro papéis. A expertise de uma área entra por **skill de domínio**, não p
 
 | Papel | Arquivo | Loop | Faz | Nunca faz |
 |---|---|---|---|---|
-| Agente de contexto | [contexto.md](contexto.md) | outer | Lê os canais, reúne contexto, reproduz, junta padrões, faz o grilling e escreve o brief | Escrever código |
+| Agente de contexto | [contexto.md](contexto.md) | outer | Lê os canais, reúne contexto, reproduz, junta padrões, faz o grilling (só feature nova e projeto novo) e escreve o brief | Escrever código |
 | Chef | [chef.md](chef.md) | inner | Transforma o brief em plano e escolhe as skills de domínio | Implementar |
 | Dev | [dev.md](dev.md) | inner | Implementa, prova no sistema rodando, abre o PR, faz o merge só quando o tipo de mudança estiver liberado na escada | Fazer merge sem verificação ou sem liberação |
 | Verificador | [verificador.md](verificador.md) | inner | Prova de forma independente as entregas de risco alto | Editar o projeto |

@@ -14,7 +14,7 @@
     "estado": {
       "cor": "fbca04",
       "valores": {
-        "triagem": "Com o Contexto: reunindo contexto e fazendo o grilling",
+        "triagem": "Com o Contexto: reunindo contexto, reproduzindo e, em feature nova, fazendo o grilling",
         "aguardando-adrian": "Parada numa pergunta ou aprovação do Adrian",
         "pronta": "Brief fechado; com o Chef e o Dev",
         "em-andamento": "O Dev está implementando",

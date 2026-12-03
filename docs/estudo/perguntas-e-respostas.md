@@ -207,7 +207,8 @@ Quatro camadas ao mesmo tempo:
 
 ### O que é o brief?
 
-O texto que o Contexto entrega ao Chef depois do grilling: projeto, pedido, intenção em uma frase,
+O texto que o Contexto entrega ao Chef depois do grilling (feature nova, projeto novo) ou direto da
+reprodução (bug): projeto, pedido, intenção em uma frase,
 **pronto quando** (cada critério diz onde e como observar), fora do escopo, reprodução com
 evidência, relatos agrupados. Modelo em `agentes/contexto.md`.
 
@@ -239,14 +240,23 @@ dela. Depois disso:
 
 1. O Adrian convida a conta bot com escrita e põe o topic `cozinha` no repositório. A varredura do
    Contexto pega todo repositório com esse topic; não há lista para editar.
-2. O primeiro pedido passa pelo grilling. Sem `cozinha.yaml`, o Contexto pergunta os domínios e o
-   primeiro PR cria o arquivo a partir de `modelos/cozinha.yaml`.
+2. Na varredura seguinte (até 1 hora), o Contexto vê que falta o `cozinha.yaml` e roda
+   `cli/iniciar-projeto`: cria a `dev`, aplica as labels e abre a issue de início. O grilling dela
+   fecha os domínios, como o app sobe sem segredos e o que é risco alto; o primeiro PR do Dev cria o
+   `cozinha.yaml` e a `verify-<projeto>`, e chega à `main` pela promoção.
 3. O Chef roda `cli/sincronizar-dominios`, que copia para o projeto as skills dos domínios declarados.
 4. O Dev cria a skill `verify-<projeto>` com o `create-verification-skill` do pstack antes da
    primeira prova.
 
 O topic fica no GitHub, não num arquivo do `kitchen`, porque o `kitchen` é público e o nome do
 repositório de um cliente não pode aparecer nele.
+
+### Por que o topic `cozinha` no repositório?
+
+É como a varredura sabe quais repositórios são projetos da cozinha, sem lista. A conta bot é
+colaboradora em vários repositórios, e nem todos devem ser varridos. Uma lista ficaria no `kitchen`,
+que é público, e exporia o nome dos clientes; o topic fica no próprio repositório, que é privado.
+Entrar ou sair da brigada é pôr ou tirar o topic.
 
 ### E um projeto num domínio novo?
 
@@ -342,9 +352,9 @@ decide ali o que se repetiu. Na cozinha isso ganhou duas peças:
 
 ### Onde fica a lista de alavancas a construir?
 
-Em **issues com a label `alavanca`** no repositório de destino (o projeto, o `kitchen` ou os
-domínios). Mudança de skill, `CLAUDE.md` ou doc vai com a label `melhoria`. As duas passam pelo
-fluxo normal: grilling comigo → Chef → Dev.
+Em **issues com a label `tipo:alavanca`** no repositório de destino (o projeto, o `kitchen` ou os
+domínios). Mudança de skill, `CLAUDE.md` ou doc vai com a label `tipo:melhoria`. As duas passam pelo
+fluxo normal, sem grilling (a aprovação por cartão já fixou o pedido): Contexto → Chef → Dev.
 
 ### Quem atualiza o `CLAUDE.md`, as skills e os docs?
 

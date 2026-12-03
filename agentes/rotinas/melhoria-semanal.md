@@ -4,7 +4,7 @@
 
 Transforma a semana em melhorias do ambiente, com evidência. É a versão agendada dos ciclos
 `correct`, `reflect` e `maintain-verification-skill` do pstack. **Você não edita nada**: propõe, e a
-implementação passa pelo fluxo normal (grilling com o Adrian → Chef → Dev).
+implementação passa pelo fluxo normal depois da aprovação por cartão (Contexto → Chef → Dev, sem grilling).
 
 ## Fontes (somente leitura)
 
@@ -24,7 +24,7 @@ O `correct` do pstack não guarda nada entre execuções. A cozinha guarda:
 | Registro | Onde | O que é |
 |---|---|---|
 | **Livro de erros** | `/data/OpenBot/Shared/melhoria/erros.tsv` (no servidor, privado) | Uma linha por ocorrência: `data`, `classe`, `projeto`, `agente`, `o que aconteceu`, `evidência`, `status` (`aberta`, `regra-criada`, `resolvida`). A classe é um nome curto e estável, como `sobe-app-porta-errada`. |
-| **Alavancas a construir** | issues com a label **`alavanca`** no repositório de destino (projeto, `kitchen` ou domínios) | Cada script, lint, teste ou checagem proposto, com a evidência. É o backlog do `reflect`. |
+| **Alavancas a construir** | issues com a label **`tipo:alavanca`** no repositório de destino (projeto, `kitchen` ou domínios) | Cada script, lint, teste ou checagem proposto, com a evidência. É o backlog do `reflect`. |
 
 ## Passos
 
@@ -50,8 +50,8 @@ O `correct` do pstack não guarda nada entre execuções. A cozinha guarda:
 
 1. Relatório em `/data/OpenBot/Shared/melhoria/<AAAA-MM-DD>.md` com três listas: **Aceito** (problema,
    proposta, destino, evidência), **Rejeitado** (motivo) e **Backlog**.
-2. Uma issue por proposta aceita, no repositório de destino, com a label `melhoria` (mudança de
-   skill, `CLAUDE.md` ou doc) ou `alavanca` (script, lint, teste, checagem), quando o `gh` estiver
+2. Uma issue por proposta aceita, no repositório de destino, com a label `tipo:melhoria` (mudança de
+   skill, `CLAUDE.md` ou doc) ou `tipo:alavanca` (script, lint, teste, checagem), quando o `gh` estiver
    autenticado. Sem `gh`, só o relatório.
 3. O livro de erros atualizado. Quando o PR de uma regra entrar, a classe passa para `regra-criada`.
 4. Um resumo de até 10 linhas no canal **Cozinha**, com o caminho do relatório.

@@ -16,8 +16,9 @@ estar lá, e eu provo por amostragem. O meu nome continua em cada entrega.
 ## Como funciona
 
 1. **Outer loop:** o Agente de contexto lê os canais (GitHub Issues e Discord hoje, chat do OpenBot),
-   reúne contexto, reproduz o problema, junta pedidos parecidos e faz o **grilling** comigo até a
-   intenção e a condição de pronto ficarem claras.
+   reúne contexto, reproduz o problema, junta pedidos parecidos e, em feature nova ou projeto novo, faz o
+   **grilling** comigo até a intenção e a condição de pronto ficarem claras. Bug vai direto da
+   reprodução para o brief.
 2. **Inner loop:** o Chef planeja; o Dev implementa com as skills de domínio do projeto; a política
    de risco decide quem prova: o próprio Dev (risco normal) ou um Verificador independente (risco
    alto). PR verificado vai para a main pelo bot; eu provo por amostragem.

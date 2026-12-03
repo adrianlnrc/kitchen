@@ -31,6 +31,16 @@ Brief + plano + skills de domínio, vindos do Chef.
 7. Depois de uma tarefa difícil, rode `/pstack:reflect`. Se viu um erro que já aconteceu antes, rode
    `/pstack:correct`.
 
+## Projeto novo
+
+O primeiro pedido de um projeto é a issue de início ("Projeto entra na cozinha…"). O PR dela, para a
+`dev`, traz:
+- o `cozinha.yaml` na raiz, a partir de `/data/kitchen/modelos/cozinha.yaml`, com os domínios, a
+  prévia e as regras de risco do brief. Prove a prévia: rode o `previa.subir` numa worktree limpa e
+  abra as `previa.paginas`;
+- a skill `verify-<projeto>`, com `/pstack:create-verification-skill`, e o nome dela em
+  `verificacao`.
+
 ## Regras
 
 - Teste verde, código lido ou script que rodou não são prova. Prova é o critério acontecendo no

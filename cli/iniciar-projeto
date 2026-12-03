@@ -1,0 +1,119 @@
+#!/usr/bin/env python3
+"""Prepara um repositório que acabou de entrar na cozinha (topic `cozinha`) para o fluxo.
+
+Uso:
+    cli/iniciar-projeto <dono/repo> [--aplicar]
+
+O Contexto roda na varredura, para todo projeto sem `cozinha.yaml` na branch padrão. Sem
+--aplicar, só mostra o que faria. Rodar de novo não repete nada.
+
+- Confere que a conta que roda tem escrita no repositório e que ele tem o topic `cozinha`.
+- Cria a branch `dev` a partir da branch padrão, se faltar (git flow).
+- Aplica as labels de modelos/labels.json (cli/padronizar-labels, sem apagar nada).
+- Abre a issue de início, se ainda não houver uma aberta: `tipo:feature`, `estado:triagem`. Ela
+  passa pelo grilling (domínios, como rodar o app sem segredos, o que é produção) e vira o primeiro
+  PR do Dev, que cria o `cozinha.yaml` e a skill `verify-<projeto>`.
+
+Não escreve na `main` nem na `dev`: o `cozinha.yaml` chega pelo git flow, como qualquer mudança.
+"""
+import json
+import subprocess
+import sys
+
+from _comum import RAIZ  # noqa: E402
+
+TITULO = "Projeto entra na cozinha: cozinha.yaml e verify-<projeto>"
+CORPO = """O repositório recebeu o topic `cozinha`. Antes do primeiro pedido, ele precisa de:
+
+- [ ] `cozinha.yaml` na raiz, a partir de `kitchen/modelos/cozinha.yaml`: domínios, branches,
+      prévia (como subir o app no servidor **sem segredos**, porta e páginas) e regras de risco.
+- [ ] skill `verify-<projeto>` (`/pstack:create-verification-skill`): como subir e provar o app.
+
+**Contexto:** faça o grilling com o Adrian aqui (é projeto novo): quais domínios, como o app roda
+sem segredos, o que é produção e o que é risco alto.
+**Dev:** um PR para a `dev` com os dois itens; a promoção leva o `cozinha.yaml` para a `main`.
+
+Aberta por `kitchen/cli/iniciar-projeto`."""
+
+
+def gh(*args: str) -> subprocess.CompletedProcess:
+    return subprocess.run(["gh", *args], capture_output=True, text=True, timeout=120)
+
+
+def ok(*args: str) -> str:
+    r = gh(*args)
+    if r.returncode:
+        raise SystemExit(f"FALHOU gh {' '.join(args)}: {r.stderr.strip()}")
+    return r.stdout
+
+
+def main() -> int:
+    a = [x for x in sys.argv[1:] if not x.startswith("--")]
+    aplicar = "--aplicar" in sys.argv
+    if len(a) != 1 or "/" not in a[0]:
+        print(__doc__)
+        return 2
+    repo = a[0]
+    info = json.loads(ok("repo", "view", repo, "--json",
+                         "defaultBranchRef,repositoryTopics,viewerPermission"))
+    if info["viewerPermission"] not in ("WRITE", "MAINTAIN", "ADMIN"):
+        print(f"FALHOU: a conta não tem escrita em {repo} ({info['viewerPermission']}). "
+              "O Adrian convida a conta bot com escrita.")
+        return 1
+    topics = [t["name"] for t in (info.get("repositoryTopics") or [])]
+    if "cozinha" not in topics:
+        print(f"FALHOU: {repo} não tem o topic `cozinha`.")
+        return 1
+    padrao = info["defaultBranchRef"]["name"]
+    passos = []
+
+    tem_yaml = gh("api", f"repos/{repo}/contents/cozinha.yaml?ref={padrao}").returncode == 0
+    print(f"== {repo} (branch padrão: {padrao})")
+    print(f"  cozinha.yaml na {padrao}: {'sim' if tem_yaml else 'não'}")
+
+    if gh("api", f"repos/{repo}/branches/dev").returncode:
+        sha = ok("api", f"repos/{repo}/git/ref/heads/{padrao}", "-q", ".object.sha").strip()
+        passos.append(("criar a branch dev a partir da " + padrao,
+                       lambda: ok("api", "-X", "POST", f"repos/{repo}/git/refs",
+                                  "-f", "ref=refs/heads/dev", "-f", f"sha={sha}")))
+    else:
+        print("  branch dev: já existe")
+
+    labels = [sys.executable, str(RAIZ / "cli" / "padronizar-labels"), repo]
+    previa = subprocess.run(labels, capture_output=True, text=True, timeout=600).stdout
+    pendentes = [l.strip() for l in previa.splitlines()
+                 if l.startswith("  ") and not l.strip().startswith(("fora do padrão", "em dia"))]
+    if pendentes:
+        passos.append((f"labels padrão ({len(pendentes)} passo(s))",
+                       lambda: subprocess.run(labels + ["--aplicar"], check=True,
+                                              capture_output=True, timeout=600)))
+    else:
+        print("  labels: em dia")
+
+    if not tem_yaml:
+        abertas = json.loads(ok("issue", "list", "-R", repo, "--state", "open", "--search",
+                                f'in:title "{TITULO}"', "--json", "number,title"))
+        existente = next((i for i in abertas if i["title"] == TITULO), None)
+        if existente:
+            print(f"  issue de início: #{existente['number']} já aberta")
+        else:
+            passos.append(("abrir a issue de início",
+                           lambda: print("  " + ok("issue", "create", "-R", repo, "--title", TITULO,
+                                                   "--body", CORPO, "--label", "tipo:feature",
+                                                   "--label", "estado:triagem").strip())))
+
+    for desc, _ in passos:
+        print(f"  {'fazendo' if aplicar else 'faria'}: {desc}")
+    if aplicar:
+        for _, fazer in passos:
+            fazer()
+        print(f"  aplicado: {len(passos)} passo(s)")
+    elif passos:
+        print("\nPrévia. Rode de novo com --aplicar para fazer.")
+    if not passos:
+        print("  em dia")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
