@@ -13,6 +13,9 @@ agente, não `/data/.claude` (usuário). Por isso, na pasta de cada agente da br
   (o plugin inteiro fica desligado).
 - `.claude/skills/<nome>` é um link para cada skill da cozinha em /data/kitchen/skills.
 
+Agente de um time à parte (descrição cita /data/kitchen/times/<time>/<papel>.md) recebe só o
+`CLAUDE.md`, que importa times/<time>/README.md e o arquivo do papel, e os plugins desligados.
+
 O papel vem da descrição do agente no OpenBot (que cita /data/kitchen/agentes/<papel>.md), então o
 apelido do agente pode mudar. Pode rodar de novo; o timer de servidor/atualizar-kitchen.sh roda
 depois de cada pull.
@@ -32,6 +35,14 @@ Arquivo gerado por `{kit}/servidor/ligar-instrucoes.py`. Não edite aqui: mude `
 
 @{kit}/agentes/README.md
 @{kit}/agentes/{papel}.md
+"""
+MODELO_TIME = """# {nome} · time {time}
+
+Arquivo gerado por `{kit}/servidor/ligar-instrucoes.py`. Não edite aqui: mude `{kit}/times/{time}/`
+por PR no `kitchen`; o servidor puxa sozinho a cada 5 min.
+
+@{kit}/times/{time}/README.md
+@{kit}/times/{time}/{papel}.md
 """
 
 
@@ -54,12 +65,12 @@ def skills_do_plugin(chave: str) -> dict[str, Path]:
     return {f.parent.name: f.parent for f in pasta.rglob("SKILL.md")}
 
 
-def liga_plugins(ws: Path) -> bool:
+def liga_plugins(ws: Path, ligados: bool = True) -> bool:
     usuario = json.loads(USUARIO.read_text()) if USUARIO.exists() else {}
     alvo = ws / ".claude" / "settings.json"
     novo = json.loads(alvo.read_text()) if alvo.exists() else {}
     novo["extraKnownMarketplaces"] = usuario.get("extraKnownMarketplaces", {})
-    novo["enabledPlugins"] = {PSTACK: True, MATT: False}
+    novo["enabledPlugins"] = {PSTACK: ligados, MATT: False}
     novo.pop("skillOverrides", None)
     alvo.parent.mkdir(parents=True, exist_ok=True)
     return escreve(alvo, json.dumps(novo, indent=2, ensure_ascii=False) + "\n")
@@ -92,12 +103,37 @@ def liga_skills(ws: Path, papel: str) -> list[str]:
     return feitos
 
 
+def liga_time(a: dict, desc: str) -> None:
+    """Agente de times/<time>/: CLAUDE.md com o README do time e o papel; plugins desligados."""
+    achado = [(t, p) for t, p in re.findall(rf"{KIT}/times/([a-z0-9-]+)/([a-z0-9-]+)\.md", desc)
+              if p != "README"]
+    if not achado:
+        return
+    time, papel = achado[0]
+    nome, ws = a["name"], Path(a["workspacePath"])
+    for f in ("README.md", f"{papel}.md"):
+        if not (KIT / "times" / time / f).is_file():
+            print(f"AVISO {nome}: falta {KIT}/times/{time}/{f}; não mexi")
+            return
+    if (ws / "AGENTS.md").exists():
+        print(f"AVISO {nome}: existe AGENTS.md, que o OpenBot lê antes do CLAUDE.md; não mexi")
+        return
+    mudou = []
+    if escreve(ws / "CLAUDE.md", MODELO_TIME.format(nome=nome, kit=KIT, time=time, papel=papel)):
+        mudou.append("CLAUDE.md")
+    if liga_plugins(ws, ligados=False):
+        mudou.append("plugins")
+    print(f"{nome} (time {time}, {papel}): {', '.join(mudou) if mudou else 'em dia'}")
+
+
 db = sqlite3.connect("file:/data/.config/OpenBot/openbot.db?mode=ro", uri=True)
 achados = set()
 for agent_id, js in db.execute("select agent_id, agent_json from projection_agents"):
     a = json.loads(js)
-    m = re.search(rf"{KIT}/agentes/({'|'.join(PAPEIS)})\.md", a.get("description", ""))
+    desc = a.get("description", "")
+    m = re.search(rf"{KIT}/agentes/({'|'.join(PAPEIS)})\.md", desc)
     if not m:
+        liga_time(a, desc)
         continue
     papel, nome, ws = m.group(1), a["name"], Path(a["workspacePath"])
     for f in ("README.md", f"{papel}.md"):

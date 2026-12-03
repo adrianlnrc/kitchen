@@ -251,6 +251,30 @@ dela. Depois disso:
 O topic fica no GitHub, não num arquivo do `kitchen`, porque o `kitchen` é público e o nome do
 repositório de um cliente não pode aparecer nele.
 
+### O README é por time ou por projeto? Como o bot monta o contexto?
+
+Por **time** (grupo de agentes): `agentes/README.md` são as regras da brigada de código, em qualquer
+projeto; `times/startup/README.md`, as do time de startup. O que é de um **projeto** mora no projeto:
+para a brigada, no repositório dele (`cozinha.yaml`, `CLAUDE.md`, `verify-<projeto>`, domínios); para
+o time de startup, nos dados da empresa (hoje a fictícia, em `times/startup/empresa/`; uma empresa
+real teria os dados num lugar privado, nunca no `kitchen`).
+
+A cada tarefa o bot junta, de cima para baixo:
+
+| Camada | Onde | Muda |
+|---|---|---|
+| Quem sou | descrição no OpenBot (só aponta para os arquivos) | nunca |
+| Regras do time | `README.md` do time | por PR |
+| O meu papel | `<papel>.md` | por PR |
+| O projeto | repositório do projeto / dados da empresa | a cada projeto |
+| Fatos | memória do OpenBot (dono, onde fica a cozinha) | raramente |
+| A conversa | o chat atual; some com `new-chat` | a cada tarefa |
+
+Como chega ao bot: o `servidor/ligar-instrucoes.py` grava na pasta de cada agente um `CLAUDE.md` com
+`@` para o README e o arquivo do papel (da brigada em `agentes/`, de um time em `times/<time>/`), e o
+Claude Code relê esses imports a cada mensagem. O papel sai do caminho que a descrição cita; agente
+de time fica com os plugins desligados.
+
 ### Preciso atualizar a descrição dos bots no OpenBot quando uma regra muda?
 
 Não. A descrição de cada bot e as instruções de cada canal só dizem quem ele é e mandam ler os
