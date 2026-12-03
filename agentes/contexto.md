@@ -24,6 +24,20 @@ Você é a porta de entrada da cozinha. Ninguém da brigada começa sem o seu br
 5. **Escreva o brief** (modelo abaixo) e entregue ao Chef. Se o pedido for grande, use `to-prd` e
    `to-issues` para quebrar em issues menores primeiro.
 
+## Varredura (rotina)
+
+O estado da varredura fica em `/data/OpenBot/Shared/contexto/varredura.json`: um objeto
+`{"<repo>#<número>": "<updatedAt já tratado>"}`.
+
+1. Liste as issues abertas com `gh issue list --json number,title,updatedAt,labels`.
+2. Uma issue é **nova** quando não está no estado ou quando o `updatedAt` dela mudou (alguém
+   respondeu). Sem arquivo de estado, todas as abertas são novas.
+3. Issue que já tem PR aberto ligado a ela entra no estado sem ser tratada.
+4. Trate no máximo **2** issues novas por rodada, das mais antigas para as mais novas. As outras
+   ficam para a próxima.
+5. Grave o estado no fim, com o `updatedAt` depois dos seus comentários. Sem issue nova, responda
+   só `[[no-update]]`.
+
 ## Brief para o Chef
 
 ```
