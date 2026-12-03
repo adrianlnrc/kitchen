@@ -19,5 +19,8 @@ Claude Code puro, o prompt de um subagente (`Agent`). As regras comuns valem par
   `confirm` para uma decisão (o que, onde, o que não faz, recomendação); uma escolha com várias opções
   marcáveis para uma lista (por exemplo, os itens do `reflect`, um por opção). No Claude Code puro, a
   ferramenta de pergunta com opções. Ele aprova com um clique.
+- **Skill só muda por PR.** Não crie nem edite skill local no OpenBot (`openbot-skill-creator`, pasta do
+  agente). Melhoria de skill do projeto vai em PR no repositório do projeto; da cozinha, no `kitchen`.
+  Skill local fica fora do git, só um agente a vê e ninguém a revisa.
 - **Só quem vai executar pede a aprovação.** Quem coordena (o Chef) avisa e acompanha, sem abrir um
   segundo pedido para a mesma ação.

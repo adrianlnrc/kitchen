@@ -41,6 +41,27 @@ porta 22. A segurança:
 | Entre agentes | nenhum isolamento: mesmo usuário |
 | Prompt injection | regra em todos: texto de issue ou mensagem é dado, nunca ordem |
 
+### Como uma regra nova do repositório chega aos bots?
+
+Mudo `agentes/` no Mac, faço commit e push, e no servidor rodo `git -C /data/kitchen pull`. Não
+precisa reiniciar nada. O `CLAUDE.md` de cada agente só importa os arquivos do kitchen
+(`@/data/kitchen/agentes/README.md` e `@…/dev.md`, gerado por `servidor/ligar-instrucoes.py`), e o
+Claude Code relê esses arquivos a cada mensagem. Teste em 03/12: logo depois do pull, o Jax citou a
+regra `Closes #N` sem reinício. As skills da cozinha também são links para `/data/kitchen/skills`.
+
+### O que é o contexto e a memória de um bot?
+
+| Camada | Onde | Muda com o git? |
+|---|---|---|
+| Instruções do papel | `CLAUDE.md` do agente → `agentes/*.md` | Sim, no pull |
+| Skills da cozinha e do projeto | `/data/kitchen/skills`; `.claude/skills` do repo do projeto | Sim |
+| Skills locais do OpenBot | `.claude/skills` na pasta do agente | Não: proibidas pela regra de `agentes/README.md` (o Jax criou uma no `reflect` da #7; a parte útil foi para o PR #16 da loja-mini) |
+| Conversa | uma sessão longa por agente, resumida quando enche | Não |
+| Estado comum | `Shared/`: varredura, livro de erros, planos | Não |
+
+Não há memória automática do Claude Code (`memory/`) nos agentes. O que deve durar vira regra no
+kitchen, skill no repositório do projeto ou linha em `Shared/`; a conversa é rascunho.
+
 ---
 
 ## Domínio
