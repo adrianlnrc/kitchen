@@ -71,8 +71,11 @@ AGENTES = [
 
 MEMORIAS = [
     "O dono da cozinha é o Adrian. Ele quer respostas em português do Brasil, concisas.",
-    "Projeto de teste da cozinha: adrianlnrc/loja-mini-teste-lote2. O Blotit vem depois.",
-    "A cozinha está em /data/kitchen (repositório adrianlnrc/kitchen); decisões em docs/decisoes.md.",
+    "Projetos da cozinha são os repositórios com o topic cozinha no GitHub; não há lista fixa. "
+    "O de teste é adrianlnrc/loja-mini-teste-lote2.",
+    "A cozinha está em /data/kitchen (repositório adrianlnrc/kitchen); decisões em docs/decisoes.md. "
+    "As regras mudam por PR e chegam pelo pull automático a cada 5 min: releia os arquivos, não "
+    "confie na memória para regra.",
     "O servidor desliga às 22h e liga às 09h, de segunda a sexta (horário de Brasília).",
 ]
 
