@@ -1,0 +1,143 @@
+#!/usr/bin/env python3
+"""Abre um app que roda em localhost no servidor para o Adrian testar no navegador (Mac ou iPhone).
+
+Uso (dentro do container do OpenBot):
+    cli/previa abrir <porta_do_app> [--nome <texto>]   abre a prévia; imprime o link
+    cli/previa fechar <vaga | porta_do_app | --todas>
+    cli/previa lista
+
+Funciona com qualquer projeto: o app continua escutando só em 127.0.0.1, e este script põe na
+frente dele um encaminhador TCP numa vaga de 8800 a 8809 (0.0.0.0). O container publica essas
+portas só no localhost do servidor, e o `tailscale serve` do servidor as entrega em HTTPS para os
+aparelhos da tailnet (servidor/previa-tailnet.sh). Nada fica público na internet.
+
+O link sai como https://<PREVIA_HOST>:<vaga>. PREVIA_HOST é o nome do servidor na tailnet, vindo do
+ambiente (configurado no settings dos agentes por servidor/ferramentas.sh); sem ele, o link sai com
+<servidor>.
+"""
+import asyncio
+import json
+import os
+import signal
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+VAGAS = range(8800, 8810)
+ESTADO = Path(os.environ.get("PREVIA_ESTADO", "/data/OpenBot/Shared/previa"))
+
+
+def link(vaga: int) -> str:
+    return f"https://{os.environ.get('PREVIA_HOST', '<servidor>')}:{vaga}"
+
+
+def vivo(pid: int) -> bool:
+    try:
+        os.kill(pid, 0)
+        return True
+    except OSError:
+        return False
+
+
+def abertas() -> dict[int, dict]:
+    ESTADO.mkdir(parents=True, exist_ok=True)
+    res = {}
+    for f in ESTADO.glob("*.json"):
+        d = json.loads(f.read_text())
+        if vivo(d["pid"]):
+            res[d["vaga"]] = d
+        else:
+            f.unlink()
+    return res
+
+
+async def encaminhar(vaga: int, porta: int) -> None:
+    async def tubo(r: asyncio.StreamReader, w: asyncio.StreamWriter) -> None:
+        try:
+            while dados := await r.read(65536):
+                w.write(dados)
+                await w.drain()
+        except (ConnectionError, asyncio.CancelledError):
+            pass
+        finally:
+            w.close()
+
+    async def cliente(r: asyncio.StreamReader, w: asyncio.StreamWriter) -> None:
+        try:
+            ar, aw = await asyncio.open_connection("127.0.0.1", porta)
+        except OSError:
+            w.write(b"HTTP/1.1 502 Bad Gateway\r\nContent-Type: text/plain\r\n\r\n"
+                    b"O app da previa nao esta rodando.\n")
+            await w.drain()
+            w.close()
+            return
+        await asyncio.gather(tubo(r, aw), tubo(ar, w))
+
+    srv = await asyncio.start_server(cliente, "0.0.0.0", vaga)
+    async with srv:
+        await srv.serve_forever()
+
+
+def abrir(porta: int, nome: str) -> int:
+    atuais = abertas()
+    for d in atuais.values():
+        if d["porta"] == porta:
+            print(f"já aberta: {link(d['vaga'])} → 127.0.0.1:{porta} ({d['nome']})")
+            return 0
+    livre = next((v for v in VAGAS if v not in atuais), None)
+    if livre is None:
+        print("FALHOU: as 10 vagas de prévia estão ocupadas. Feche uma: cli/previa lista")
+        return 1
+    if subprocess.run(["curl", "-s", "-o", "/dev/null", f"http://127.0.0.1:{porta}/"]).returncode:
+        print(f"AVISO: nada responde em 127.0.0.1:{porta} ainda; a prévia abre mesmo assim")
+    pid = os.fork()
+    if pid == 0:
+        os.setsid()
+        fd = os.open(os.devnull, os.O_RDWR)
+        for n in (0, 1, 2):
+            os.dup2(fd, n)
+        asyncio.run(encaminhar(livre, porta))
+        os._exit(0)
+    (ESTADO / f"{livre}.json").write_text(json.dumps(
+        {"vaga": livre, "porta": porta, "nome": nome, "pid": pid,
+         "aberta_em": time.strftime("%Y-%m-%dT%H:%M:%S")}, ensure_ascii=False))
+    time.sleep(0.3)
+    if not vivo(pid):
+        print(f"FALHOU ao abrir a vaga {livre}")
+        return 1
+    print(f"aberta: {link(livre)} → 127.0.0.1:{porta} ({nome})")
+    return 0
+
+
+def fechar(alvo: str) -> int:
+    atuais = abertas()
+    alvos = list(atuais.values()) if alvo == "--todas" else [
+        d for d in atuais.values() if str(d["vaga"]) == alvo or str(d["porta"]) == alvo]
+    if not alvos:
+        print(f"nenhuma prévia aberta para {alvo}")
+        return 1
+    for d in alvos:
+        os.kill(d["pid"], signal.SIGTERM)
+        (ESTADO / f"{d['vaga']}.json").unlink(missing_ok=True)
+        print(f"fechada: {d['vaga']} ({d['nome']})")
+    return 0
+
+
+def main() -> int:
+    a = sys.argv[1:]
+    if a[:1] == ["abrir"] and len(a) >= 2:
+        nome = a[a.index("--nome") + 1] if "--nome" in a else f"porta {a[1]}"
+        return abrir(int(a[1]), nome)
+    if a[:1] == ["fechar"] and len(a) == 2:
+        return fechar(a[1])
+    if a[:1] == ["lista"]:
+        for v, d in sorted(abertas().items()):
+            print(f"{link(v)} → 127.0.0.1:{d['porta']}  {d['nome']}  desde {d['aberta_em']}")
+        return 0
+    print(__doc__)
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

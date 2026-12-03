@@ -103,6 +103,20 @@ Depois de ler o handoff da sessão paralela sobre o OpenBot (documento privado, 
 | — | O servidor acessa o GitHub pela **conta bot** (Q33), que também abre os PRs. A conta bot é a **segunda conta do Adrian**, colaboradora com escrita só nos repositórios da cozinha. Uma deploy key não serve: ela só faz `git push`, não abre PR. O login é feito com `gh auth login` pelo navegador, entrando como a conta bot. Correção da Q33: um token fine-grained de outra conta não acessa repositórios pessoais do Adrian. |
 | — | **Fase 1:** o Adrian aprova cada PR e os agentes nunca dão merge. **Fase 2:** merge automático por tipo de mudança, quando a escada de `metricas/README.md` for atingida. |
 
+## Rodada 10 — 2026-12-03 (depois do primeiro teste de ponta a ponta)
+
+| # | Decisão |
+|---|---|
+| — | Correção da Q22: das skills do Matt Pocock, os agentes ficam **só com o `grilling`, e só no Contexto**, para alinhar a intenção quando um pedido for ambíguo. O plugin fica desligado nos outros papéis. |
+| — | Skill só muda **por PR**; nenhum agente cria skill local no OpenBot. |
+| — | A `main` do `kitchen` **só aceita PR** (ruleset com 1 aprovação; o Adrian passa por cima). O registro de métricas também vai por PR. |
+| — | O servidor atualiza `kitchen` e `kitchen-dominios` sozinho, a cada 5 min (`servidor/atualizar-kitchen.sh`). |
+| — | Projeto da cozinha é o repositório com o topic **`cozinha`** no GitHub; o Adrian cria o repositório, convida a conta bot e põe o topic. |
+| — | Correção da Q34: **git flow padrão** em todo projeto. O Dev abre o PR para a **`dev`** e **ele mesmo dá o merge** com CI e prova verdes (em risco alto, depois do APROVADO do Verificador); o **Chef leva ao Adrian o roteiro de teste** (como abrir a `dev` rodando, o que conferir); o Adrian testa; o Chef abre o PR de promoção `dev` → `main` e só dá o merge na **`main` com review APPROVED da conta do Adrian** (feita por ele no GitHub ou pelo Claude Code a pedido dele). A issue fecha na promoção (`Closes #N`). Desenho: [git-flow.png](git-flow.png). |
+| — | **Prévia da `dev` para o Adrian, em qualquer projeto:** o Chef sobe o app no servidor e abre `cli/previa`, um encaminhador numa vaga de 8800 a 8809; o `tailscale serve` leva a vaga à tailnet em HTTPS, e o Adrian abre o link no Mac ou no iPhone. Nada fica público. Prints desktop e celular com `cli/print-tela`. A hospedagem de sites do OpenBot não serve: só estática e pública. |
+| — | Repositório privado no plano Free não tem ruleset: lá, a regra da `main` é garantida só pelas instruções e pela melhoria semanal. GitHub Pro resolve. |
+| — | **Labels padrão** `grupo:valor` em português, uma cor por grupo (`tipo`, `estado`, `risco`, `origem`), em `modelos/labels.json`, aplicadas por `cli/padronizar-labels`. |
+
 ## Backlog
 
 - Outer loop via Linear (avaliar).

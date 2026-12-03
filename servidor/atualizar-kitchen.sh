@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Fase 2: mantém /data/kitchen (a cópia do kitchen dentro do container) igual ao GitHub. Rode no
-# desktop, sem sudo (usuário no grupo docker), de dentro da pasta servidor/ do kitchen.
+# Fase 2: mantém /data/kitchen e /data/kitchen-dominios (as cópias dentro do container) iguais ao
+# GitHub. Rode no desktop, sem sudo (usuário no grupo docker), de dentro da pasta servidor/ do
+# kitchen.
 #
 #   ./atualizar-kitchen.sh              atualiza agora
 #   ./atualizar-kitchen.sh --instalar   liga um timer do systemd que atualiza a cada 5 min
@@ -53,15 +54,23 @@ falhou() {
   exit 1
 }
 
-mudado=$(no_container git -C "$K" status --porcelain)
-[[ -z "$mudado" ]] || falhou "cópia local alterada fora de PR: $(echo "$mudado" | tr '\n' ' ')"
-antes=$(no_container git -C "$K" rev-parse HEAD)
-no_container git -C "$K" pull -q --ff-only || falhou "git pull --ff-only recusou (commit local ou histórico reescrito)"
-depois=$(no_container git -C "$K" rev-parse HEAD)
-[[ "$antes" == "$depois" ]] && exit 0
+atualiza() {  # atualiza <pasta>; imprime "mudou" quando a cópia avançou
+  local r=$1 mudado antes depois
+  no_container test -d "$r/.git" || return 0
+  mudado=$(no_container git -C "$r" status --porcelain)
+  [[ -z "$mudado" ]] || falhou "$r alterado fora de PR: $(echo "$mudado" | tr '\n' ' ')"
+  antes=$(no_container git -C "$r" rev-parse HEAD)
+  no_container git -C "$r" pull -q --ff-only || falhou "$r: git pull --ff-only recusou (commit local ou histórico reescrito)"
+  depois=$(no_container git -C "$r" rev-parse HEAD)
+  [[ "$antes" == "$depois" ]] && return 0
+  echo "$r: ${antes:0:7} → ${depois:0:7}" >&2
+  no_container git -C "$r" log --oneline "$antes..$depois" >&2
+  echo mudou
+}
 
-echo "kitchen: ${antes:0:7} → ${depois:0:7}"
-no_container git -C "$K" log --oneline "$antes..$depois"
-# Skill nova ou apagada na cozinha: refaz os links. Agente novo: gera o CLAUDE.md dele.
+k=$(atualiza "$K")
+atualiza /data/kitchen-dominios >/dev/null
+[[ -n "$k" ]] || exit 0
+# Skill nova ou apagada na cozinha, regra nova ou agente novo: refaz os links e os CLAUDE.md.
 no_container env CLAUDE_SKILLS_DIR=/data/.claude/skills "$K/cli/instalar-cozinha" >/dev/null
-no_container python3 "$K/servidor/ligar-instrucoes.py" >/dev/null
+no_container python3 "$K/servidor/ligar-instrucoes.py"

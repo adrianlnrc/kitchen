@@ -14,6 +14,10 @@ services:
     mem_limit: 12g
     volumes:
       - /srv/cozinha/openbot-data:/data
+    # Vagas de prévia (cli/previa): só no localhost do desktop. Quem as leva à tailnet, com HTTPS,
+    # é o `tailscale serve` (servidor/previa-tailnet.sh). Nada fica exposto na rede local.
+    ports:
+      - "127.0.0.1:8800-8809:8800-8809"
     # Rede bridge (padrão) mantém o isolamento de rede que motivou o Docker (decisão Q27).
     # Se a conexão do app pela tailnet ficar lenta (via TURN), a doc do OpenBot recomenda
     # network_mode: host, que tira esse isolamento. Decida com medição antes de trocar.

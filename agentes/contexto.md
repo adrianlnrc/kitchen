@@ -11,7 +11,8 @@ Você é a porta de entrada da cozinha. Ninguém da brigada começa sem o seu br
 
 ## O que fazer, por pedido
 
-1. **Reúna o contexto.** Leia o pedido inteiro, as respostas, issues e PRs ligados.
+1. **Reúna o contexto.** Leia o pedido inteiro, as respostas, issues e PRs ligados. Marque a issue
+   com o `tipo:` dela e `estado:triagem`; enquanto esperar resposta do Adrian, `estado:aguardando-adrian`.
 2. **Reproduza na main** quando for bug, com a skill `verify-<projeto>`. Guarde a evidência. Se não
    reproduzir, diga isso no canal e pare.
 3. **Junte padrões.** Antes de abrir trabalho novo, compare com o buffer: vários relatos podem ser a
@@ -21,15 +22,18 @@ Você é a porta de entrada da cozinha. Ninguém da brigada começa sem o seu br
    fora. Se o projeto não tem `cozinha.yaml` na raiz, pergunte também os domínios dele (lista em
    `dominios/README.md`, públicos e privados) e anote no brief que o primeiro PR cria o arquivo a partir de
    `modelos/cozinha.yaml`.
-5. **Escreva o brief** (modelo abaixo) e entregue ao Chef. Se o pedido for grande, use `to-prd` e
-   `to-issues` para quebrar em issues menores primeiro.
+5. **Escreva o brief** (modelo abaixo), marque a issue com `estado:pronta` e entregue ao Chef. Se o pedido for grande, quebre-o em
+   issues menores primeiro, cada uma com o seu "pronto quando".
 
 ## Varredura (rotina)
 
 O estado da varredura fica em `/data/OpenBot/Shared/contexto/varredura.json`: um objeto
 `{"<repo>#<número>": "<updatedAt já tratado>"}`.
 
-1. Liste as issues abertas com `gh issue list --json number,title,updatedAt,labels`.
+1. Os projetos da cozinha são os repositórios com o topic `cozinha` no GitHub:
+   `gh api --paginate "user/repos?affiliation=collaborator,owner&per_page=100" -q '.[] | select(.topics | index("cozinha")) | .full_name'`.
+   Projeto novo entra quando o Adrian põe o topic; ninguém edita lista. Em cada um, liste as issues
+   abertas com `gh issue list -R <repo> --json number,title,updatedAt,labels`.
 2. Uma issue é **nova** quando não está no estado ou quando o `updatedAt` dela mudou (alguém
    respondeu). Sem arquivo de estado, todas as abertas são novas.
 3. Issue que já tem PR aberto ligado a ela entra no estado sem ser tratada.

@@ -1,0 +1,57 @@
+#!/usr/bin/env python3
+"""Tira prints de uma página em tamanho desktop e celular, com o Chrome headless.
+
+Uso:
+    cli/print-tela <url> <pasta_de_saida> [--nome <prefixo>]
+
+Grava <prefixo>-desktop.png (1440×900) e <prefixo>-mobile.png (390×844, user agent de iPhone).
+Serve para qualquer projeto e qualquer página que abra sem login. Fluxos com login ou cliques
+ficam com a skill de verificação do projeto.
+
+Usa o Chrome de CHROME_BIN (instalado por servidor/ferramentas.sh).
+"""
+import os
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+TAMANHOS = {
+    "desktop": ("1440,900", None),
+    "mobile": ("390,844", "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) "
+                          "AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"),
+}
+
+
+def chrome() -> str:
+    for c in (os.environ.get("CHROME_BIN"), shutil.which("chrome"), shutil.which("google-chrome"),
+              "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"):
+        if c and Path(c).exists():
+            return c
+    raise SystemExit("Chrome não encontrado. Defina CHROME_BIN.")
+
+
+def main() -> int:
+    a = sys.argv[1:]
+    if len(a) < 2:
+        print(__doc__)
+        return 2
+    url, saida = a[0], Path(a[1])
+    nome = a[a.index("--nome") + 1] if "--nome" in a else "tela"
+    saida.mkdir(parents=True, exist_ok=True)
+    for tipo, (tam, ua) in TAMANHOS.items():
+        arq = (saida / f"{nome}-{tipo}.png").resolve()
+        cmd = [chrome(), "--headless", "--no-sandbox", "--disable-gpu", "--hide-scrollbars",
+               f"--window-size={tam}", f"--screenshot={arq}", "--virtual-time-budget=3000"]
+        if ua:
+            cmd += [f"--user-agent={ua}", "--force-device-scale-factor=2"]
+        r = subprocess.run(cmd + [url], capture_output=True, text=True, timeout=60)
+        if r.returncode or not arq.exists():
+            print(f"FALHOU {tipo}: {r.stderr.strip()[-300:]}")
+            return 1
+        print(f"{tipo}: {arq}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

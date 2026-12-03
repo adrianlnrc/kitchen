@@ -1,0 +1,56 @@
+{
+  "_leia": "Labels padrão dos repositórios da cozinha: grupo:valor, minúsculas, em português, uma cor por grupo. Aplicadas por cli/padronizar-labels. 'antigas' renomeia uma label velha para a nova (as issues mantêm a marcação); o que não está aqui nem em 'antigas' só sai com --apagar.",
+  "grupos": {
+    "tipo": {
+      "cor": "1d76db",
+      "valores": {
+        "bug": "Algo não funciona como deveria",
+        "feature": "Comportamento novo pedido por alguém",
+        "melhoria": "Mudança em skill, CLAUDE.md ou doc (melhoria semanal, reflect)",
+        "alavanca": "Script, lint, teste ou checagem que torna um erro impossível",
+        "dominio": "Criar ou mudar uma skill de domínio"
+      }
+    },
+    "estado": {
+      "cor": "fbca04",
+      "valores": {
+        "triagem": "Com o Contexto: reunindo contexto e fazendo o grilling",
+        "aguardando-adrian": "Parada numa pergunta ou aprovação do Adrian",
+        "pronta": "Brief fechado; com o Chef e o Dev",
+        "em-andamento": "O Dev está implementando",
+        "em-revisao": "PR aberto, esperando o merge do Adrian"
+      }
+    },
+    "risco": {
+      "cor": "d93f0b",
+      "valores": {
+        "normal": "O Dev prova sozinho",
+        "alto": "Prova independente do Verificador"
+      }
+    },
+    "origem": {
+      "cor": "c5def5",
+      "valores": {
+        "follow-up": "Problema antigo achado numa verificação, fora do escopo do pedido",
+        "reflect": "Proposta do reflect ou da melhoria semanal"
+      }
+    }
+  },
+  "antigas": {
+    "bug": "tipo:bug",
+    "enhancement": "tipo:feature",
+    "melhoria": "tipo:melhoria",
+    "alavanca": "tipo:alavanca",
+    "licao": "tipo:alavanca",
+    "needs-triage": "estado:triagem",
+    "needs-info": "estado:aguardando-adrian",
+    "ready-for-human": "estado:aguardando-adrian",
+    "ready-for-agent": "estado:pronta",
+    "em-execucao": "estado:em-andamento",
+    "em-revisao": "estado:em-revisao",
+    "risco:verde": "risco:normal",
+    "risco:amarelo": "risco:normal",
+    "risco:vermelho": "risco:alto",
+    "follow-up": "origem:follow-up"
+  }
+}

@@ -8,6 +8,19 @@ projeto: nome-do-projeto
 dominios:
   - exemplo
 
+# Git flow: o trabalho entra na dev; só a promoção aprovada pelo Adrian chega à main (produção).
+branches:
+  dev: dev
+  producao: main
+# Prévia da dev para o Adrian testar no navegador (Mac ou iPhone), pela tailnet: o Chef sobe o app
+# numa worktree limpa da dev com `subir`, abre `cli/previa abrir <porta>` e tira os prints das
+# `paginas` com `cli/print-tela` (desktop e celular). Projeto com staging: ponha a URL em `url`.
+previa:
+  subir: verify/app.sh start 8765
+  porta: 8765
+  paginas:
+    - /
+
 # Skill de verificação do projeto (gerada com /pstack:create-verification-skill).
 verificacao: verify-app
 

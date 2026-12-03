@@ -19,8 +19,15 @@ Claude Code puro, o prompt de um subagente (`Agent`). As regras comuns valem par
   `confirm` para uma decisão (o que, onde, o que não faz, recomendação); uma escolha com várias opções
   marcáveis para uma lista (por exemplo, os itens do `reflect`, um por opção). No Claude Code puro, a
   ferramenta de pergunta com opções. Ele aprova com um clique.
+- **Skill do pstack é um arquivo para ler.** As skills do pstack (`/pstack:<nome>` nos papéis) não
+  abrem pela ferramenta Skill: só uma pessoa pode chamá-las. No OpenBot, leia uma vez por sessão
+  `/data/.claude/plugins/marketplaces/cursor-plugins/pstack/docs/harness/claude-code.md` e depois
+  `…/pstack/skills/<nome>/SKILL.md`, e siga. As outras skills (`verificar-entrega`, `desenho`;
+  `grilling` só no Contexto) abrem pela ferramenta Skill.
 - **Skill só muda por PR.** Não crie nem edite skill local no OpenBot (`openbot-skill-creator`, pasta do
   agente). Melhoria de skill do projeto vai em PR no repositório do projeto; da cozinha, no `kitchen`.
   Skill local fica fora do git, só um agente a vê e ninguém a revisa.
+- **Labels são as de `modelos/labels.json`** (`tipo:`, `estado:`, `risco:`, `origem:`). Não crie
+  label nova; se faltar uma, proponha a mudança no arquivo por PR.
 - **Só quem vai executar pede a aprovação.** Quem coordena (o Chef) avisa e acompanha, sem abrir um
   segundo pedido para a mesma ação.

@@ -1,0 +1,246 @@
+{
+  "titulo": "Git flow da cozinha · do pedido à produção",
+  "subtitulo": "Todo projeto: o Jax entrega na dev; o Fábio leva o teste ao Adrian; só a promoção aprovada pelo Adrian chega à main",
+  "quadros": [
+    {
+      "titulo": "1 · Fluxo",
+      "x": 20,
+      "y": 0,
+      "w": 1950,
+      "h": 480
+    },
+    {
+      "titulo": "2 · O que garante cada passo",
+      "x": 20,
+      "y": 510,
+      "w": 1950,
+      "h": 200
+    }
+  ],
+  "caixas": [
+    {
+      "id": "issue",
+      "texto": "Issue no GitHub\ntipo:bug ou feature",
+      "x": 50,
+      "y": 110,
+      "w": 260,
+      "h": 90,
+      "cor": "azul"
+    },
+    {
+      "id": "iris",
+      "texto": "Iris (Contexto)\ngrilling → brief\nestado:pronta",
+      "x": 430,
+      "y": 110,
+      "w": 260,
+      "h": 90,
+      "cor": "amarelo"
+    },
+    {
+      "id": "jax",
+      "texto": "Jax (Dev)\nbranch saída da dev\nprova no sistema",
+      "x": 810,
+      "y": 110,
+      "w": 260,
+      "h": 90,
+      "cor": "amarelo"
+    },
+    {
+      "id": "bigode",
+      "texto": "Bigode (Verificador)\nsó em risco alto",
+      "x": 1230,
+      "y": 110,
+      "w": 260,
+      "h": 90,
+      "cor": "verde"
+    },
+    {
+      "id": "prdev",
+      "texto": "PR → dev\nRefs #N",
+      "x": 1680,
+      "y": 110,
+      "w": 260,
+      "h": 90,
+      "cor": "azul"
+    },
+    {
+      "id": "main",
+      "texto": "Fábio: merge na main\n= produção\nissues fecham",
+      "x": 50,
+      "y": 340,
+      "w": 240,
+      "h": 100,
+      "cor": "azul"
+    },
+    {
+      "id": "aprova",
+      "texto": "Adrian aprova\nno GitHub ou\npelo Claude Code",
+      "x": 380,
+      "y": 340,
+      "w": 240,
+      "h": 100,
+      "cor": "vermelho"
+    },
+    {
+      "id": "promo",
+      "texto": "Fábio abre o PR\ndev → main\nCloses #N",
+      "x": 710,
+      "y": 340,
+      "w": 240,
+      "h": 100,
+      "cor": "amarelo"
+    },
+    {
+      "id": "testa",
+      "texto": "Adrian testa\npelo link, no Mac\nou no iPhone",
+      "x": 1040,
+      "y": 340,
+      "w": 240,
+      "h": 100,
+      "cor": "vermelho"
+    },
+    {
+      "id": "roteiro",
+      "texto": "Fábio: prévia\nna tailnet, prints\ne roteiro",
+      "x": 1370,
+      "y": 340,
+      "w": 240,
+      "h": 100,
+      "cor": "amarelo"
+    },
+    {
+      "id": "mergedev",
+      "texto": "Jax: merge na dev\n(squash) com CI\ne prova verdes",
+      "x": 1700,
+      "y": 340,
+      "w": 240,
+      "h": 100,
+      "cor": "amarelo"
+    },
+    {
+      "id": "g1",
+      "texto": "main: ruleset exige review\nAPPROVED do Adrian. Repo\nprivado no Free: só as regras.",
+      "x": 50,
+      "y": 570,
+      "w": 430,
+      "h": 110,
+      "cor": "roxo"
+    },
+    {
+      "id": "g2",
+      "texto": "A issue fecha na produção:\nRefs #N no PR para a dev,\nCloses #N na promoção.",
+      "x": 520,
+      "y": 570,
+      "w": 430,
+      "h": 110,
+      "cor": "roxo"
+    },
+    {
+      "id": "g3",
+      "texto": "Prévia: cli/previa +\ntailscale serve (só tailnet);\nprints com cli/print-tela.",
+      "x": 990,
+      "y": 570,
+      "w": 430,
+      "h": 110,
+      "cor": "roxo"
+    },
+    {
+      "id": "g4",
+      "texto": "Labels padrão em\nmodelos/labels.json:\ntipo, estado, risco, origem.",
+      "x": 1460,
+      "y": 570,
+      "w": 430,
+      "h": 110,
+      "cor": "roxo"
+    }
+  ],
+  "setas": [
+    {
+      "de": "issue",
+      "para": "iris"
+    },
+    {
+      "de": "iris",
+      "para": "jax"
+    },
+    {
+      "de": "jax",
+      "para": "bigode",
+      "rotulo": "risco alto"
+    },
+    {
+      "de": "bigode",
+      "para": "prdev",
+      "rotulo": "APROVADO"
+    },
+    {
+      "de": "jax",
+      "para": "prdev",
+      "lado_de": "cima",
+      "lado_para": "cima",
+      "via": [
+        [
+          940,
+          70
+        ],
+        [
+          1810,
+          70
+        ]
+      ],
+      "rotulo": "risco normal: a própria prova",
+      "rotulo_em": [
+        1260,
+        40
+      ]
+    },
+    {
+      "de": "prdev",
+      "para": "mergedev"
+    },
+    {
+      "de": "mergedev",
+      "para": "roteiro"
+    },
+    {
+      "de": "roteiro",
+      "para": "testa"
+    },
+    {
+      "de": "testa",
+      "para": "promo",
+      "rotulo": "ok"
+    },
+    {
+      "de": "testa",
+      "para": "jax",
+      "lado_de": "cima",
+      "lado_para": "baixo",
+      "via": [
+        [
+          1160,
+          270
+        ],
+        [
+          940,
+          270
+        ]
+      ],
+      "tracejada": true,
+      "cor": "vermelho",
+      "rotulo": "falhou: volta ao Dev",
+      "rotulo_em": [
+        975,
+        232
+      ]
+    },
+    {
+      "de": "promo",
+      "para": "aprova"
+    },
+    {
+      "de": "aprova",
+      "para": "main"
+    }
+  ]
+}

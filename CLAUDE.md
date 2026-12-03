@@ -15,7 +15,7 @@ Repositório da minha cozinha: o fluxo de desenvolvimento com agentes que vale p
 | `skills/` | Skills da cozinha (como trabalhar) | Globais: `cli/instalar-cozinha` liga cada uma em `~/.claude/skills` |
 | `dominios/` | Skills de domínio (o que saber sobre uma área) | Por projeto: `cli/sincronizar-dominios` lê o `cozinha.yaml` do projeto |
 | `agentes/` | Definição de cada papel da brigada | Brief dos agentes no OpenBot ou no Claude Code |
-| `modelos/` | Modelos para um projeto novo (`cozinha.yaml`) | Copiar para a raiz do projeto |
+| `modelos/` | Modelos para um projeto novo (`cozinha.yaml`, `labels.json`) | Copiar o `cozinha.yaml`; labels com `cli/padronizar-labels` |
 | `cli/` | Scripts determinísticos da cozinha | Rodar daqui |
 | `metricas/` | Registro e definição das métricas de confiança | — |
 | `docs/` | Desenho, decisões, estudos e prompts | — |

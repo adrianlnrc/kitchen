@@ -1,0 +1,125 @@
+#!/usr/bin/env python3
+"""Deixa as labels de um repositório iguais ao padrão de modelos/labels.json.
+
+Uso:
+    cli/padronizar-labels <dono/repo>... [--aplicar] [--apagar]
+    cli/padronizar-labels --cozinha [--aplicar] [--apagar]
+
+- Sem --aplicar, só mostra o que faria (prévia).
+- Cria a label padrão que falta e corrige cor e descrição.
+- Label antiga listada em "antigas" é renomeada para a nova, e as issues e PRs mantêm a marcação.
+  Se a nova já existir, a antiga é trocada pela nova em cada issue e PR e depois apagada.
+- Label fora do padrão e fora de "antigas" só é apagada com --apagar.
+- --cozinha: os repositórios com o topic `cozinha`, mais o kitchen e o kitchen-dominios.
+
+Usa o `gh` já autenticado. Sem dependências externas.
+"""
+import json
+import subprocess
+import sys
+from urllib.parse import quote
+from pathlib import Path
+
+from _comum import RAIZ  # noqa: E402
+
+FIXOS = ["adrianlnrc/kitchen", "adrianlnrc/kitchen-dominios"]
+
+
+def gh(*args: str, entrada: str | None = None) -> str:
+    r = subprocess.run(["gh", *args], input=entrada or "", capture_output=True, text=True, timeout=120)
+    if r.returncode:
+        raise SystemExit(f"gh {' '.join(args)}: {r.stderr.strip()}")
+    return r.stdout
+
+
+def padrao() -> tuple[dict[str, tuple[str, str]], dict[str, str]]:
+    d = json.loads((RAIZ / "modelos" / "labels.json").read_text(encoding="utf-8"))
+    labels = {
+        f"{g}:{v}": (grupo["cor"], desc)
+        for g, grupo in d["grupos"].items()
+        for v, desc in grupo["valores"].items()
+    }
+    return labels, d["antigas"]
+
+
+def repos_da_cozinha() -> list[str]:
+    q = '.[] | select(.topics | index("cozinha")) | .full_name'
+    achados = gh("api", "--paginate", "user/repos?affiliation=owner,collaborator&per_page=100", "-q", q)
+    return sorted(set(achados.split()) | set(FIXOS))
+
+
+def marcados(repo: str, label: str) -> list[int]:
+    out = gh("api", "--paginate", f"repos/{repo}/issues?state=all&per_page=100&labels={quote(label)}",
+             "-q", ".[].number")
+    return [int(n) for n in out.split()]
+
+
+def padronizar(repo: str, aplicar: bool, apagar: bool) -> None:
+    labels, antigas = padrao()
+    atuais = {l["name"]: l for l in json.loads(gh("label", "list", "-R", repo, "--limit", "200",
+                                                    "--json", "name,color,description"))}
+    passos: list[tuple[str, list[str]]] = []
+
+    for velha, nova in antigas.items():
+        if velha not in atuais or velha == nova:
+            continue
+        cor, desc = labels[nova]
+        if nova not in atuais:
+            passos.append((f"renomear {velha} → {nova}",
+                           ["label", "edit", velha, "-R", repo, "--name", nova, "--color", cor,
+                            "--description", desc]))
+            atuais[nova] = {"name": nova, "color": cor, "description": desc}
+        else:
+            for n in marcados(repo, velha):
+                passos.append((f"#{n}: {velha} → {nova}",
+                               ["issue", "edit", str(n), "-R", repo, "--add-label", nova,
+                                "--remove-label", velha]))
+            passos.append((f"apagar {velha} (trocada por {nova})",
+                           ["label", "delete", velha, "-R", repo, "--yes"]))
+        del atuais[velha]
+
+    for nome, (cor, desc) in labels.items():
+        a = atuais.get(nome)
+        if not a:
+            passos.append((f"criar {nome}", ["label", "create", nome, "-R", repo, "--color", cor,
+                                             "--description", desc]))
+        elif a["color"].lower() != cor or (a.get("description") or "") != desc:
+            passos.append((f"ajustar {nome}", ["label", "edit", nome, "-R", repo, "--color", cor,
+                                               "--description", desc]))
+
+    fora = sorted(n for n in atuais if n not in labels)
+    for nome in fora:
+        if apagar:
+            usos = len(marcados(repo, nome))
+            passos.append((f"apagar {nome} (fora do padrão, em {usos} issue/PR)",
+                           ["label", "delete", nome, "-R", repo, "--yes"]))
+
+    print(f"== {repo}")
+    for desc, _ in passos:
+        print(f"  {desc}")
+    if fora and not apagar:
+        print(f"  fora do padrão (fica; use --apagar): {', '.join(fora)}")
+    if not passos and not fora:
+        print("  em dia")
+    if aplicar:
+        for _, args in passos:
+            gh(*args)
+        print(f"  aplicado: {len(passos)} passo(s)")
+
+
+def main() -> int:
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    aplicar, apagar = "--aplicar" in sys.argv, "--apagar" in sys.argv
+    repos = repos_da_cozinha() if "--cozinha" in sys.argv else args
+    if not repos:
+        print(__doc__)
+        return 2
+    for repo in repos:
+        padronizar(repo, aplicar, apagar)
+    if not aplicar:
+        print("\nPrévia. Rode de novo com --aplicar para fazer.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

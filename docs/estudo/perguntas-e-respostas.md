@@ -72,10 +72,14 @@ mensagem. Por isso a melhoria semanal confere esse arquivo.
 | Camada | Onde | Muda com o git? |
 |---|---|---|
 | Instruções do papel | `CLAUDE.md` do agente → `agentes/*.md` | Sim, no pull |
-| Skills da cozinha e do projeto | `/data/kitchen/skills`; `.claude/skills` do repo do projeto | Sim |
+| Skills da cozinha e plugins | links e `settings.json` na pasta do agente, feitos por `servidor/ligar-instrucoes.py` | Sim, no pull |
 | Skills locais do OpenBot | `.claude/skills` na pasta do agente | Não: proibidas pela regra de `agentes/README.md` (o Jax criou uma no `reflect` da #7; a parte útil foi para o PR #16 da loja-mini) |
 | Conversa | uma sessão longa por agente, resumida quando enche | Não |
 | Estado comum | `Shared/`: varredura, livro de erros, planos | Não |
+
+O OpenBot inicia o Claude Code com `--setting-sources=project,local`: vale a pasta do agente, não
+`/data/.claude`. Até 03/12 os agentes não tinham as skills da cozinha nem os plugins, e liam os
+arquivos à mão. O `ligar-instrucoes.py` passou a ligar tudo na pasta de cada um.
 
 Não há memória automática do Claude Code (`memory/`) nos agentes. O que deve durar vira regra no
 kitchen, skill no repositório do projeto ou linha em `Shared/`; a conversa é rascunho.
@@ -227,6 +231,64 @@ aponta, o conteúdo de uma skill quando a aciona, o `CLAUDE.md` do projeto quand
 repositório. Por isso o plano do Chef importa: ele diz onde olhar.
 
 ---
+
+### Como começa um projeto novo? O Chef cria o repositório?
+
+Não. Quem cria o repositório é o Adrian, na conta dele: a conta bot só criaria repositórios no nome
+dela. Depois disso:
+
+1. O Adrian convida a conta bot com escrita e põe o topic `cozinha` no repositório. A varredura do
+   Contexto pega todo repositório com esse topic; não há lista para editar.
+2. O primeiro pedido passa pelo grilling. Sem `cozinha.yaml`, o Contexto pergunta os domínios e o
+   primeiro PR cria o arquivo a partir de `modelos/cozinha.yaml`.
+3. O Chef roda `cli/sincronizar-dominios`, que copia para o projeto as skills dos domínios declarados.
+4. O Dev cria a skill `verify-<projeto>` com o `create-verification-skill` do pstack antes da
+   primeira prova.
+
+O topic fica no GitHub, não num arquivo do `kitchen`, porque o `kitchen` é público e o nome do
+repositório de um cliente não pode aparecer nele.
+
+### E um projeto num domínio novo?
+
+O domínio vira skill pelo caminho de `dominios/README.md`. O Chef abre a issue
+`criar skill de domínio: <área>` no `kitchen`, o Adrian aprova, o Dev escreve a skill e o `eval`
+compara a mesma tarefa com e sem ela. Só entra se ganhar: em `dominios/` se puder ser pública, no
+`kitchen-dominios` se tiver padrão de trabalho próprio. Enquanto a skill não existe, a tarefa segue
+sem ela, e a lacuna fica registrada. O caminho ainda não foi testado na prática (Q25).
+
+### Como uma mudança chega à produção (git flow)?
+
+[![Git flow da cozinha](../git-flow.png)](../git-flow.excalidraw)
+
+Todo projeto tem `dev` (teste) e `main` (produção). O Dev abre o PR para a `dev` com `Refs #N` e
+dá o merge ele mesmo, com CI e prova verdes (em risco alto, depois do APROVADO do Verificador). O
+Chef traz ao Adrian o roteiro de teste: como abrir a `dev` rodando em localhost e o que conferir em
+cada mudança. Quando o Adrian diz que testou, o Chef abre o PR de promoção
+`dev` → `main` com `Closes #N`, e só dá o merge com uma review APPROVED da conta do Adrian. O Adrian
+aprova no GitHub ou diz ao Claude Code ("aprovo a promoção #20"), que publica a review pela conta
+dele. Mensagem no chat do OpenBot não vale: o GitHub confere de quem é a review.
+
+### Como eu testo a dev sem rodar nada no meu Mac, inclusive no celular?
+
+Pelo link da prévia. O Chef sobe a `dev` no servidor e roda `cli/previa abrir <porta>`, que põe um
+encaminhador numa vaga de 8800 a 8809 na frente do app. O container publica as vagas só no
+localhost do servidor, e o `tailscale serve` (`servidor/previa-tailnet.sh`) as entrega em HTTPS aos
+aparelhos da tailnet: o link abre no Mac e no iPhone com o Tailscale ligado, e em nenhum outro
+lugar. Funciona com qualquer projeto, porque o app continua escutando só em localhost. O roteiro
+também traz prints em tamanho desktop e celular (`cli/print-tela`).
+
+### Como são as labels?
+
+`grupo:valor`, em português, uma cor por grupo, definidas em `modelos/labels.json`:
+
+| Grupo | Valores | Quem marca |
+|---|---|---|
+| `tipo` (azul) | bug, feature, melhoria, alavanca, dominio | Contexto; Chef em `dominio` |
+| `estado` (amarelo) | triagem, aguardando-adrian, pronta, em-andamento, em-revisao | Contexto até `pronta`; depois o Dev |
+| `risco` (laranja) | normal, alto | Dev, no PR |
+| `origem` (azul-claro) | follow-up, reflect | quem abre a issue |
+
+`cli/padronizar-labels --cozinha` deixa todos os repositórios iguais (prévia sem `--aplicar`).
 
 ## Verificação
 
