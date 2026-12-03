@@ -66,5 +66,20 @@ máquina. O próximo ganho é cortar aprovações repetidas, não deixar os agen
 
 ## Atualização de skill (critério de sucesso)
 
-Pendente: o `reflect` do Dev sobre a `verify-app` está no chat dele como cartão, um botão por item,
-esperando a aprovação do Adrian. Depois disso, um PR na loja-mini.
+**Feito: PR #15 da loja-mini**, aberto pela conta bot, CI verde, sem merge (fase 1).
+
+1. O Dev rodou o `reflect` sobre a própria sessão da #7 e separou Aceito / Rejeitado / Backlog.
+2. O Adrian aprovou item por item num cartão do OpenBot (um botão por item, sem digitar).
+3. O Dev mudou só o que foi aprovado:
+   - `SKILL.md` da `verify-app`: caminho completo de `features/README.md` e plano B de tela sem
+     `CHROME_BIN`;
+   - `verify/app.sh`: `stop` sem `lsof` (usa `ss`), PID certo no arquivo, `doctor` aceitando o 401
+     esperado e falhando com o app parado.
+4. Também corrigiu no PR #14 o follow-up falso e registrou 3 classes no livro de erros, com estado
+   `em-pr`.
+5. Prova: o Dev no servidor (caminho `ss`) e o Claude no Mac (caminho `lsof`): `start`, `doctor`
+   com 401 esperado, `stop` com a porta livre, `doctor` com o app parado saindo com código 1.
+
+O ciclo fechou: erro visto na tarefa → `reflect` → aprovação por clique → PR na skill → livro de
+erros. O que o `reflect` mandou para o Backlog (instalar o Chrome) foi feito pela cozinha no mesmo
+dia: `servidor/ferramentas.sh` instala o Chrome headless e o `ui.mjs` rodou no servidor.
