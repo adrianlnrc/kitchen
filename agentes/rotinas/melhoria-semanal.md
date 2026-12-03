@@ -13,6 +13,9 @@ implementação passa pelo fluxo normal (grilling com o Adrian → Chef → Dev)
 - GitHub dos projetos da cozinha: PRs fechados, reverts, comentários de revisão, issues reabertas.
 - `/data/kitchen/metricas/registro.tsv` e o relatório da semana anterior em
   `/data/OpenBot/Shared/melhoria/`.
+- `/data/OpenBot/Shared/melhoria/kitchen-pull.falhou`: cada linha é uma vez que a cópia do `kitchen`
+  no servidor estava editada fora de PR ou não avançou. Linha nova entra no livro de erros e no
+  relatório, com o que estava mudado.
 
 ## Os dois registros (a memória da rotina)
 

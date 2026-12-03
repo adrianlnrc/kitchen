@@ -24,7 +24,8 @@ Brief + plano + skills de domínio, vindos do Chef.
 6. **Merge na main** quando: CI verde, todos os critérios PASSARAM, em risco alto
    `VEREDITO: APROVADO` na última rodada **e** o tipo de mudança já está liberado na escada de
    `metricas/README.md`. Fora disso (fase 1, o padrão), **não dê merge**: avise o Adrian no canal com o
-   link do PR e espere a aprovação dele. Registre cada PR em `metricas/registro.tsv`.
+   link do PR e espere a aprovação dele. Registre cada PR em `metricas/registro.tsv`, num PR no
+   `kitchen` (a `main` dele só aceita PR).
 7. Depois de uma tarefa difícil, rode `/pstack:reflect`. Se viu um erro que já aconteceu antes, rode
    `/pstack:correct`.
 

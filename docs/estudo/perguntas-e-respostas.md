@@ -49,6 +49,24 @@ precisa reiniciar nada. O `CLAUDE.md` de cada agente só importa os arquivos do 
 Claude Code relê esses arquivos a cada mensagem. Teste em 03/12: logo depois do pull, o Jax citou a
 regra `Closes #N` sem reinício. As skills da cozinha também são links para `/data/kitchen/skills`.
 
+### O servidor atualiza sozinho? E um agente pode mudar as regras?
+
+`/data/kitchen` é um clone: uma cópia parada até alguém rodar `git pull`. Desde 03/12 o
+`servidor/atualizar-kitchen.sh` roda a cada 5 min (timer do systemd no desktop): faz
+`pull --ff-only`, refaz os links das skills e os `CLAUDE.md` dos agentes. Um commit na `main` chega
+aos bots em até 5 min, sem reinício.
+
+Um agente não muda as regras sozinho:
+
+| Caminho | O que impede |
+|---|---|
+| push direto na `main` do `kitchen` pela conta bot | ruleset "main só por PR", com 1 aprovação; só o Adrian (admin) passa por cima. Testado: GH013 |
+| PR aberto pelo bot | o bot não aprova o próprio PR; o merge espera o Adrian |
+| editar `/data/kitchen` no servidor | o timer acha a mudança, não faz o pull e deixa aviso em `Shared/melhoria/kitchen-pull.falhou` |
+
+A edição local ainda vale até alguém ver o aviso, porque o `CLAUDE.md` relê os arquivos a cada
+mensagem. Por isso a melhoria semanal confere esse arquivo.
+
 ### O que é o contexto e a memória de um bot?
 
 | Camada | Onde | Muda com o git? |
