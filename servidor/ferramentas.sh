@@ -4,8 +4,9 @@
 #
 #   docker exec openbot bash -s < ferramentas.sh
 #
-# Instala: Node LTS 22 (node, npm, npx) e GitHub CLI (gh). Clona ou atualiza o kitchen em
-# /data/kitchen e liga as skills da cozinha em /data/.claude/skills.
+# Instala: Node LTS 22 (node, npm, npx), GitHub CLI (gh) e Chrome headless (para as provas de tela,
+# exportado em CHROME_BIN para os agentes). Clona ou atualiza o kitchen em /data/kitchen e liga as
+# skills da cozinha em /data/.claude/skills.
 set -euo pipefail
 L="$HOME/.local"; mkdir -p "$L/bin" "$L/opt"
 arch=$(uname -m); case "$arch" in x86_64) na=x64; ga=amd64 ;; aarch64) na=arm64; ga=arm64 ;; esac
@@ -27,6 +28,27 @@ if ! gh --version 2>/dev/null | grep -q " $gv "; then
   ln -sf "$L/opt/gh/bin/gh" "$L/bin/gh"
 fi
 gh --version | head -1
+
+echo "── Chrome headless"
+# Chrome for Testing (canal Stable), versão "headless shell": roda sem tela e sem root.
+read -r cv cu < <(curl -fsSL https://googlechromelabs.github.io/chrome-for-testing/last-known-good-versions-with-downloads.json \
+  | python3 -c "import json,sys; d=json.load(sys.stdin)['channels']['Stable']; print(d['version'], [x['url'] for x in d['downloads']['chrome-headless-shell'] if x['platform']=='linux64'][0])")
+if ! "$L/bin/chrome" --version 2>/dev/null | grep -q " $cv"; then
+  t=$(mktemp -d); curl -fsSLo "$t/c.zip" "$cu"
+  python3 -c "import zipfile,sys; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])" "$t/c.zip" "$t"
+  rm -rf "$L/opt/chrome" && mv "$t/chrome-headless-shell-linux64" "$L/opt/chrome" && rm -rf "$t"
+  chmod +x "$L/opt/chrome/chrome-headless-shell"
+  ln -sf "$L/opt/chrome/chrome-headless-shell" "$L/bin/chrome"
+fi
+"$L/bin/chrome" --version
+# Os agentes (Claude Code) recebem CHROME_BIN pelo settings.json global.
+python3 - "$HOME/.claude/settings.json" "$L/bin/chrome" <<'PY'
+import json, os, sys
+p, chrome = sys.argv[1], sys.argv[2]
+s = json.load(open(p)) if os.path.exists(p) else {}
+s.setdefault("env", {})["CHROME_BIN"] = chrome
+json.dump(s, open(p, "w"), indent=2, ensure_ascii=False)
+PY
 
 echo "── kitchen"
 if [[ -d "$HOME/kitchen/.git" ]]; then git -C "$HOME/kitchen" pull -q --ff-only; else git clone -q https://github.com/adrianlnrc/kitchen "$HOME/kitchen"; fi

@@ -134,6 +134,13 @@ que acusa qualquer merge feito sem a minha aprovação.
 
 ---
 
+### Dá para aprovar com um botão, sem digitar "ok"?
+
+Dá. O OpenBot dá aos agentes a ferramenta `ask_ui`, que mostra um cartão no chat: um `confirm` com
+Aprovar/Recusar para uma decisão, ou um formulário com um Aprovar/Não aprovar por item para uma
+lista (como a do `reflect`). A regra está em `agentes/README.md`: pedido de aprovação é cartão, e só
+quem vai executar pede.
+
 ## O trabalho de um pedido
 
 ### O que o Dev recebe?
@@ -173,6 +180,25 @@ aponta, o conteúdo de uma skill quando a aciona, o `CLAUDE.md` do projeto quand
 repositório. Por isso o plano do Chef importa: ele diz onde olhar.
 
 ---
+
+## Verificação
+
+### Por que o `ui.mjs` não usa o navegador do próprio bot, em vez de instalar o Chrome?
+
+Porque o navegador do OpenBot fica dentro do app e só é acessível pelas ferramentas do agente
+(clicar, ler, tirar print), uma chamada por vez. Ele não abre uma porta de depuração (DevTools) para
+um script se conectar. O `ui.mjs` é um script: ele sobe o próprio Chrome e roda os passos sozinho,
+sempre do mesmo jeito, e grava os prints em `verify/evidence/`.
+
+| | Navegador do bot | Chrome no container |
+|---|---|---|
+| Quem dirige | o agente, clique a clique | o script `ui.mjs` |
+| Repetível | não: cada rodada é um pouco diferente | sim: os mesmos passos |
+| Prints em `verify/evidence/` | não | sim |
+| Custo | nenhum | instalar o Chromium no container (algumas centenas de MB no HD) |
+
+O navegador do bot serve de plano B. Para a prova de tela ser repetível, o certo é ter o Chromium
+no container.
 
 ## Melhoria contínua
 
