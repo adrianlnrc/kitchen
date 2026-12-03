@@ -26,7 +26,7 @@ PLUGINS = """
 Plugins da cozinha (instale uma vez por máquina, dentro do Claude Code):
   /plugin marketplace add cursor/plugins
   /plugin install pstack@cursor-plugins
-  skills do Matt Pocock (grilling, to-issues, to-prd, domain-modeling): https://github.com/mattpocock/skills
+  skill grilling do Matt Pocock (só o Agente de contexto usa): https://github.com/mattpocock/skills
 """
 
 

@@ -27,8 +27,8 @@ USUARIO = Path("/data/.claude/settings.json")
 PAPEIS = ("contexto", "chef", "dev", "verificador")
 MODELO = """# {nome} · cozinha
 
-Arquivo gerado por `{kit}/servidor/ligar-instrucoes.py`. Não edite aqui: mude `{kit}/agentes/` e
-rode `git -C {kit} pull`.
+Arquivo gerado por `{kit}/servidor/ligar-instrucoes.py`. Não edite aqui: mude `{kit}/agentes/` por PR no
+`kitchen`; o servidor puxa sozinho a cada 5 min.
 
 @{kit}/agentes/README.md
 @{kit}/agentes/{papel}.md

@@ -3,7 +3,7 @@
 A minha **cozinha**: o fluxo de desenvolvimento com agentes que eu uso em todos os projetos.
 Inspirado na "cozinha Michelin" da Lauren Tan (poteto): em vez de escrever o código, eu invisto no
 ambiente (ferramentas, skills e verificação) até a brigada de agentes entregar com qualidade sem eu
-estar lá, e eu provo por amostragem. O meu nome continua em cada entrega.
+estar lá; eu testo o que chega na `dev` e aprovo a ida para produção. O meu nome continua em cada entrega.
 
 > **Verification + Environment = Confidence**
 
@@ -21,7 +21,9 @@ estar lá, e eu provo por amostragem. O meu nome continua em cada entrega.
    reprodução para o brief.
 2. **Inner loop:** o Chef planeja; o Dev implementa com as skills de domínio do projeto; a política
    de risco decide quem prova: o próprio Dev (risco normal) ou um Verificador independente (risco
-   alto). PR verificado vai para a main pelo bot; eu provo por amostragem.
+   alto). O Dev dá o merge na `dev`; o Chef me manda a prévia, com prints e roteiro, para eu testar
+   no Mac ou no iPhone; com a minha review, o Chef promove a `dev` para a `main`
+   ([git flow](docs/git-flow.png)).
 3. **O ambiente melhora sozinho:** toda falha repetida vira arquitetura, tipo, lint, teste ou skill,
    para o próximo agente não conseguir repetir o erro.
 
@@ -56,5 +58,5 @@ temporária.
 ## Base
 
 - [pstack](https://github.com/cursor/plugins/tree/main/pstack) (Lauren Tan): `poteto-mode`, verificação, `correct`, `reflect`.
-- [skills do Matt Pocock](https://github.com/mattpocock/skills): `grilling`, `to-issues`, `to-prd`, `domain-modeling`.
+- [skills do Matt Pocock](https://github.com/mattpocock/skills): só o `grilling`, e só no Agente de contexto.
 - [OpenBot](https://github.com/nightly-labs/openbot): agentes persistentes, filas e navegador (runtime).

@@ -3,7 +3,7 @@
  "subtitulo": "Verification + Environment = Confidence  ·  pstack + Matt Pocock + skills próprias",
  "quadros": [
   {
-   "titulo": "1 · Fluxo: do canal ao merge",
+   "titulo": "1 · Fluxo: do canal à produção",
    "x": 20,
    "y": 0,
    "w": 2060,
@@ -79,7 +79,7 @@
   },
   {
    "id": "grilling",
-   "texto": "Grilling com VOCÊ\nintenção + pronto quando\n(Discord @bot ou OpenBot)",
+   "texto": "Grilling com VOCÊ\nsó feature nova\nou projeto novo",
    "x": 880,
    "y": 110,
    "w": 250,
@@ -137,7 +137,7 @@
   },
   {
    "id": "pr",
-   "texto": "PR verificado\nbot faz o merge",
+   "texto": "PR → dev\nDev dá o merge\ncom a prova",
    "x": 880,
    "y": 410,
    "w": 240,
@@ -146,7 +146,7 @@
   },
   {
    "id": "main",
-   "texto": "main\n(deploy)",
+   "texto": "Chef: prévia\nna tailnet, prints\ne roteiro",
    "x": 560,
    "y": 410,
    "w": 240,
@@ -155,7 +155,7 @@
   },
   {
    "id": "amostra",
-   "texto": "VOCÊ\nprova por amostragem",
+   "texto": "VOCÊ testa e aprova;\nChef promove\ndev → main",
    "x": 240,
    "y": 410,
    "w": 240,
@@ -174,7 +174,7 @@
   },
   {
    "id": "matt",
-   "texto": "Matt Pocock\ngrilling · to-issues\nto-prd · domain-modeling",
+   "texto": "Matt Pocock\ngrilling\n(só no Contexto)",
    "x": 430,
    "y": 700,
    "w": 260,
@@ -329,7 +329,7 @@
   },
   {
    "id": "github",
-   "texto": "GitHub\nloja-mini (teste) · Blotit\neste repo (cozinha)",
+   "texto": "GitHub\nrepos com o topic cozinha\neste repo (cozinha)",
    "x": 1700,
    "y": 1355,
    "w": 340,
