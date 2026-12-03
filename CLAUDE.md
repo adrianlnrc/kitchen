@@ -27,3 +27,8 @@ Repositório da minha cozinha: o fluxo de desenvolvimento com agentes que vale p
 - Skill nova de domínio: issue → aprovação do Adrian → playbook `eval` do pstack → `dominios/`.
 - Depois de mudar `docs/cozinha-estrutura.desenho.json`, regere o desenho e exporte o PNG com a
   skill `desenho`.
+
+## Anotar dúvidas
+
+Quando o Adrian tirar uma dúvida sobre como a cozinha funciona, acrescente a pergunta e a resposta
+curta em `docs/estudo/perguntas-e-respostas.md`, na seção do tema.

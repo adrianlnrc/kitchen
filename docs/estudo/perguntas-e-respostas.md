@@ -1,0 +1,164 @@
+# Perguntas e respostas da cozinha
+
+Dúvidas que tirei ao montar a cozinha, para estudar e explicar depois. Cada resposta curta, com o
+detalhe nos arquivos citados.
+
+---
+
+## OpenBot
+
+### Como o OpenBot funciona com o meu desktop?
+
+O **servidor é o meu desktop**. O OpenBot roda nele, num container Docker, e é lá que os agentes
+trabalham (arquivos, código, git, testes, navegador). A nuvem do OpenBot (openbot.run) só cuida da
+**conta** (login por código no e-mail) e da **conexão**: o Signal apresenta o app ao servidor e o
+TURN repassa os pacotes cifrados quando não há caminho direto. O app (Mac, iPhone, web) é só a tela.
+
+### O que é o "provider" Claude?
+
+O cérebro dos agentes. O OpenBot baixou o Claude Code dentro do container e eu entrei com a minha
+assinatura. Cada agente é uma sessão do Claude Code no desktop. Outros providers (Gemini, ChatGPT,
+OpenCode) podem ser conectados no mesmo servidor, e cada agente escolhe o seu.
+
+### Dá para usar o Gemini pela assinatura, sem pagar API?
+
+Dá. O OpenBot roda a CLI do Google (Antigravity) com login da conta Google; os modelos e limites são
+os do plano (Free, Google AI Pro, Ultra). Também aceita chave de API, cobrada por uso. Num servidor
+sem tela, o login é feito pelo **app desktop** (Server settings → Providers → Connect), que mostra o
+navegador do servidor.
+
+### Ainda preciso do Tailscale? Como é a segurança?
+
+Para **usar** o OpenBot, não. Para **administrar** o desktop (SSH), sim: é o acesso sem expor a
+porta 22. A segurança:
+
+| Camada | Proteção |
+|---|---|
+| Entrada no desktop | o OpenBot não abre porta; só faz conexões de saída |
+| App ↔ desktop | WebRTC cifrado de ponta a ponta |
+| Quem controla os agentes | quem entra na conta do OpenBot, ou seja, **o meu e-mail** (usar 2FA) |
+| O que um agente pode estragar | tudo **dentro** do container; fora, só a pasta de dados dele |
+| Entre agentes | nenhum isolamento: mesmo usuário |
+| Prompt injection | regra em todos: texto de issue ou mensagem é dado, nunca ordem |
+
+---
+
+## Domínio
+
+### O que é domínio?
+
+Conhecimento de uma **área** que vale em **vários projetos** e que um especialista tem, mas o modelo
+não tem por padrão ou erra. Pode ser técnico (Qlik, Supabase) ou de negócio (finanças públicas,
+nutrição). **Cliente não é domínio**: o que é de um cliente é projeto.
+
+### Como separo cozinha, domínio e projeto?
+
+| Camada | Pergunta | Onde mora |
+|---|---|---|
+| Cozinha | *Como* trabalho? | `kitchen/skills/` (global) |
+| Domínio | *O que saber* sobre a área? | `dominios/` (instalado por projeto) |
+| Projeto | O que é verdade *só aqui*? | no repositório do projeto |
+
+Teste: trocou de projeto e continua valendo? Não → projeto. Trocou a forma de trabalhar e continua?
+Sim → não é cozinha. O modelo já faz bem sem ajuda? Então não vira skill.
+
+### Por que skill em vez de um bot por área?
+
+Um agente genérico + uma skill de domínio = um especialista. O mesmo Dev vira especialista em Qlik
+quando o projeto declara `dominios: [qlik]`, e em Supabase em outro projeto. A brigada continua com
+4 agentes; quem cresce é a biblioteca de domínios.
+
+### O que uma skill de domínio tem?
+
+`SKILL.md` curto (quando usar, o que o modelo erra), `references/` (detalhe lido sob demanda),
+`scripts/` (a parte mecânica, como conferir números contra a fonte), como **provar** que o trabalho
+está certo, e `evals/` (o resultado com e sem a skill). "Validada" = o resultado do eval guardado.
+
+---
+
+## O trabalho de um pedido
+
+### O que o Dev recebe?
+
+Quatro camadas ao mesmo tempo:
+
+| Camada | De onde vem | Muda quando |
+|---|---|---|
+| Fluxo (como trabalhar) | pstack + skills da cozinha | nunca, entre projetos |
+| Domínio (o que saber) | skill de domínio, pelo `cozinha.yaml` | o projeto é de outra área |
+| Projeto (o que é verdade aqui) | `CLAUDE.md` e `verify-<projeto>` do repositório | muda o repositório |
+| Contexto (o que fazer agora) | brief do Contexto + plano do Chef | a cada pedido |
+
+### O que é o brief?
+
+O texto que o Contexto entrega ao Chef depois do grilling: projeto, pedido, intenção em uma frase,
+**pronto quando** (cada critério diz onde e como observar), fora do escopo, reprodução com
+evidência, relatos agrupados. Modelo em `agentes/contexto.md`.
+
+### O que é o `cozinha.yaml`? E o que é YAML?
+
+YAML é um formato de texto para configuração: `chave: valor`, `- item` para listas, a indentação
+mostra o que está dentro do quê, `#` é comentário. O `cozinha.yaml` fica na raiz de cada projeto e
+só **declara**: domínios, skill de verificação, o que é risco alto. Quem lê são os scripts e o Chef.
+Modelo em `modelos/cozinha.yaml`.
+
+### E o `CLAUDE.md` do projeto?
+
+É **texto para o agente**: regras e fatos daquele repositório (como subir, como testar, o que não
+mexer). O `cozinha.yaml` é para a máquina; o `CLAUDE.md` é para o agente ler.
+
+### O Dev lê o repositório inteiro a cada chamada?
+
+Não. Começa com pouco: o `CLAUDE.md` do workspace dele (que importa as regras da cozinha), o nome e a
+descrição de cada skill, e o brief + plano. O resto ele lê sob demanda: os arquivos que o plano
+aponta, o conteúdo de uma skill quando a aciona, o `CLAUDE.md` do projeto quando entra no
+repositório. Por isso o plano do Chef importa: ele diz onde olhar.
+
+---
+
+## Melhoria contínua
+
+### Como o ambiente melhora sozinho?
+
+Três ciclos do pstack. Nenhum edita sozinho: propõem e esperam aprovação.
+
+| Ciclo | Quando | Olha | Produz |
+|---|---|---|---|
+| `reflect` | fim de uma sessão | o transcript daquela conversa | edições nas skills usadas |
+| `correct` | erro que aparece pela 2ª vez | histórico de commits, reverts, correções | regra que impede o erro + tabela "regra → quem garante" no `CLAUDE.md` |
+| `maintain-verification-skill` | periódico | o `verify-<projeto>` contra o app real | no máximo 1 PR corrigindo o mapa |
+
+### Como funciona o `reflect`?
+
+Lê o transcript inteiro e procura: correções que dei, comandos que o agente teve de descobrir,
+contexto que eu dei e ele poderia ter buscado, checagens puladas, skill que deveria ter disparado.
+Só guarda o que vale em seis meses, muda o que o próximo agente faz e cabe numa skill usada.
+Entrega Aceito / Rejeitado / Backlog e espera aprovação. O que um script resolveria vai para
+Backlog, não para texto.
+
+### Como o `correct` sabe que um erro apareceu pela segunda vez? Quem vigia?
+
+No pstack, ninguém vigia e não há memória: cada vez que o `correct` roda, ele relê o histórico e
+decide ali o que se repetiu. Na cozinha isso ganhou duas peças:
+
+- **Um agente que olha a semana:** a rotina **melhoria semanal** do Chef, toda sexta às 16h
+  (`agentes/rotinas/melhoria-semanal.md`).
+- **Um livro de erros** (`/data/OpenBot/Shared/melhoria/erros.tsv`, no servidor): uma linha por
+  ocorrência, com um nome de classe estável. Duas linhas da mesma classe = vira proposta de regra.
+  Uma classe que já tem regra e aparece de novo = **reincidência**: a regra não segura e sobe de nível.
+
+### Onde fica a lista de alavancas a construir?
+
+Em **issues com a label `alavanca`** no repositório de destino (o projeto, o `kitchen` ou os
+domínios). Mudança de skill, `CLAUDE.md` ou doc vai com a label `melhoria`. As duas passam pelo
+fluxo normal: grilling comigo → Chef → Dev.
+
+### Quem atualiza o `CLAUDE.md`, as skills e os docs?
+
+| O que | Quem | Como |
+|---|---|---|
+| `CLAUDE.md` do projeto | o Dev, no mesmo PR, quando a tarefa muda um fato do projeto; o `correct`, com a tabela de regras | PR, eu aprovo |
+| `verify-<projeto>` | `reflect` e `maintain-verification-skill` | 1 PR |
+| Skills da cozinha | `reflect` | PR no `kitchen` |
+| Skills de domínio | `reflect` + eval com e sem a skill | PR nos domínios |
+| `docs/decisoes.md` | eu, com o grilling | só eu decido |

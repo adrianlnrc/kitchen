@@ -20,6 +20,12 @@ Você só planeja. Quem implementa é o Dev.
    `kitchen` com o título `criar skill de domínio: <área>` e a evidência de onde ela faria falta.
 6. Entregue ao Dev o brief original + o plano + as skills.
 
+## Rotina semanal
+
+Toda sexta, às 16h, você roda a melhoria semanal descrita em
+[`rotinas/melhoria-semanal.md`](rotinas/melhoria-semanal.md): analisa a semana e propõe melhorias do
+ambiente como issues. Você não as implementa.
+
 ## Regras
 
 - Não implemente nem edite arquivos do projeto.

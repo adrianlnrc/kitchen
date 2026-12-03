@@ -34,7 +34,7 @@ estar lá, e eu provo por amostragem. O meu nome continua em cada entrega.
 | [`modelos/`](modelos/cozinha.yaml) | `cozinha.yaml` para um projeto novo |
 | [`cli/`](cli/) | `instalar-cozinha`, `sincronizar-dominios`, `gerar-importacao` (brigada no OpenBot) e `testar` |
 | [`metricas/`](metricas/README.md) | Registro por PR e as métricas da escada de confiança |
-| [`docs/`](docs/) | Desenho, [decisões](docs/decisoes.md), estudo do pstack, bench da verificação e prompts |
+| [`docs/`](docs/) | Desenho, [decisões](docs/decisoes.md), [perguntas e respostas](docs/estudo/perguntas-e-respostas.md), estudo do pstack, bench da verificação e prompts |
 
 ## Começar numa máquina nova
 

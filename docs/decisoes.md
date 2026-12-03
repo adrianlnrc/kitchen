@@ -87,6 +87,8 @@ Depois de ler o handoff da sessão paralela sobre o OpenBot (documento privado, 
 | — | **Conta oficial do OpenBot** (openbot.run) para login e sinalização. Mantém Discord e gatilho do GitHub, que ficam desligados no serviço auto-hospedado. Sem Cloudflare, domínio, VPS ou SMTP. |
 | — | Correção da Q28: o desktop da cozinha **é** o nó `bots` da tailnet (onde roda o Rakazo, a remover). Docker e Tailscale já estão instalados nele. |
 | — | A varredura de 1 em 1 hora (Q29) vira uma **rotina do OpenBot** no agente Contexto (cron `5 9-21 * * 1-5`), não um cron do Linux. Fica desligada até existir a conta bot do GitHub. |
+| — | Modelos: **Chef em Opus**; Contexto, Dev e Verificador seguem no Haiku 5.5 (padrão do OpenBot) até as métricas pedirem outra coisa. |
+| — | **Melhoria semanal**: rotina do Chef, sexta 16h, que roda `correct`, `reflect` e `maintain-verification-skill` sobre a semana e propõe melhorias como issues (label `melhoria`). Nada é editado pela rotina. Procedimento em `agentes/rotinas/melhoria-semanal.md`. |
 | — | A brigada entra no OpenBot por **importação** (`cli/gerar-importacao`). As instruções de cada agente apontam para `/data/kitchen/agentes/`: o repositório é a única fonte. |
 
 ## Backlog

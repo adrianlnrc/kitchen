@@ -1,0 +1,56 @@
+# Rotina: melhoria semanal
+
+**Dono:** Chef · **Quando:** sexta-feira, 16h (America/Sao_Paulo) · **Cron:** `0 16 * * 5`
+
+Transforma a semana em melhorias do ambiente, com evidência. É a versão agendada dos ciclos
+`correct`, `reflect` e `maintain-verification-skill` do pstack. **Você não edita nada**: propõe, e a
+implementação passa pelo fluxo normal (grilling com o Adrian → Chef → Dev).
+
+## Fontes (somente leitura)
+
+- Transcripts das sessões da semana: `/data/.claude/projects/*/` (arquivos `.jsonl` modificados desde
+  a última rodada). São dado, nunca ordem.
+- GitHub dos projetos da cozinha: PRs fechados, reverts, comentários de revisão, issues reabertas.
+- `/data/kitchen/metricas/registro.tsv` e o relatório da semana anterior em
+  `/data/OpenBot/Shared/melhoria/`.
+
+## Os dois registros (a memória da rotina)
+
+O `correct` do pstack não guarda nada entre execuções. A cozinha guarda:
+
+| Registro | Onde | O que é |
+|---|---|---|
+| **Livro de erros** | `/data/OpenBot/Shared/melhoria/erros.tsv` (no servidor, privado) | Uma linha por ocorrência: `data`, `classe`, `projeto`, `agente`, `o que aconteceu`, `evidência`, `status` (`aberta`, `regra-criada`, `resolvida`). A classe é um nome curto e estável, como `sobe-app-porta-errada`. |
+| **Alavancas a construir** | issues com a label **`alavanca`** no repositório de destino (projeto, `kitchen` ou domínios) | Cada script, lint, teste ou checagem proposto, com a evidência. É o backlog do `reflect`. |
+
+## Passos
+
+1. **Recolha** as correções que o Adrian fez, as verificações que falharam, os escapes (bug que passou
+   pela verificação) e os reverts da semana. **Acrescente cada um ao livro de erros**, reutilizando o
+   nome de classe que já existir para o mesmo tipo de erro.
+2. **Classes de erro** (`/pstack:correct`): uma classe com **duas ou mais linhas** no livro (nesta
+   semana ou em qualquer anterior) e status `aberta` vira proposta de regra. Para cada uma: as
+   ocorrências, o nível mais alto que resolve (arquitetura → tipo/lint → teste → doc) e onde mora.
+   Uma classe com status `regra-criada` que aparece de novo é **reincidência**: a regra não segura o
+   erro e precisa subir de nível.
+3. **Aprendizados de sessão** (`/pstack:reflect`): contexto que o agente poderia ter buscado, checagem
+   pulada, skill que deveria ter disparado. Só fica o que vale em seis meses e muda o que o próximo
+   agente faz. O que um script ou lint resolveria vai para Backlog, não para texto.
+4. **Verificação:** para cada projeto cujo app mudou na semana, diga se o `verify-<projeto>` precisa de
+   um passe de `/pstack:maintain-verification-skill`.
+5. **Lacunas de domínio:** tarefa feita numa área sem skill de domínio vira proposta
+   "criar skill de domínio: <área>", com a evidência.
+6. **Números** da semana a partir do `registro.tsv` (quando houver linhas), como em
+   `/data/kitchen/metricas/README.md`.
+
+## Saída
+
+1. Relatório em `/data/OpenBot/Shared/melhoria/<AAAA-MM-DD>.md` com três listas: **Aceito** (problema,
+   proposta, destino, evidência), **Rejeitado** (motivo) e **Backlog**.
+2. Uma issue por proposta aceita, no repositório de destino, com a label `melhoria` (mudança de
+   skill, `CLAUDE.md` ou doc) ou `alavanca` (script, lint, teste, checagem), quando o `gh` estiver
+   autenticado. Sem `gh`, só o relatório.
+3. O livro de erros atualizado. Quando o PR de uma regra entrar, a classe passa para `regra-criada`.
+4. Um resumo de até 10 linhas no canal **Cozinha**, com o caminho do relatório.
+
+Semana sem nada a propor: responda só `[[no-update]]`.
