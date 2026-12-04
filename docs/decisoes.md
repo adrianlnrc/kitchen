@@ -141,6 +141,17 @@ Depois de ler o handoff da sessão paralela sobre o OpenBot (documento privado, 
 | — | Depois da `main`, o Chefe e o Growth leem a métrica de negócio no prazo combinado e trazem o resultado ao canal Melhorias. |
 | — | `cli/gerar-importacao-time` aceita vários canais (`canais`, com membros e líder) e `--so <chave>` para acrescentar um agente a um time já importado sem duplicar os outros. |
 
+## Rodada 13 — 2026-12-03 (marketing de produto, estúdio e Google Drive)
+
+| # | Decisão |
+|---|---|
+| — | **Marketing de produto entra no time de startup** (`times/startup/marketing.md`), a partir do bot Product Marketer do Grok: posicionamento, perfil de voz aprovado em cartão e o texto de cada peça, em variantes que o Growth testa e decide pelo número. Membro dos canais Startup e Melhorias. |
+| — | **O Copy Humanizer não vira bot:** reescrever no tom do Adrian e tirar a "cara de IA" viram seções do papel de Marketing. Dois bots escrevendo texto disputariam a mesma tarefa. |
+| — | **Estúdio, um time à parte com o Editor de vídeo** (`times/estudio/`), a partir do bot Video Editor do Grok: entrevista de estilo uma pergunta por vez, plano de edição em cartão antes de cortar, prévia em cartão, conferência da entrega com números (sincronia, −14 LUFS, falhas, arquivo, tela). Nunca publica e nunca altera o bruto. O Marketing manda roteiros por `estudio/pedidos/`. |
+| — | **HyperFrames, não Remotion.** O HyperFrames é feito para agentes (HTML vira vídeo; skills, transcrição, legendas e ~450 blocos prontos), com licença Apache-2.0. O Remotion pede React e licença de empresa acima de 3 pessoas. Fica tudo no servidor: Parakeet transcreve, Kokoro narra, o Chrome headless renderiza, telemetria desligada. HeyGen, `auto run` e `cloud render` só com cartão. |
+| — | **O Google Drive entra como pastas, não como conector.** O `servidor/drive.sh` roda no desktop com rclone e copia, sem nunca apagar, entre a pasta `Cozinha` do Drive do Adrian e `/data/OpenBot/Shared`. O token é de uma conta Google só dos bots, com acesso apenas a essa pasta, e fica fora do container. Descartados: Composio e Zapier (os dados passam por um terceiro) e um MCP com o login do Adrian (o bot veria o Drive inteiro). |
+| — | `cli/gerar-importacao-time` aceita time sem canal (`"canais": []`) e, com `--so`, avisa em que canais existentes pôr o agente novo. |
+
 ## Backlog
 
 - Outer loop via Linear (avaliar).

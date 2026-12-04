@@ -5,7 +5,8 @@
     "O dono é o Adrian. Respostas em português do Brasil, curtas, com número e fonte.",
     "A empresa do teste é a Comandinha, fictícia: SaaS de estoque e pedidos para restaurantes pequenos. Os dados estão em /data/kitchen/times/startup/empresa/.",
     "O time recomenda; o Adrian decide e executa. Nenhum bot fala com cliente real, move dinheiro ou assina contrato.",
-    "O Chefe lidera o canal Melhorias: ideias de feature do Adrian viram, depois do grilling guiado pelo Growth e do cartão aprovado, uma issue origem:startup no repositório do produto, e a cozinha constrói."
+    "O Chefe lidera o canal Melhorias: ideias de feature do Adrian viram, depois do grilling guiado pelo Growth e do cartão aprovado, uma issue origem:startup no repositório do produto, e a cozinha constrói.",
+    "O Marketing de produto escreve as peças (página, anúncio, e-mail, roteiro de vídeo) no perfil de voz aprovado; o Growth mede e decide qual fica; o Adrian publica."
   ],
   "agentes": [
     {
@@ -30,6 +31,13 @@
           }
         }
       ]
+    },
+    {
+      "key": "marketing",
+      "papel": "marketing",
+      "name": "Marketing",
+      "title": "Startup · Marketing de produto",
+      "rotinas": []
     },
     {
       "key": "produto",
@@ -114,6 +122,7 @@
       ],
       "membros": [
         "growth",
+        "marketing",
         "produto",
         "atendimento",
         "juridico",
@@ -128,6 +137,7 @@
       "membros": [
         "chefe",
         "growth",
+        "marketing",
         "produto",
         "atendimento",
         "financeiro",

@@ -74,7 +74,8 @@ def main() -> int:
                         "memories": spec["memorias"], "files": None})
     chaves = {x["key"] for x in spec["agentes"]}
     canais = []
-    for c in spec.get("canais") or [spec["canal"]]:
+    # Time sem canal (só agentes, como o estúdio) tem "canais": [].
+    for c in spec["canais"] if "canais" in spec else [spec["canal"]] if "canal" in spec else []:
         membros = c.get("membros") or sorted(chaves)
         fora = set(membros) - chaves
         if fora or c["lead"] not in membros:
@@ -82,6 +83,9 @@ def main() -> int:
             return 2
         if so:
             if c["lead"] not in so:
+                novos = [m for m in membros if m in so]
+                if novos:
+                    print(f"canal {c['name']}: ponha pelo app o(s) novo(s) membro(s): {', '.join(novos)}")
                 continue
             ja = [m for m in membros if m not in so]
             if ja:

@@ -84,6 +84,39 @@ arquivos à mão. O `ligar-instrucoes.py` passou a ligar tudo na pasta de cada u
 Não há memória automática do Claude Code (`memory/`) nos agentes. O que deve durar vira regra no
 kitchen, skill no repositório do projeto ou linha em `Shared/`; a conversa é rascunho.
 
+### Como os bots acessam o Google Drive?
+
+O OpenBot não tem conector do Google: no catálogo de plugins só há o Composio e o Zapier, que levam os
+dados por um terceiro. Um servidor MCP com o login da minha conta deixaria o bot ver o meu Drive
+inteiro. Por isso o Drive entra **como pastas**: o `servidor/drive.sh` roda no desktop (fora do
+container) e copia, a cada 2 min, entre uma pasta "Cozinha" do Drive e `/data/OpenBot/Shared`. O
+token fica no desktop, onde os bots não chegam, e é de uma **conta Google só dos bots**, que enxerga
+apenas a pasta compartilhada com ela. Sempre copia e nunca apaga.
+
+| Drive (`Cozinha/`) | Servidor (`/data/OpenBot/Shared/`) | Sentido |
+|---|---|---|
+| `Estudio/brutos` | `estudio/brutos` | desce: o vídeo que eu gravo |
+| `Estudio/entregas` | `estudio/entregas` | sobe: o vídeo pronto |
+| `Startup/para-o-time` | `startup/drive` | desce: planilhas e documentos (Docs, Sheets e Slides chegam como docx, xlsx e pptx) |
+| `Startup/rascunhos` | `startup/marketing/rascunhos` | sobe: os rascunhos do Marketing, para ler no celular |
+
+Como ligar (uma vez):
+
+1. Criar uma conta Google para os bots.
+2. No meu Drive, criar a pasta `Cozinha`, compartilhar com a conta dos bots como **Editor** e copiar
+   o ID da pasta (o fim do link, depois de `folders/`).
+3. No [Google Cloud Console](https://console.cloud.google.com), num projeto novo: ativar a **Google
+   Drive API**; na tela de consentimento OAuth, tipo Externo, pôr a conta dos bots como usuária e
+   **publicar o app** (em "Teste", o token expira em 7 dias; o aviso de "app não verificado" é
+   normal para uso próprio); criar uma credencial **ID do cliente OAuth → App para computador** e
+   anotar o client_id e o client_secret.
+4. No Mac: `brew install rclone` e `rclone authorize drive <client_id> <client_secret>`. Entrar com a
+   **conta dos bots** e copiar o token que aparece no terminal.
+5. No desktop: `~/kitchen-servidor/drive.sh --configurar` (cola o ID, o cliente e o token) e
+   `~/kitchen-servidor/drive.sh --instalar` (liga o timer). Para conferir, `--status`.
+
+Uma pasta nova no Drive entra como uma linha na função `pastas` do script.
+
 ---
 
 ## Domínio

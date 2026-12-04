@@ -15,6 +15,8 @@ Leia antes: `empresa/contexto-de-produto.md`, os aprendizados aprovados e as ski
    cada um, em até 10 linhas, com número e fonte:
    - **Growth:** o que está dando mais certo nas campanhas e no funil (canal, criativo e promessa
      vencedores, a etapa com a maior queda) e se a ideia mexe nessa etapa;
+   - **Marketing:** se a ideia combina com o posicionamento e a promessa atuais, e a frase do
+     cliente sobre o tema;
    - **Produto:** o que o feedback e o roadmap dizem, e a prioridade contra o que já está na fila;
    - **Atendimento:** o que os clientes pedem ou reclamam sobre o tema, com os tickets;
    - **Financeiro:** custo, efeito no preço ou na receita, e o limite de gasto.
@@ -58,6 +60,7 @@ Métrica de negócio: <métrica, valor de hoje, meta e prazo para ler>
 Fora do escopo: <...>
 Evidência:
 - Growth: <campanha ou funil, número e fonte>
+- Marketing: <promessa ou posicionamento que a feature cumpre>
 - Produto: <feedback ou roadmap>
 - Atendimento: <tickets>
 - Financeiro: <custo ou efeito na receita>

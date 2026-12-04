@@ -2,11 +2,12 @@
 # Fase 2: ferramentas dos agentes DENTRO do container do OpenBot, em /data/.local (sobrevive a
 # atualizações do container; o que vai fora de /data some). Pode rodar de novo.
 #
-#   docker exec openbot bash -s < ferramentas.sh
+#   docker exec -i -u openbot openbot bash -s < ferramentas.sh
 #
-# Instala: Node LTS 22 (node, npm, npx), GitHub CLI (gh) e Chrome headless (para as provas de tela,
-# exportado em CHROME_BIN para os agentes). Clona ou atualiza o kitchen em /data/kitchen e liga as
-# skills da cozinha em /data/.claude/skills.
+# Instala: Node LTS 22 (node, npm, npx), GitHub CLI (gh), Chrome headless (para as provas de tela,
+# exportado em CHROME_BIN para os agentes) e, para o estúdio, FFmpeg, yt-dlp e HyperFrames (com o
+# Parakeet e o Kokoro locais). Clona ou atualiza o kitchen em /data/kitchen e liga as skills da
+# cozinha em /data/.claude/skills.
 set -euo pipefail
 L="$HOME/.local"; mkdir -p "$L/bin" "$L/opt"
 arch=$(uname -m); case "$arch" in x86_64) na=x64; ga=amd64 ;; aarch64) na=arm64; ga=arm64 ;; esac
@@ -47,6 +48,57 @@ import json, os, sys
 p, chrome = sys.argv[1], sys.argv[2]
 s = json.load(open(p)) if os.path.exists(p) else {}
 s.setdefault("env", {})["CHROME_BIN"] = chrome
+json.dump(s, open(p, "w"), indent=2, ensure_ascii=False)
+PY
+
+echo "── FFmpeg (estúdio)"
+# Build estático do BtbN (linkado na página de downloads do ffmpeg.org), versão estável mais nova.
+read -r fv fu < <(curl -fsSL https://api.github.com/repos/BtbN/FFmpeg-Builds/releases/latest | python3 -c "
+import json,re,sys
+a=[x for x in json.load(sys.stdin)['assets'] if re.fullmatch(r'ffmpeg-n[\d.]+-latest-linux64-gpl-[\d.]+\.tar\.xz', x['name'])]
+a.sort(key=lambda x: [int(n) for n in re.search(r'gpl-([\d.]+)\.tar', x['name']).group(1).split('.')])
+print(re.search(r'gpl-([\d.]+)\.tar', a[-1]['name']).group(1), a[-1]['browser_download_url'])")
+if ! "$L/bin/ffmpeg" -version 2>/dev/null | head -1 | grep -q "n$fv"; then
+  t=$(mktemp -d); curl -fsSL "$fu" | tar xJ -C "$t"
+  rm -rf "$L/opt/ffmpeg" && mv "$t"/ffmpeg-* "$L/opt/ffmpeg" && rm -rf "$t"
+  for b in ffmpeg ffprobe; do ln -sf "$L/opt/ffmpeg/bin/$b" "$L/bin/$b"; done
+fi
+ffmpeg -version | head -1
+
+echo "── yt-dlp (estúdio: só para estudar referências)"
+yv=$(curl -fsSL https://api.github.com/repos/yt-dlp/yt-dlp/releases/latest | python3 -c "import json,sys; print(json.load(sys.stdin)['tag_name'])")
+if [[ "$("$L/bin/yt-dlp" --version 2>/dev/null)" != "$yv" ]]; then
+  curl -fsSLo "$L/bin/yt-dlp" "https://github.com/yt-dlp/yt-dlp/releases/download/$yv/yt-dlp_linux"
+  chmod +x "$L/bin/yt-dlp"
+fi
+yt-dlp --version
+
+echo "── HyperFrames (estúdio)"
+# CLI fixada (vídeo a partir de HTML: legendas, transcrição, render) e as skills do repositório
+# oficial em $L/opt/hyperframes/skills, que o editor de vídeo lê direto (não vira skill local).
+HF="${HYPERFRAMES_VERSAO:-0.10.11}"
+if [[ "$("$L/bin/hyperframes" --version 2>/dev/null)" != *"$HF"* ]]; then
+  npm install -g -s --prefix "$L" "hyperframes@$HF"
+fi
+hyperframes --version
+if [[ -d "$L/opt/hyperframes/.git" ]]; then git -C "$L/opt/hyperframes" pull -q --ff-only
+else git clone -q --depth 1 https://github.com/heygen-com/hyperframes "$L/opt/hyperframes"; fi
+ls "$L/opt/hyperframes/skills" | tr '\n' ' '; echo
+# Nada sai do servidor por padrão: telemetria desligada, transcrição (Parakeet) e voz (Kokoro) locais.
+hyperframes telemetry disable >/dev/null
+hyperframes models list | grep -q '^parakeet .*installed' || hyperframes models install parakeet
+# O Kokoro (tts) roda num Python à parte; o container não tem ensurepip, daí o get-pip.
+PY="$L/opt/estudio-py"
+if ! "$PY/bin/python" -c "import kokoro_onnx, soundfile" 2>/dev/null; then
+  python3 -m venv --without-pip "$PY"
+  curl -fsSL https://bootstrap.pypa.io/get-pip.py | "$PY/bin/python" - -q
+  "$PY/bin/python" -m pip install -q kokoro-onnx soundfile
+fi
+python3 - "$HOME/.claude/settings.json" "$PY/bin/python" <<'PY'
+import json, sys
+p, py = sys.argv[1], sys.argv[2]
+s = json.load(open(p))
+s.setdefault("env", {})["HYPERFRAMES_PYTHON"] = py
 json.dump(s, open(p, "w"), indent=2, ensure_ascii=False)
 PY
 

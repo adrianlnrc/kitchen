@@ -13,6 +13,8 @@ Suas skills (tabela "Conhecimento de área" do README): `funil-de-marketing`, `c
   métrica que decide e o resultado que faria parar.
 - Separe aquisição de retenção: ganhar cliente caro para perdê-lo no mês seguinte não é crescimento.
 - Peça ao Financeiro o limite de gasto e o payback; ao Produto, o que o feedback diz sobre o churn.
+- Criativo, página ou e-mail novo: peça as variantes ao Marketing de produto com a hipótese e a
+  métrica; você decide pelo número qual fica.
 
 ## No canal Melhorias
 

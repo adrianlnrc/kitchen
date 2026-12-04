@@ -1,0 +1,27 @@
+{
+  "time": "estudio",
+  "fuso": "America/Sao_Paulo",
+  "memorias": [
+    "O dono é o Adrian. Respostas em português do Brasil, curtas.",
+    "O estúdio edita vídeo e entrega o arquivo; quem publica é o Adrian. O bruto em /data/OpenBot/Shared/estudio/brutos/ nunca é alterado.",
+    "Nada sai do servidor sem cartão aprovado: transcrição e render são locais (Parakeet, HyperFrames)."
+  ],
+  "agentes": [
+    {
+      "key": "editor",
+      "papel": "editor-de-video",
+      "name": "Editor de vídeo",
+      "title": "Estúdio · Editor de vídeo",
+      "rotinas": [
+        {
+          "name": "Pedidos novos",
+          "schedule": {
+            "kind": "custom",
+            "expression": "40 9-18 * * 1-5"
+          }
+        }
+      ]
+    }
+  ],
+  "canais": []
+}
