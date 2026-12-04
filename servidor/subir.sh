@@ -6,7 +6,7 @@
 #   ./subir.sh --status   mostra estado, memória e disco
 set -euo pipefail
 cd "$(dirname "$0")"
-VERSAO="${OPENBOT_VERSAO:-0.81.3}"   # versão fixada; o OpenBot não volta de versão depois de migrar o banco
+VERSAO="${OPENBOT_VERSAO:-0.83.0}"   # versão fixada; o OpenBot não volta de versão depois de migrar o banco
 
 if [[ "${1:-}" == "--status" ]]; then
   docker compose ps

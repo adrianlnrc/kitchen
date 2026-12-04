@@ -2,7 +2,7 @@
 # Diferenças: versão fixada, dados num bind mount em /srv/cozinha e limite de memória.
 services:
   openbot:
-    image: ghcr.io/nightly-labs/openbot:${OPENBOT_VERSAO:-0.81.3}
+    image: ghcr.io/nightly-labs/openbot:${OPENBOT_VERSAO:-0.83.0}
     container_name: openbot
     restart: unless-stopped
     security_opt:
