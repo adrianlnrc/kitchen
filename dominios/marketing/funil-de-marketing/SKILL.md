@@ -52,6 +52,12 @@ conversão até pagante**, nunca por alcance ou cliques.
 - O criativo vencedor de fundo de funil é o ativo mais valioso do marketing: descubra **qual
   promessa** ele faz e leve isso ao produto e às outras peças.
 
+## Desenhar o funil (MindMeister)
+
+Todo mapa de funil segue os seis níveis de [references/mapa-de-funil.md](references/mapa-de-funil.md):
+Inbound/Outbound → canal → foco → topo, meio e fundo → conteúdo com um objetivo → exemplo. O
+`cli/mapa-de-funil` do kitchen confere o rascunho e gera a chamada que desenha o mapa inteiro de uma vez.
+
 ## Experimento
 
 Tudo é baseado em dados: antes de trocar uma landing page, meça quanto a atual converte e teste a

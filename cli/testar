@@ -105,5 +105,13 @@ confere "status regra-criada"              0 "regra-criada"  -- "$CLI/livro-de-e
 confere "volta depois da regra: reincidência" 0 "subir o nível de porta-errada" -- "$CLI/livro-de-erros" registrar porta-errada Jax "outra vez" ev
 unset COZINHA_ERROS COZINHA_SEM_GH
 
+# ── mapa-de-funil ────────────────────────────────────────────────────
+M="$TMP/funil.md"
+printf '# TESTE · Funil X\n- Inbound\n  - Instagram\n    - Foco: mostrar o produto em uso\n      - Topo de funil\n        - Conteúdo educativo com foco em atrair\n          - Ex: Reels mostrando o carrinho do produto\n' > "$M"
+confere "rascunho no padrão passa"         0 "ok:"           -- "$CLI/mapa-de-funil" "$M"
+confere "gera a chamada com id temporário" 0 '"parentId": -5' -- "$CLI/mapa-de-funil" "$M" --map-id 1 --revision 1
+printf '# T\n- Instagram\n  - Foco: x\n    - Topo\n' > "$M"
+confere "fora do padrão é recusado"        1 "Inbound ou Outbound" -- "$CLI/mapa-de-funil" "$M"
+
 echo; [[ $falhas -eq 0 ]] && echo "todos os testes passaram" || echo "$falhas teste(s) falharam"
 exit $falhas

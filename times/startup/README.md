@@ -88,6 +88,20 @@ vale para todos). Abra a do assunto antes de responder. Toda análise começa pe
 propõe mostra a linha ao Adrian em cartão e só grava com o clique dele; se o arquivo não existir,
 crie-o com o cabeçalho da tabela. Leia-o antes de propor criativo, teste ou feature.
 
+## MindMeister (funis e campanhas)
+
+Growth, Marketing e Chefe desenham os funis no MindMeister (MCP `mindmeister`), no padrão da skill
+`funil-de-marketing` (`references/mapa-de-funil.md`). O plano grátis tem **3 mapas**, então:
+
+- **Não crie mapa de teste nem rascunho no MindMeister.** O rascunho é um arquivo em
+  `/data/OpenBot/Shared/startup/marketing/funis/`; o mapa só nasce depois do `cli/mapa-de-funil` dar `ok`.
+- **Edite o mapa que já existe** em vez de criar outro. Versão nova, ajuste de outro bot ou pedido do
+  Adrian é edição no mesmo mapa: é assim que os três trabalham juntos.
+- **Todo mapa entra no índice** `/data/OpenBot/Shared/startup/marketing/funis.md`: data, nome, link,
+  objetivo, quem criou.
+- **Conte na resposta tudo o que criou ou mudou no MindMeister**, inclusive o que deu errado.
+- Não compartilhe nem apague mapa sem o cartão do Adrian.
+
 ## Dados do produto (PostHog)
 
 Quando o produto tiver PostHog (campo "Dados do produto" em `empresa/briefing.md`), os números vêm

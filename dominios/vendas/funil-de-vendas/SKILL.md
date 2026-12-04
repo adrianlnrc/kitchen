@@ -23,6 +23,9 @@ Descubra qual é o modelo antes de analisar, porque muda quem mexe no funil.
 
 Os dois se misturam (PLG com vendas para contas grandes, SLG com trial). Diga qual parte é qual.
 
+Para desenhar um funil de vendas PLG no MindMeister, use o padrão de `funil-de-marketing/references/mapa-de-funil.md`
+com as etapas Landing page, Cadastro, Ativação, Checkout, Pagamento e Expansão.
+
 ## Jornada completa (bow-tie)
 
 | Antes da venda | Sinal de que passou |

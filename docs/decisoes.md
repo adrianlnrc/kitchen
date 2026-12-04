@@ -194,6 +194,15 @@ Depois de ler o handoff da sessão paralela sobre o OpenBot (documento privado, 
 | — | **A Iris entra no canal Melhorias** para cruzar cada melhoria com o backlog do GitHub. O Chefe continua liderando o canal e o grilling. O Adrian adiciona a Iris ao canal no app. |
 | — | **Onboarding:** `docs/comece-aqui.md` (as cinco perguntas e o que configurar) e `cli/conferir-ambiente`, que confere tudo e lista o que ainda não existe. |
 
+## Rodada 18 — 2026-12-04 (mapa de funil no MindMeister)
+
+| # | Decisão |
+|---|---|
+| — | **O MCP do MindMeister edita mapa existente** (testado pelo Growth com `mm_changes_apply`): o canvas colaborativo da rodada 16 funciona. |
+| — | **Padrão do mapa de funil em seis níveis**, do Adrian: Inbound/Outbound → canal de aquisição → foco → topo, meio e fundo → conteúdo com um objetivo → exemplo. Funil de vendas PLG troca as etapas por Landing page, Cadastro, Ativação, Checkout, Pagamento e Expansão. Fica em `funil-de-marketing/references/mapa-de-funil.md`. |
+| — | **`cli/mapa-de-funil` confere o rascunho e gera uma única `mm_changes_apply`** com o mapa inteiro, com nós curtos e quebrados em linhas para o mapa respirar. |
+| — | **Regras do MindMeister no time de startup:** plano grátis com 3 mapas, sem mapa de teste, edição em vez de mapa novo, índice em `Shared/startup/marketing/funis.md`, contar tudo o que criou. |
+
 ## Backlog
 
 - Outer loop via Linear (avaliar).

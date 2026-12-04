@@ -1,0 +1,152 @@
+#!/usr/bin/env python3
+"""Confere um rascunho de funil no padrão da cozinha e gera a chamada do MindMeister que desenha o mapa.
+
+Uso:
+    cli/mapa-de-funil <rascunho.md>                                    só confere
+    cli/mapa-de-funil <rascunho.md> --map-id <id> --revision <n>       confere e imprime o JSON
+
+O rascunho é uma lista com 2 espaços por nível (padrão em
+dominios/marketing/funil-de-marketing/references/mapa-de-funil.md):
+
+    # TESTE · Funil Fidelize (B2B)
+    - Inbound
+      - Instagram
+        - Foco: mostrar a fidelidade em uso no balcão
+          - Topo de funil
+            - Conteúdo educativo com foco em atrair quem perde cliente
+              - Ex: Reel mostrando o cliente que não volta
+
+Níveis: `Inbound` ou `Outbound` → canal de aquisição (Instagram, LinkedIn, X, Ads…) → `Foco:` →
+etapa → `Conteúdo … com foco em <objetivo>` → `Ex: …`. As etapas são as de um tipo só:
+- marketing: Topo de funil, Meio de funil, Fundo de funil;
+- vendas-plg: Landing page, Cadastro, Ativação, Checkout, Pagamento, Expansão (funil de vendas
+  PLG, em que o produto conduz a venda).
+
+Com --map-id, imprime {"mapId", "revision", "changes"} para uma única chamada `mm_changes_apply`:
+troca o título da raiz e acrescenta os nós com ids temporários negativos. O mapa novo vem de
+`mm_maps_create` (revisão 1). Para o mapa respirar, texto longo quebra em linhas de até 32 caracteres
+e cada nível tem limite de tamanho (LIMITE). Sai com 1 listando o que está fora do padrão.
+"""
+import json
+import re
+import sys
+from pathlib import Path
+
+ORIGENS = ["Inbound", "Outbound"]
+# Tamanho máximo do texto por nível: nó curto deixa o mapa legível.
+LIMITE = {0: 10, 1: 30, 2: 90, 3: 20, 4: 90, 5: 110}
+LARGURA = 32
+ETAPAS = {
+    "marketing": ["Topo de funil", "Meio de funil", "Fundo de funil"],
+    "vendas-plg": ["Landing page", "Cadastro", "Ativação", "Checkout", "Pagamento", "Expansão"],
+}
+
+
+def ler(texto: str) -> tuple[str, list[tuple[int, int, str]], list[str]]:
+    erros, nos, titulo = [], [], ""
+    for n, linha in enumerate(texto.splitlines(), 1):
+        if not linha.strip():
+            continue
+        if linha.startswith("# "):
+            titulo = linha[2:].strip()
+            continue
+        m = re.match(r"^( *)- (.+)$", linha)
+        if not m or len(m.group(1)) % 2:
+            erros.append(f"linha {n}: use '- ' com 2 espaços por nível")
+            continue
+        nos.append((n, len(m.group(1)) // 2, m.group(2).strip()))
+    if not titulo:
+        erros.append("falta o título na primeira linha: '# <TIPO> · Funil <produto> (<público>)'")
+    return titulo, nos, erros
+
+
+def conferir(nos: list[tuple[int, int, str]]) -> list[str]:
+    erros, tipo = [], None
+    contagem = {}  # índice do nó → nº de filhos
+    pilha = []  # (nível, índice)
+    for i, (n, nivel, txt) in enumerate(nos):
+        while pilha and pilha[-1][0] >= nivel:
+            pilha.pop()
+        if (pilha[-1][0] if pilha else -1) != nivel - 1:
+            erros.append(f"linha {n}: pulou um nível")
+        if pilha:
+            contagem[pilha[-1][1]] = contagem.get(pilha[-1][1], 0) + 1
+        pilha.append((nivel, i))
+        if len(txt) > LIMITE.get(nivel, 999):
+            erros.append(f"linha {n}: texto longo demais para o nível ({len(txt)} > {LIMITE[nivel]}): encurte")
+        if nivel == 0 and txt not in ORIGENS:
+            erros.append(f"linha {n}: o primeiro nível é Inbound ou Outbound, não '{txt}'")
+        elif nivel == 2 and not txt.startswith("Foco:"):
+            erros.append(f"linha {n}: debaixo do canal vem o foco do funil ('Foco: …')")
+        elif nivel == 3:
+            achado = next((t for t, es in ETAPAS.items() if txt in es), None)
+            if achado is None:
+                erros.append(f"linha {n}: etapa '{txt}' não é de nenhum tipo ({'; '.join(', '.join(e) for e in ETAPAS.values())})")
+            elif tipo and achado != tipo:
+                erros.append(f"linha {n}: misturou etapas de {tipo} e {achado}")
+            tipo = tipo or achado
+        elif nivel == 4 and not re.match(r"^Conteúdo .+ com foco em .+", txt):
+            erros.append(f"linha {n}: conteúdo no formato 'Conteúdo <tipo> com foco em <objetivo>'")
+        elif nivel == 5 and not txt.startswith("Ex:"):
+            erros.append(f"linha {n}: exemplo no formato 'Ex: <peça concreta>'")
+        elif nivel > 5:
+            erros.append(f"linha {n}: fundo demais (o exemplo é o último nível)")
+    for i, (n, nivel, txt) in enumerate(nos):
+        if nivel < 5 and not contagem.get(i):
+            falta = ["os canais", "o foco", "as etapas", "os conteúdos", "o 'Ex:'"][nivel]
+            erros.append(f"linha {n}: '{txt[:40]}' está sem {falta}")
+    if not any(nv == 0 for _, nv, _ in nos):
+        erros.append("nenhum Inbound ou Outbound")
+    return erros
+
+
+def quebra(txt: str) -> str:
+    """Quebra em linhas de até LARGURA caracteres, sem cortar palavra."""
+    linhas, atual = [], ""
+    for p in txt.split():
+        if atual and len(atual) + 1 + len(p) > LARGURA:
+            linhas.append(atual)
+            atual = p
+        else:
+            atual = f"{atual} {p}".strip()
+    return "\n".join(linhas + [atual])
+
+
+def changes(titulo: str, nos: list[tuple[int, int, str]], map_id: int) -> list[dict]:
+    saida = [{"entity": "Idea", "operation": "Edit", "ideaId": map_id, "newData": {"title": titulo}}]
+    pais, rank = {-1: map_id}, {}
+    for k, (_, nivel, txt) in enumerate(nos, 1):
+        pai = pais[nivel - 1]
+        rank[pai] = rank.get(pai, 0) + 1
+        saida.append({"entity": "Idea", "operation": "Add", "ideaId": -k,
+                      "newData": {"title": quebra(txt), "parentId": pai, "rank": rank[pai]}})
+        pais[nivel] = -k
+    return saida
+
+
+def main() -> int:
+    a = sys.argv[1:]
+    opc = {k: a[a.index(k) + 1] for k in ("--map-id", "--revision") if k in a}
+    pos = [x for i, x in enumerate(a) if not x.startswith("--") and (i == 0 or a[i - 1] not in opc)]
+    if len(pos) != 1:
+        print(__doc__)
+        return 2
+    titulo, nos, erros = ler(Path(pos[0]).read_text())
+    erros += conferir(nos)
+    if erros:
+        print("O rascunho está fora do padrão do mapa de funil:")
+        for e in erros:
+            print(f"  - {e}")
+        return 1
+    if "--map-id" not in opc:
+        canais = sum(1 for _, nv, _ in nos if nv == 1)
+        print(f"ok: '{titulo}', {canais} canal(is), {len(nos)} nós")
+        return 0
+    mid = int(opc["--map-id"])
+    print(json.dumps({"mapId": mid, "revision": int(opc.get("--revision", 1)),
+                      "changes": changes(titulo, nos, mid)}, ensure_ascii=False))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
