@@ -1,0 +1,395 @@
+{
+  "titulo": "A cozinha hoje · arquitetura",
+  "subtitulo": "Quem roda onde, o que cada time lê e por onde as coisas passam (dez/2026)",
+  "quadros": [
+    {
+      "titulo": "Fora do servidor",
+      "x": 20,
+      "y": 0,
+      "w": 2260,
+      "h": 230
+    },
+    {
+      "titulo": "Servidor · desktop Linux na tailnet",
+      "x": 20,
+      "y": 270,
+      "w": 2260,
+      "h": 960
+    },
+    {
+      "titulo": "Container do OpenBot (/data)",
+      "x": 40,
+      "y": 440,
+      "w": 2220,
+      "h": 770,
+      "fonte": 18
+    },
+    {
+      "titulo": "Brigada",
+      "x": 450,
+      "y": 480,
+      "w": 570,
+      "h": 340,
+      "fonte": 18
+    },
+    {
+      "titulo": "Time de startup",
+      "x": 1050,
+      "y": 480,
+      "w": 800,
+      "h": 460,
+      "fonte": 18
+    },
+    {
+      "titulo": "Estúdio",
+      "x": 1880,
+      "y": 820,
+      "w": 370,
+      "h": 350,
+      "fonte": 18
+    }
+  ],
+  "caixas": [
+    {
+      "id": "github",
+      "texto": "GitHub\nkitchen: regras e papéis (muda só por PR)\nprojetos: issues e PRs · a issue é a ponte entre a cozinha e a startup",
+      "x": 430,
+      "y": 60,
+      "w": 950,
+      "h": 130,
+      "cor": "azul",
+      "fonte": 16
+    },
+    {
+      "id": "adrian",
+      "texto": "VOCÊ\nMac · iPhone · app OpenBot\nconversa nos canais\ne aprova os cartões",
+      "x": 60,
+      "y": 60,
+      "w": 330,
+      "h": 130,
+      "cor": "vermelho",
+      "fonte": 16
+    },
+    {
+      "id": "vercel",
+      "texto": "Vercel (MCP)\nsó Iris e Fábio",
+      "x": 1420,
+      "y": 60,
+      "w": 220,
+      "h": 130,
+      "cor": "azul",
+      "fonte": 16
+    },
+    {
+      "id": "posthog",
+      "texto": "PostHog (MCP)\nsó leitura,\nquando houver\nproduto",
+      "x": 1670,
+      "y": 60,
+      "w": 200,
+      "h": 130,
+      "cor": "azul",
+      "fonte": 16,
+      "tracejada": true
+    },
+    {
+      "id": "claude",
+      "texto": "Modelos Claude\nOpus: Fábio e Chefe\nSonnet: startup e estúdio\nHaiku: Iris, Jax e Bigode",
+      "x": 60,
+      "y": 1060,
+      "w": 330,
+      "h": 135,
+      "cor": "cinza",
+      "fonte": 15
+    },
+    {
+      "id": "drive",
+      "texto": "Google Drive\npasta Cozinha\n(conta dos bots)",
+      "x": 1900,
+      "y": 60,
+      "w": 340,
+      "h": 130,
+      "cor": "azul",
+      "fonte": 16
+    },
+    {
+      "id": "kpull",
+      "texto": "kitchen-pull · a cada 5 min",
+      "x": 430,
+      "y": 320,
+      "w": 330,
+      "h": 70,
+      "cor": "cinza",
+      "fonte": 16
+    },
+    {
+      "id": "dsync",
+      "texto": "drive-sync · a cada 2 min\ncopia, nunca apaga",
+      "x": 1890,
+      "y": 320,
+      "w": 350,
+      "h": 70,
+      "cor": "cinza",
+      "fonte": 16
+    },
+    {
+      "id": "kdata",
+      "texto": "/data/kitchen\npapéis e README dos times\nskills da cozinha e domínios\n(o CLAUDE.md de cada bot\nimporta o README e o papel)",
+      "x": 60,
+      "y": 490,
+      "w": 330,
+      "h": 160,
+      "cor": "roxo",
+      "fonte": 15
+    },
+    {
+      "id": "tools",
+      "texto": "Ferramentas (/data/.local)\ngh · Chrome headless\nFFmpeg · yt-dlp\nHyperFrames + Parakeet\n+ Kokoro (tudo local)",
+      "x": 60,
+      "y": 690,
+      "w": 330,
+      "h": 160,
+      "cor": "cinza",
+      "fonte": 15
+    },
+    {
+      "id": "memoria",
+      "texto": "Memória: cada bot tem a sua\n(SQLite do OpenBot), mais a\ndo canal. Decisão do time\nmora em arquivo, em Shared/",
+      "x": 60,
+      "y": 890,
+      "w": 330,
+      "h": 140,
+      "cor": "branco",
+      "fonte": 15
+    },
+    {
+      "id": "fabio",
+      "texto": "Fábio · Chef\nplano, prévia,\npromoção dev → main",
+      "x": 480,
+      "y": 540,
+      "w": 240,
+      "h": 100,
+      "cor": "amarelo",
+      "fonte": 15
+    },
+    {
+      "id": "iris",
+      "texto": "Iris · Contexto\nvarredura, grilling,\nbrief (líder do canal)",
+      "x": 760,
+      "y": 540,
+      "w": 240,
+      "h": 100,
+      "cor": "amarelo",
+      "fonte": 15
+    },
+    {
+      "id": "jax",
+      "texto": "Jax · Dev\nimplementa e prova",
+      "x": 480,
+      "y": 690,
+      "w": 240,
+      "h": 100,
+      "cor": "amarelo",
+      "fonte": 15
+    },
+    {
+      "id": "bigode",
+      "texto": "Bigode · Verificador\nsó risco alto",
+      "x": 760,
+      "y": 690,
+      "w": 240,
+      "h": 100,
+      "cor": "verde",
+      "fonte": 15
+    },
+    {
+      "id": "chefe",
+      "texto": "Chefe\nlidera Melhorias,\ngrilling guiado\npelo Growth",
+      "x": 1080,
+      "y": 540,
+      "w": 240,
+      "h": 100,
+      "cor": "amarelo",
+      "fonte": 15
+    },
+    {
+      "id": "growth",
+      "texto": "Growth\nfunil, CAC, testes",
+      "x": 1350,
+      "y": 540,
+      "w": 220,
+      "h": 100,
+      "cor": "amarelo",
+      "fonte": 15
+    },
+    {
+      "id": "mkt",
+      "texto": "Marketing\nvoz, textos,\nroteiros de vídeo",
+      "x": 1600,
+      "y": 540,
+      "w": 220,
+      "h": 100,
+      "cor": "amarelo",
+      "fonte": 15
+    },
+    {
+      "id": "produto",
+      "texto": "Produto\nlidera o canal Startup",
+      "x": 1080,
+      "y": 700,
+      "w": 240,
+      "h": 100,
+      "cor": "amarelo",
+      "fonte": 15
+    },
+    {
+      "id": "atend",
+      "texto": "Atendimento\ntickets",
+      "x": 1350,
+      "y": 700,
+      "w": 220,
+      "h": 100,
+      "cor": "amarelo",
+      "fonte": 15
+    },
+    {
+      "id": "fin",
+      "texto": "Financeiro\ncaixa e preço",
+      "x": 1600,
+      "y": 700,
+      "w": 220,
+      "h": 100,
+      "cor": "amarelo",
+      "fonte": 15
+    },
+    {
+      "id": "jur",
+      "texto": "Jurídico\nLGPD e termos",
+      "x": 1350,
+      "y": 840,
+      "w": 220,
+      "h": 80,
+      "cor": "amarelo",
+      "fonte": 15
+    },
+    {
+      "id": "shared",
+      "texto": "Shared/\nstartup: decisoes.md,\naprendizados.md, cozinha.md,\nmarketing/, drive/\nestudio: brutos, pedidos,\nprojetos, entregas",
+      "x": 1890,
+      "y": 490,
+      "w": 350,
+      "h": 290,
+      "cor": "cinza",
+      "fonte": 15
+    },
+    {
+      "id": "editor",
+      "texto": "Editor de vídeo\nsem canal: chat direto\nplano e prévia em cartão\nrender local, nunca publica",
+      "x": 1910,
+      "y": 880,
+      "w": 310,
+      "h": 140,
+      "cor": "amarelo",
+      "fonte": 15
+    }
+  ],
+  "textos": [
+    {
+      "texto": "Canais com você: Cozinha (Iris),\nStartup (Produto), Melhorias (Chefe)",
+      "x": 1080,
+      "y": 840,
+      "tamanho": 14,
+      "cor": "cinza"
+    },
+    {
+      "texto": "Cozinha ⇄ startup só pela issue:\no Chefe abre a origem:startup; a Iris\ncomenta dúvidas, o Fábio a entrega;\na rotina do Chefe traz de volta.",
+      "x": 460,
+      "y": 860,
+      "tamanho": 14,
+      "cor": "cinza"
+    }
+  ],
+  "setas": [
+    {
+      "de": "github",
+      "para": "kpull",
+      "rotulo": "pull",
+      "lado_de": "baixo",
+      "lado_para": "cima",
+      "desloca_de": -310
+    },
+    {
+      "de": "kpull",
+      "para": "kdata",
+      "rotulo": "religa os bots",
+      "lado_de": "baixo",
+      "lado_para": "cima",
+      "desloca_de": -150,
+      "desloca_para": 150,
+      "rotulo_em": [
+        255,
+        402
+      ]
+    },
+    {
+      "de": "drive",
+      "para": "dsync",
+      "lado_de": "baixo",
+      "lado_para": "cima"
+    },
+    {
+      "de": "dsync",
+      "para": "shared",
+      "rotulo": "brutos ↓  entregas ↑",
+      "lado_de": "baixo",
+      "lado_para": "cima"
+    },
+    {
+      "de": "github",
+      "para": "iris",
+      "rotulo": "varredura de hora em hora",
+      "lado_de": "baixo",
+      "lado_para": "cima",
+      "desloca_de": -25
+    },
+    {
+      "de": "chefe",
+      "para": "github",
+      "rotulo": "issue origem:startup ⇄ comentários",
+      "lado_de": "cima",
+      "lado_para": "baixo",
+      "desloca_de": 80,
+      "desloca_para": 375,
+      "cor": "azul"
+    },
+    {
+      "de": "iris",
+      "para": "fabio",
+      "lado_de": "esquerda",
+      "lado_para": "direita"
+    },
+    {
+      "de": "fabio",
+      "para": "jax",
+      "lado_de": "baixo",
+      "lado_para": "cima"
+    },
+    {
+      "de": "jax",
+      "para": "bigode",
+      "lado_de": "direita",
+      "lado_para": "esquerda"
+    },
+    {
+      "de": "growth",
+      "para": "chefe",
+      "lado_de": "esquerda",
+      "lado_para": "direita"
+    },
+    {
+      "de": "mkt",
+      "para": "editor",
+      "lado_de": "direita",
+      "lado_para": "esquerda"
+    }
+  ]
+}
