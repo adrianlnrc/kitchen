@@ -71,7 +71,7 @@ def main() -> int:
         if linha(bool(achados), f"papel {papel} tem agente", "importe a brigada: cli/gerar-importacao"):
             for aid, nome, _ in achados:
                 linha(aid in lista, f"  {nome}: scripts locais ligados", f"no app, ligue Local scripts do {nome}")
-                cod, md = ssh(f"docker exec openbot grep -c poteto-mode\\|principle- /data/OpenBot/Agents/{aid}/CLAUDE.md")
+                cod, md = ssh(f"docker exec openbot grep -cE 'poteto-mode|principle-' /data/OpenBot/Agents/{aid}/CLAUDE.md")
                 linha(cod == 0 and md.strip() not in ("", "0"), f"  {nome}: método do pstack no CLAUDE.md",
                       "rode servidor/ligar-instrucoes.py no container")
 
