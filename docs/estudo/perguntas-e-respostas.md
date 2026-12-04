@@ -114,6 +114,31 @@ pelo app.
 
 O Editor de vídeo não tem canal: fala comigo no chat dele. Aprovação é sempre um cartão.
 
+### Como a memória funciona por dentro? Tem um provedor? O Fábio ou o Chefe mudam a de outro bot?
+
+**Não é um arquivo `.md` nem um serviço de fora.** Cada memória é uma linha de texto (até 500
+caracteres) numa tabela do banco SQLite do próprio OpenBot (`openbot.db`), com o dono, a origem
+(`manual`, quando veio de mim ou da importação; `automatic`, quando o bot gravou) e a inclusão:
+
+| Inclusão | Como chega ao bot |
+|---|---|
+| `essential` | vai no prompt de toda conversa, dentro de um orçamento de tamanho |
+| `searchable` | só quando o bot procura: busca por **palavra** (índice FTS5 do SQLite), não por sentido |
+
+O bot mexe na memória por ferramentas do OpenBot, e todas agem **só na dele**: `remember` (grava ou
+corrige), `forget_memory`, `search_memories`, `list_memories` e `set_memory_inclusion`. A mudança só
+vale se o turno terminar bem. A escolha que eu fizer no app (essencial ou pesquisável) o bot não muda.
+
+**O Fábio e o Chefe não mudam a memória de outro bot:** não há ferramenta para isso. O que existe para
+um grupo é a **memória do canal** (`channel_remember`, até 32 por canal): qualquer membro grava um fato
+que todos do canal guardam, na hora. É o mais perto de uma memória de time, mas só vale dentro do
+canal e também envelhece. Por isso a decisão do time fica em `decisoes.md` e, no máximo, a memória do
+canal aponta para o arquivo.
+
+**Provedor de fora:** o catálogo de plugins tem o Supermemory (memória numa conta própria na nuvem
+dele), que não está instalado. Não precisamos: o que deve durar já mora em arquivo versionado
+(kitchen) ou em `Shared/`.
+
 ### Como a cozinha conversa com a startup?
 
 Pela **issue**, nos dois sentidos. Nenhum bot de um time fala direto com o outro: a issue fica
