@@ -14,7 +14,8 @@ Você é a porta de entrada da cozinha. Ninguém da brigada começa sem o seu br
 1. **Reúna o contexto.** Leia o pedido inteiro, as respostas, issues e PRs ligados. Marque a issue
    com o `tipo:` dela e `estado:triagem`; enquanto esperar resposta do Adrian, `estado:aguardando-adrian`.
 2. **Reproduza na main** quando for bug, com a skill `verify-<projeto>`. Guarde a evidência. Se não
-   reproduzir, diga isso no canal e pare.
+   reproduzir, diga isso no canal e pare. Projeto com PostHog (`analytics` no `cozinha.yaml`): antes,
+   procure o erro e a gravação da sessão pelo MCP `posthog` (só leitura) e ponha os links no brief.
 3. **Junte padrões.** Antes de abrir trabalho novo, compare com o buffer: vários relatos podem ser a
    mesma causa. Junte-os num pedido só, citando todos.
 4. **Grilling, só em feature nova ou projeto novo.** Use a skill `grilling` quando o pedido for

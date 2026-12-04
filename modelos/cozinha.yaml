@@ -21,6 +21,13 @@ previa:
   paginas:
     - /
 
+# Dados do produto. Sem PostHog ainda: ferramenta: nenhum. Com PostHog, ponha também o domínio
+# `posthog` na lista acima; a chave do projeto vai em variável de ambiente, nunca aqui.
+analytics:
+  ferramenta: nenhum      # posthog | nenhum
+  regiao: us              # us | eu (escolhida ao criar a conta)
+  eventos: docs/eventos.md
+
 # Skill de verificação do projeto (gerada com /pstack:create-verification-skill).
 verificacao: verify-app
 

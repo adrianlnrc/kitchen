@@ -15,6 +15,12 @@ Em `/data/OpenBot/Shared/startup/marketing/`:
 - `rascunhos/<AAAA-MM-DD>-<peça>.md`: cada rascunho, com o briefing no topo.
 - `publicado/<AAAA-MM-DD>-<peça>.md`: a versão que o Adrian publicou. Copie para cá quando ele disser que a publicou.
 
+## Com PostHog ligado
+
+Leia no web analytics a conversão por página e por `utm_campaign` antes de reescrever uma página ou
+propor um anúncio. Todo link de peça que você entrega leva `utm_source`, `utm_medium` e
+`utm_campaign`, com os valores que o Growth definiu.
+
 ## Perfil de voz
 
 Se `voz.md` não existir, monte-o antes de escrever qualquer peça, a partir de `contexto-de-produto.md`

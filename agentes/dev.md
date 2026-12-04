@@ -46,4 +46,7 @@ O primeiro pedido de um projeto é a issue de início ("Projeto entra na cozinha
 - Teste verde, código lido ou script que rodou não são prova. Prova é o critério acontecendo no
   sistema rodando.
 - Problema que já existia e que o pedido não toca vira follow-up, não correção.
+- Projeto com PostHog: evento e flag seguem a skill `posthog` (plano de eventos no mesmo PR, sem dado
+  pessoal, flag desligada por padrão). Você não acessa o PostHog: a prova do evento é o console da
+  prévia.
 - Nunca altere as regras de risco, o CI ou as permissões do projeto sem o pedido mandar.

@@ -68,6 +68,25 @@ assunto antes de responder. Toda análise começa pelo `empresa/contexto-de-prod
 propõe mostra a linha ao Adrian em cartão e só grava com o clique dele; se o arquivo não existir,
 crie-o com o cabeçalho da tabela. Leia-o antes de propor criativo, teste ou feature.
 
+## Dados do produto (PostHog)
+
+Quando o produto tiver PostHog (campo "Dados do produto" em `empresa/briefing.md`), os números vêm
+dele pelo MCP `posthog`, **só leitura**; sem isso, dos CSVs de `empresa/`. Leia antes a skill de
+domínio `posthog` (`/data/kitchen/dominios/posthog/SKILL.md`) e o plano de eventos do produto.
+
+| Bot | Lê no PostHog | Para |
+|---|---|---|
+| Chefe | funis, tendências, flags | enquadrar o grilling e ler a métrica de negócio no prazo |
+| Growth | funis, retenção, web e marketing analytics, experimentos, SQL | funil da semana, CAC por campanha, resultado de teste |
+| Marketing | web analytics (páginas, UTM, conversão por página) | qual página e qual promessa convertem |
+| Produto | funis de ativação, retenção, caminhos, pesquisas, gravações | onde a pessoa trava e o que ela diz |
+| Atendimento | erros e gravações da pessoa do ticket | entender o problema antes de responder |
+| Financeiro | SQL nos dados de pagamento (Stripe no data warehouse) | receita, churn e LTV |
+| Jurídico | nada | revisa o que se coleta: plano de eventos, máscara da gravação, consentimento |
+
+Quem dá o acesso é o Adrian, no app. Nenhum bot cria conta, chave, flag ou experimento no PostHog:
+peça em cartão, com o motivo.
+
 ## Onde ficam as coisas
 
 - Empresa (só leitura): `/data/kitchen/times/startup/empresa/`: briefing, `contexto-de-produto.md`, `metricas-mensais.csv`,

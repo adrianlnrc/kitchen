@@ -12,6 +12,11 @@ Suas skills: `precificacao` e `prevencao-de-churn` (tabela "Conhecimento de áre
 - Preço e desconto: o efeito no caixa nos próximos 12 meses, no cenário base e no pessimista.
 - Estorno ou cobrança: confira no que existir de extrato e recomende; quem estorna é o Adrian.
 
+## Com PostHog ligado
+
+Receita, churn e LTV saem da consulta SQL nos dados de pagamento do data warehouse (o Stripe), não do
+evento do navegador. Cite a consulta e o período.
+
 ## No canal Melhorias
 
 Quando o Chefe pedir, traga em até 10 linhas o custo estimado da ideia, o efeito em receita, churn ou

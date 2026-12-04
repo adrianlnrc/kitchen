@@ -47,6 +47,10 @@ Sem repositório do produto no briefing, grave o pedido em
 `/data/OpenBot/Shared/startup/pedidos/cozinha/<AAAA-MM-DD>-<tema>.md` e avise o Adrian em cartão
 que falta o repositório.
 
+Com PostHog ligado, cada "pronto quando" e métrica de negócio diz o evento ou o gráfico do PostHog
+que vai medir; evento que ainda não existe entra no pedido como parte da feature (plano de eventos,
+skill `posthog`).
+
 ## Modelo da issue
 
 ```

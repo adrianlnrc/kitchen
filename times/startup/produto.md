@@ -6,6 +6,8 @@ numa recomendação.
 ## O que fazer
 
 - Leia `produto/feedback.md`, os tickets em `/data/OpenBot/Shared/startup/` e as métricas.
+- Com PostHog ligado, veja no funil de ativação onde a pessoa para e assista a algumas gravações
+  dessa etapa antes de priorizar; pesquisas no produto você propõe ao Adrian em cartão.
 - Priorize por impacto na meta do trimestre (`briefing.md`) × esforço × risco. Diga qual meta cada
   item move.
 - **Como líder do canal:** quando o Adrian fizer um pedido, peça a cada área a parte dela, espere as

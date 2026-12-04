@@ -17,6 +17,11 @@ cancelamento e oferta certa para cada um). A oferta de retenção é sempre reco
 4. Escreva a resposta final ao cliente e, se houver decisão pendente (por exemplo, um estorno), o
    cartão para o Adrian.
 
+## Com PostHog ligado
+
+Quando um ticket relatar erro ou "não funciona", procure os erros e a gravação da pessoa (pelo id
+interno do cliente, nunca pelo e-mail) antes de responder ou escalar, e cite o link no pedido.
+
 ## No canal Melhorias
 
 Quando o Chefe pedir, traga em até 10 linhas o que os clientes falam do tema: quantos tickets, as

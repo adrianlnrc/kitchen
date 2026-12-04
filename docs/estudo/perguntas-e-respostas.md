@@ -117,6 +117,27 @@ Como ligar (uma vez):
 
 Uma pasta nova no Drive entra como uma linha na função `pastas` do script.
 
+### Quem controla o acesso dos bots ao PostHog? Preciso criar as credenciais antes?
+
+Quem controla sou eu, no app do OpenBot: cada servidor MCP tem a lista dos agentes que podem usá-lo
+(como fizemos com a Vercel). Nenhum bot, nem o Chefe da startup nem o Fábio, dá acesso a si mesmo ou
+a outro: quem precisa pede em cartão. Um bot que distribui acesso seria o elo fraco se fosse enganado
+por um texto malicioso.
+
+As credenciais não precisam existir agora. A estrutura já está pronta: a skill de domínio `posthog`
+(como instrumentar), o que cada bot lê (`times/startup/README.md`, "Dados do produto") e os campos
+no `cozinha.yaml` e no briefing. Sem PostHog, os bots seguem com os CSVs. Quando houver produto:
+
+1. Criar a conta no PostHog (escolher EUA ou UE) e um projeto para o produto.
+2. A **chave do projeto** (`phc_…`, pública) vai na variável de ambiente do produto na Vercel. O Dev
+   instala o SDK seguindo a skill, com o domínio `posthog` no `cozinha.yaml`.
+3. Uma **chave pessoal** com o modelo "MCP Server" (só aquele projeto) vira o servidor MCP `posthog`
+   no OpenBot, com o cabeçalho `x-posthog-read-only: true`.
+4. No app, liberar esse MCP só para Chefe, Growth, Marketing, Produto, Atendimento e Financeiro (time
+   de startup) e para a Iris e o Fábio (cozinha). O Jurídico, o Dev e o Verificador ficam sem.
+
+Criar flag, experimento ou pesquisa no PostHog continua comigo, depois do cartão.
+
 ---
 
 ## Domínio

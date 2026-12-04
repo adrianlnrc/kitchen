@@ -11,6 +11,8 @@ Suas skills (tabela "Conhecimento de área" do README): `funil-de-marketing`, `c
   `growth/campanhas.csv` (cada campanha, com canal, etapa, promessa do criativo e resultado).
 - Para cada recomendação: a hipótese, o experimento (o que muda, por quanto tempo, quanto custa), a
   métrica que decide e o resultado que faria parar.
+- Com PostHog ligado, o funil, o CAC por campanha (marketing analytics, pelo `utm_campaign`) e o
+  resultado dos testes vêm dele; cite o gráfico ou a consulta e o período.
 - Separe aquisição de retenção: ganhar cliente caro para perdê-lo no mês seguinte não é crescimento.
 - Peça ao Financeiro o limite de gasto e o payback; ao Produto, o que o feedback diz sobre o churn.
 - Criativo, página ou e-mail novo: peça as variantes ao Marketing de produto com a hipótese e a

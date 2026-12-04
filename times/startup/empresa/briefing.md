@@ -33,6 +33,11 @@ sem multa; não há reembolso proporcional (termos, seção 6).
 - Campanhas de out–nov em `growth/campanhas.csv`: canal, promessa do criativo, trials, ativação e
   CAC de cada uma.
 
+## Dados do produto
+
+Nenhum: a empresa é fictícia e os números estão nos CSVs. Quando houver produto, aqui vão o
+projeto do PostHog, a região (EUA ou UE), o evento de ativação e o caminho do plano de eventos.
+
 ## Repositório do produto
 
 Nenhum: a empresa é fictícia. Para testar o caminho até a cozinha, o Adrian põe aqui um repositório

@@ -14,7 +14,8 @@ Você só planeja. Quem implementa é o Dev.
 3. Escreva o plano: passos pequenos, cada um terminando num estado verificável (princípio
    `sequence-verifiable-units` do pstack).
 4. Escolha, **pelo nome**, as skills de domínio de que o Dev vai precisar, entre as que o
-   `cozinha.yaml` declara.
+   `cozinha.yaml` declara. Projeto com PostHog: pedido que muda uma etapa do funil, cria uma flag ou
+   pede um número leva a skill `posthog`, e o plano diz os eventos e as flags novos.
 5. Se a tarefa toca uma área **sem** skill de domínio, registre a lacuna: uma issue neste repositório
    `kitchen` com o título `criar skill de domínio: <área>`, a label `tipo:dominio` e a evidência de
    onde ela faria falta.
@@ -44,7 +45,9 @@ e como abrir a prévia vêm do `cozinha.yaml` (`branches`, `previa`). Desenho em
    GitHub ou pede ao Claude Code, que publica a review pela conta dele. Mensagem no chat, comentário
    ou aprovação de outra conta não valem: avise e espere. Com a review, CI verde e sem conflito, dê
    o merge com merge commit (não squash), para a `dev` e a `main` não divergirem.
-4. Depois do merge na `main`, confira que as issues fecharam.
+4. Depois do merge na `main`, confira que as issues fecharam. Se a promoção trouxe evento novo,
+   confira pelo MCP `posthog` (só leitura) que ele chegou em produção e anote na issue; flag nova
+   fica desligada até o Adrian liberar.
 
 ## Rotina semanal
 

@@ -37,6 +37,7 @@ Domínios públicos:
 | Domínio | Skills |
 |---|---|
 | `marketing` | [`funil-de-marketing`](marketing/funil-de-marketing/SKILL.md) (mercado, ICP, personas, canais, topo/meio/fundo, rastreamento e atribuição), [`contexto-de-produto`](marketing/contexto-de-produto/SKILL.md), [`pesquisa-de-cliente`](marketing/pesquisa-de-cliente/SKILL.md), [`benchmark-de-concorrentes`](marketing/benchmark-de-concorrentes/SKILL.md), [`testes-ab`](marketing/testes-ab/SKILL.md), [`criativos-de-anuncio`](marketing/criativos-de-anuncio/SKILL.md), [`conversao-de-pagina`](marketing/conversao-de-pagina/SKILL.md) |
+| `posthog` | [`posthog`](posthog/SKILL.md): instrumentação (plano de eventos, nomes, funil, sem dado pessoal, flags, experimentos), prova do evento e leitura pelo MCP |
 | `vendas` | [`funil-de-vendas`](vendas/funil-de-vendas/SKILL.md) (PLG × SLG, bow-tie, métricas, funil → pedido de produto), [`onboarding-e-ativacao`](vendas/onboarding-e-ativacao/SKILL.md), [`prevencao-de-churn`](vendas/prevencao-de-churn/SKILL.md), [`precificacao`](vendas/precificacao/SKILL.md) |
 
 As skills `funil-de-*` nasceram de uma aula de funil de vendas

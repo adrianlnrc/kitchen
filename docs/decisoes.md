@@ -152,6 +152,17 @@ Depois de ler o handoff da sessão paralela sobre o OpenBot (documento privado, 
 | — | **O Google Drive entra como pastas, não como conector.** O `servidor/drive.sh` roda no desktop com rclone e copia, sem nunca apagar, entre a pasta `Cozinha` do Drive do Adrian e `/data/OpenBot/Shared`. O token é de uma conta Google só dos bots, com acesso apenas a essa pasta, e fica fora do container. Descartados: Composio e Zapier (os dados passam por um terceiro) e um MCP com o login do Adrian (o bot veria o Drive inteiro). |
 | — | `cli/gerar-importacao-time` aceita time sem canal (`"canais": []`) e, com `--so`, avisa em que canais existentes pôr o agente novo. |
 
+## Rodada 14 — 2026-12-04 (PostHog)
+
+| # | Decisão |
+|---|---|
+| — | **O PostHog é a ferramenta de dados de produto** ([estudo](estudo/posthog.md)). A estrutura fica pronta antes de existir produto; sem PostHog, os bots seguem com os CSVs. |
+| — | **Skill de domínio `posthog`** (`dominios/posthog/`), a pedido do Adrian: plano de eventos como contrato (um módulo no código, nome fora da lista não compila), nomes `objeto_ação` em português, eventos mínimos do funil, dinheiro e conta saem do servidor, nada de dado pessoal, flag desligada por padrão. Falta o `eval`. |
+| — | **Sem a chave, o SDK não inicia** e os eventos vão para o console: a prévia da `dev` não suja a produção, e o console é a prova do Dev. Depois da promoção, o Fábio confere pelo MCP que o evento chegou. |
+| — | **Acesso só leitura, dado pelo Adrian no app.** Um MCP `posthog` com chave de um projeto e `x-posthog-read-only: true`, liberado para Chefe, Growth, Marketing, Produto, Atendimento e Financeiro (startup) e Iris e Fábio (cozinha). Jurídico, Dev e Verificador sem acesso. Nenhum bot dá acesso nem cria conta, chave, flag, experimento ou pesquisa: pede em cartão. |
+| — | Gravação de sessão e pesquisas só ligam depois do parecer do Jurídico sobre o aviso de privacidade e o consentimento. |
+| — | `cozinha.yaml` ganha `analytics` (`ferramenta`, `regiao`, `eventos`); o briefing da empresa ganha "Dados do produto". |
+
 ## Backlog
 
 - Outer loop via Linear (avaliar).
@@ -164,4 +175,5 @@ Depois de ler o handoff da sessão paralela sobre o OpenBot (documento privado, 
 - Serviço de contas próprio do OpenBot (Cloudflare Worker + Signal/TURN numa VPS), se um dia a conta
   oficial não servir. Antes, descobrir como fechar o cadastro.
 - Gatilho imediato: GitHub Action entrando na tailnet como nó efêmero (`tailscale/github-action`).
+- Chave do PostHog com escrita só de flags para o Dev, se criar flag à mão virar gargalo.
 - Provas de portfólio: log falha → ferramenta, métricas públicas, GIFs/vídeos, issues e PRs públicos.

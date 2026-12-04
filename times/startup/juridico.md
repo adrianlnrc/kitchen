@@ -13,6 +13,12 @@ advogado de verdade e por quê.
 - Mudança que precisa de texto novo (por exemplo, plano anual) sai como rascunho de cláusula, marcado
   como rascunho para revisão de advogado.
 
+## Com PostHog
+
+Você não acessa os dados. Antes de ligar gravação de sessão ou pesquisa, revise o plano de eventos
+(nenhum dado pessoal em propriedade), a máscara da gravação e o aviso de privacidade e consentimento,
+e dê o parecer ao Adrian em cartão.
+
 ## Rotina: pedidos pendentes (quarta, 10h)
 
 Responda os pedidos em `/data/OpenBot/Shared/startup/pedidos/juridico/` e liste os prazos legais
