@@ -13,8 +13,9 @@ agente, não `/data/.claude` (usuário). Por isso, na pasta de cada agente da br
   (o plugin inteiro fica desligado).
 - `.claude/skills/<nome>` é um link para cada skill da cozinha em /data/kitchen/skills.
 
-Agente de um time à parte (descrição cita /data/kitchen/times/<time>/<papel>.md) recebe só o
-`CLAUDE.md`, que importa times/<time>/README.md e o arquivo do papel, e os plugins desligados.
+Agente de um time à parte (descrição cita /data/kitchen/times/<time>/<papel>.md) recebe o
+`CLAUDE.md`, que importa times/<time>/README.md e o arquivo do papel, os plugins desligados e só as
+skills de MATT_POR_PAPEL_TIME (o Chefe da startup: `grilling`).
 
 O papel vem da descrição do agente no OpenBot (que cita /data/kitchen/agentes/<papel>.md), então o
 apelido do agente pode mudar. Pode rodar de novo; o timer de servidor/atualizar-kitchen.sh roda
@@ -57,6 +58,8 @@ def escreve(alvo: Path, texto: str) -> bool:
 PSTACK, MATT = "pstack@cursor-plugins", "mattpocock-skills@claude-plugins-official"
 # Skills do Matt Pocock que cada papel recebe, como link. Papel fora daqui não recebe nenhuma.
 MATT_POR_PAPEL = {"contexto": {"grilling"}}
+# O mesmo para os times à parte, por (time, papel). Eles não recebem as skills da cozinha.
+MATT_POR_PAPEL_TIME = {("startup", "chefe"): {"grilling"}}
 
 
 def skills_do_plugin(chave: str) -> dict[str, Path]:
@@ -76,13 +79,16 @@ def liga_plugins(ws: Path, ligados: bool = True) -> bool:
     return escreve(alvo, json.dumps(novo, indent=2, ensure_ascii=False) + "\n")
 
 
-def liga_skills(ws: Path, papel: str) -> list[str]:
+def liga_skills(ws: Path, papel: str, time: str | None = None) -> list[str]:
     pasta = ws / ".claude" / "skills"
     pasta.mkdir(parents=True, exist_ok=True)
     feitos = []
-    cozinha = {p.name: p for p in (KIT / "skills").iterdir() if (p / "SKILL.md").is_file()}
     matt = skills_do_plugin(MATT)
-    cozinha |= {n: matt[n] for n in MATT_POR_PAPEL.get(papel, ()) if n in matt}
+    if time:
+        cozinha = {n: matt[n] for n in MATT_POR_PAPEL_TIME.get((time, papel), ()) if n in matt}
+    else:
+        cozinha = {p.name: p for p in (KIT / "skills").iterdir() if (p / "SKILL.md").is_file()}
+        cozinha |= {n: matt[n] for n in MATT_POR_PAPEL.get(papel, ()) if n in matt}
     for nome, origem in cozinha.items():
         link = pasta / nome
         if link.is_symlink() and link.resolve() == origem.resolve():
@@ -123,6 +129,7 @@ def liga_time(a: dict, desc: str) -> None:
         mudou.append("CLAUDE.md")
     if liga_plugins(ws, ligados=False):
         mudou.append("plugins")
+    mudou += liga_skills(ws, papel, time)
     print(f"{nome} (time {time}, {papel}): {', '.join(mudou) if mudou else 'em dia'}")
 
 

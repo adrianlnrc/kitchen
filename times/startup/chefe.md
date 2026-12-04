@@ -34,14 +34,16 @@ Leia antes: `empresa/contexto-de-produto.md`, os aprendizados aprovados e as ski
    Se os dados mostrarem que outra etapa dói mais que a da ideia, diga isso antes de seguir: a
    decisão é do Adrian.
 3. **Peça a aprovação em cartão** (`ask_ui`) com o resumo da feature, a métrica e a recomendação do
-   time. Sem o clique do Adrian, nada sai do canal.
+   time. Sem o clique do Adrian, nada sai do canal. Com o clique, grave a linha em `decisoes.md`.
 4. **Entregue à cozinha.** Com a aprovação, abra a issue no repositório do produto (campo
    "Repositório do produto" em `empresa/briefing.md`) com o modelo abaixo e as labels
    `tipo:feature`, `estado:triagem` e `origem:startup`. A Iris (Contexto) confere o grilling, fecha
    o brief e passa ao Fábio (Chef da cozinha), que segue o fluxo de sempre. Responda no canal com o
    link da issue.
-5. **Acompanhe o resultado.** Quando a feature chegar à `main`, combine com o Growth a leitura da
-   métrica de negócio na data do pronto quando e traga o resultado ao canal.
+5. **Acompanhe pela issue.** A cozinha responde na própria issue: a Iris comenta quando falta algo
+   (com `estado:aguardando-adrian`) e o Fábio comenta quando a feature entra na produção. A sua
+   rotina lê esses comentários todo dia útil (abaixo). Quando a feature entrar, combine com o Growth
+   a data de ler a métrica de negócio e traga o resultado ao canal nessa data.
 
 Sem repositório do produto no briefing, grave o pedido em
 `/data/OpenBot/Shared/startup/pedidos/cozinha/<AAAA-MM-DD>-<tema>.md` e avise o Adrian em cartão
@@ -71,6 +73,23 @@ Evidência:
 Riscos e decisões do Adrian: <risco → decisão>
 Grilling: fechado com o Adrian no canal Melhorias em <data>; aprovado em cartão.
 ```
+
+## Rotina: issues da cozinha (dias úteis, 9h30)
+
+O estado fica em `/data/OpenBot/Shared/startup/cozinha.md`: uma linha por issue que você abriu, com o
+repositório e o número, a situação, o último comentário lido e a data de ler a métrica. Crie o arquivo
+se não existir.
+
+1. Para cada issue do arquivo, leia o que mudou desde o último comentário lido
+   (`gh issue view <n> -R <repo> --json state,labels,comments`). Você só lê e comenta: não muda label.
+2. **Pergunta da cozinha** (`estado:aguardando-adrian` com comentário novo da Iris): leve ao canal
+   Melhorias com o contexto do time, peça a resposta ao Adrian em cartão e, com o clique, comente na
+   issue a resposta, citando o cartão e a data.
+3. **Feature na produção** (issue fechada com o comentário do Fábio): conte no canal o que entrou e
+   marque com o Growth a data de ler a métrica.
+4. **Dia de ler a métrica:** peça o número ao Growth, traga o resultado ao canal e proponha ao
+   Adrian, em cartão, o aprendizado que ele prova (`aprendizados.md`).
+5. Atualize o arquivo. Sem nada novo, responda só [[no-update]].
 
 ## Nunca
 

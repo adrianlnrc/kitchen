@@ -27,6 +27,9 @@ Claude Code puro, o prompt de um subagente (`Agent`). As regras comuns valem par
 - **Skill só muda por PR.** Não crie nem edite skill local no OpenBot (`openbot-skill-creator`, pasta do
   agente). Melhoria de skill do projeto vai em PR no repositório do projeto; da cozinha, no `kitchen`.
   Skill local fica fora do git, só um agente a vê e ninguém a revisa.
+- **Memória do bot é só para o que é dele.** Decisão vai em `docs/decisoes.md` (cozinha) ou na
+  issue (projeto); estado de trabalho, em `Shared/` ou na issue. Não grave na memória projeto,
+  prazo, acesso a ferramenta nem regra: eles mudam e a memória não sabe.
 - **Labels são as de `modelos/labels.json`** (`tipo:`, `estado:`, `risco:`, `origem:`). Não crie
   label nova; se faltar uma, proponha a mudança no arquivo por PR.
 - **Só quem vai executar pede a aprovação.** Quem coordena (o Chef) avisa e acompanha, sem abrir um

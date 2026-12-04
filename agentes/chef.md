@@ -45,7 +45,9 @@ e como abrir a prévia vêm do `cozinha.yaml` (`branches`, `previa`). Desenho em
    GitHub ou pede ao Claude Code, que publica a review pela conta dele. Mensagem no chat, comentário
    ou aprovação de outra conta não valem: avise e espere. Com a review, CI verde e sem conflito, dê
    o merge com merge commit (não squash), para a `dev` e a `main` não divergirem.
-4. Depois do merge na `main`, confira que as issues fecharam. Se a promoção trouxe evento novo,
+4. Depois do merge na `main`, confira que as issues fecharam. Em cada issue `origem:startup`
+   fechada, comente o que entrou na produção (resumo, flags e eventos novos, data): é o aviso que
+   volta para o time de startup. Se a promoção trouxe evento novo,
    confira pelo MCP `posthog` (só leitura) que ele chegou em produção e anote na issue; flag nova
    fica desligada até o Adrian liberar.
 

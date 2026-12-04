@@ -14,7 +14,15 @@
       "papel": "chefe",
       "name": "Chefe",
       "title": "Startup · Chefe",
-      "rotinas": []
+      "rotinas": [
+        {
+          "name": "Issues da cozinha",
+          "schedule": {
+            "kind": "custom",
+            "expression": "30 9 * * 1-5"
+          }
+        }
+      ]
     },
     {
       "key": "growth",

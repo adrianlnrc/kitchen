@@ -163,6 +163,14 @@ Depois de ler o handoff da sessão paralela sobre o OpenBot (documento privado, 
 | — | Gravação de sessão e pesquisas só ligam depois do parecer do Jurídico sobre o aviso de privacidade e o consentimento. |
 | — | `cozinha.yaml` ganha `analytics` (`ferramenta`, `regiao`, `eventos`); o briefing da empresa ganha "Dados do produto". |
 
+## Rodada 15 — 2026-12-04 (contexto dos bots)
+
+| # | Decisão |
+|---|---|
+| — | **O Chefe da startup recebe a skill `grilling`**, que o papel dele já pedia: `servidor/ligar-instrucoes.py` liga skills por (time, papel) nos times à parte, que continuam sem as skills da cozinha. |
+| — | **Decisão do time mora num arquivo, não na memória.** O OpenBot não tem memória de time e cada bot gravava a sua cópia. `Shared/startup/decisoes.md`, gravado pelo líder do canal depois do cartão; nada se apaga, a decisão nova substitui a antiga. Memória do bot só para o que é dele; nada de decisão, prazo, número ou acesso a ferramenta (vale também para a brigada e o estúdio). |
+| — | **A issue também traz a resposta de volta.** A Iris comenta a dúvida na issue `origem:startup` com `estado:aguardando-adrian`; o Fábio comenta o que entrou na promoção; a rotina "Issues da cozinha" do Chefe (dias úteis, 9h30) leva os dois ao canal Melhorias, devolve na issue a resposta do Adrian dada em cartão e marca a leitura da métrica. Estado em `Shared/startup/cozinha.md`. |
+
 ## Backlog
 
 - Outer loop via Linear (avaliar).

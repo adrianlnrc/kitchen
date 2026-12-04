@@ -81,8 +81,51 @@ O OpenBot inicia o Claude Code com `--setting-sources=project,local`: vale a pas
 `/data/.claude`. Até 03/12 os agentes não tinham as skills da cozinha nem os plugins, e liam os
 arquivos à mão. O `ligar-instrucoes.py` passou a ligar tudo na pasta de cada um.
 
-Não há memória automática do Claude Code (`memory/`) nos agentes. O que deve durar vira regra no
-kitchen, skill no repositório do projeto ou linha em `Shared/`; a conversa é rascunho.
+O Claude Code não grava a pasta `memory/` dele nos agentes, mas o **OpenBot tem memória própria**
+por agente e por canal (próxima pergunta), e o bot grava nela sozinho. O que deve durar vira regra no
+kitchen, decisão em `docs/decisoes.md` ou num `decisoes.md` do time, skill no repositório do projeto
+ou linha em `Shared/`; a conversa é rascunho e a memória fica só com o que é do próprio bot.
+
+### Os bots têm memória por time? Discutem comigo pelo canal?
+
+**Não existe memória de time no OpenBot.** Existem duas memórias, além das instruções que vêm dos
+arquivos (o `CLAUDE.md` de cada agente importa o README do time e o arquivo do papel):
+
+| Memória | De quem | Como entra |
+|---|---|---|
+| Do agente | de um bot só | as "manuais" vieram do `time.json` na importação (uma cópia em cada bot); as "automáticas" o próprio bot grava durante a conversa |
+| Do canal | de um canal | as do `time.json`, na importação |
+
+A memória "essencial" vai em toda conversa; a "pesquisável" só quando o assunto aparece. Como cada
+bot grava a sua, a mesma decisão vira várias cópias, cada uma com um texto, e nada avisa quando uma
+fica velha (em 04/12, cinco bots tinham o plano anual, cada um de um jeito, e o Growth "lembrava" de
+um acesso à Vercel que já tinha sido tirado). Por isso, a decisão do time mora em
+`Shared/startup/decisoes.md`, gravada pelo líder do canal depois do cartão, e a regra está em
+`times/startup/README.md` ("Decisões e memória") e em `agentes/README.md`. Memória errada se apaga
+pelo app.
+
+**Discutem comigo pelo canal, sim.** Cada canal tem um líder:
+
+| Canal | Líder | Para |
+|---|---|---|
+| Cozinha | Iris | pedidos de código: grilling de feature, brief, aviso de prévia |
+| Startup | Produto | perguntas de negócio: cada área responde e o Produto consolida |
+| Melhorias | Chefe | ideias de feature: discussão com os dados e grilling |
+
+O Editor de vídeo não tem canal: fala comigo no chat dele. Aprovação é sempre um cartão.
+
+### Como a cozinha conversa com a startup?
+
+Pela **issue**, nos dois sentidos. Nenhum bot de um time fala direto com o outro: a issue fica
+registrada, tem dono e passa pela minha aprovação.
+
+- **Ida:** o Chefe abre a issue `origem:startup` no repositório do produto; a Iris acha na varredura
+  de hora em hora e a brigada segue o fluxo.
+- **Dúvida:** a Iris comenta na issue o que falta e marca `estado:aguardando-adrian`. A rotina do
+  Chefe (dias úteis, 9h30) leva ao canal Melhorias, eu respondo em cartão e o Chefe comenta a
+  resposta na issue; o comentário muda a issue e a Iris retoma.
+- **Volta:** na promoção para a `main`, o Fábio comenta em cada issue `origem:startup` o que entrou.
+  A rotina do Chefe conta no canal e marca com o Growth o dia de ler a métrica.
 
 ### Como os bots acessam o Google Drive?
 

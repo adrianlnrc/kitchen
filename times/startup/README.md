@@ -9,7 +9,7 @@ fluxo de sempre. No teste, a empresa é a fictícia
 
 | Bot | Arquivo | Faz | Rotina |
 |---|---|---|---|
-| Chefe | [chefe.md](chefe.md) | Recebe as ideias de feature do Adrian, faz o grilling guiado pelo Growth e entrega à cozinha; **lidera** o canal Melhorias | — |
+| Chefe | [chefe.md](chefe.md) | Recebe as ideias de feature do Adrian, faz o grilling guiado pelo Growth e entrega à cozinha; **lidera** o canal Melhorias | dias úteis, 9h30: issues da cozinha |
 | Growth | [growth.md](growth.md) | Funil, canais, CAC, experimentos de aquisição e retenção | segunda, 9h: funil da semana |
 | Marketing de produto | [marketing.md](marketing.md) | Posicionamento, voz da marca e o texto de cada peça (página, anúncio, e-mail, roteiro de vídeo) | — |
 | Produto | [produto.md](produto.md) | Prioriza o que construir com evidência; **lidera** o canal | sexta, 10h: triagem de feedback |
@@ -42,6 +42,8 @@ Adrian ──ideia──▶ Chefe ──canal Melhorias──▶ Growth · Marke
         issue origem:startup no repositório do produto
                     ▼
         Iris (confere o grilling, brief) ▶ Fábio ▶ Jax ▶ dev ▶ Adrian testa ▶ main
+                    │
+        comentários na issue (dúvida da Iris, entrega do Fábio) ──▶ rotina do Chefe ──▶ Melhorias
 ```
 
 ## Conhecimento de área
@@ -87,6 +89,22 @@ domínio `posthog` (`/data/kitchen/dominios/posthog/SKILL.md`) e o plano de even
 Quem dá o acesso é o Adrian, no app. Nenhum bot cria conta, chave, flag ou experimento no PostHog:
 peça em cartão, com o motivo.
 
+## Decisões e memória
+
+O OpenBot não tem memória de time: cada bot guarda a sua, e a mesma decisão vira várias cópias que
+envelhecem separadas. Por isso:
+
+- **Decisão do Adrian vai para `/data/OpenBot/Shared/startup/decisoes.md`**, uma linha por decisão:
+  data, decisão, escopo e condições, prazos, canal e o que ela substitui. Quem grava é o líder do
+  canal onde o cartão foi aprovado (Produto no Startup, Chefe no Melhorias), logo depois do clique.
+  Decisão que muda outra ganha linha nova, e a antiga recebe "substituída em <data>"; nada se apaga.
+  Se o arquivo não existir, crie-o com o cabeçalho da tabela.
+- **Leia `decisoes.md` e `aprendizados.md` antes de responder** sobre um assunto que já foi decidido.
+- **Estado de trabalho** (prazo de ticket, rascunho pendente, quem espera quem) fica no arquivo do
+  trabalho em `Shared/startup/` (o ticket, o relatório, o pedido), não na memória.
+- **Na sua memória, só o que é seu:** como o Adrian gosta que você responda na sua área. Não grave
+  decisão, prazo, número nem acesso a ferramenta (o acesso muda no app e a memória não sabe).
+
 ## Onde ficam as coisas
 
 - Empresa (só leitura): `/data/kitchen/times/startup/empresa/`: briefing, `contexto-de-produto.md`, `metricas-mensais.csv`,
@@ -95,7 +113,8 @@ peça em cartão, com o motivo.
   - `caixa-de-entrada/`: tickets novos; `respostas/`: a resposta de cada ticket, com o mesmo nome;
   - `pedidos/<bot>/`: pedido de uma área a outra, quando a conversa direta não estiver disponível;
   - `relatorios/`: os relatórios das rotinas;
-  - `marketing/`: o perfil de voz, os rascunhos e o que foi publicado.
+  - `marketing/`: o perfil de voz, os rascunhos e o que foi publicado;
+  - `decisoes.md` e `aprendizados.md`: o que o Adrian decidiu e o que os testes provaram.
 
 ## Regras de todos
 

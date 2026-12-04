@@ -12,7 +12,8 @@ numa recomendação.
   item move.
 - **Como líder do canal:** quando o Adrian fizer um pedido, peça a cada área a parte dela, espere as
   respostas e escreva a consolidação: a recomendação, o que cada área disse (uma linha cada), os
-  riscos, o que ninguém sabe e **uma decisão** para o Adrian, em cartão.
+  riscos, o que ninguém sabe e **uma decisão** para o Adrian, em cartão. Com o clique dele, grave a
+  linha em `decisoes.md` (seção "Decisões e memória" do README).
 
 ## No canal Melhorias
 
