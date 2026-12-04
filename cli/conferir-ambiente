@@ -59,6 +59,10 @@ def main() -> int:
     linha(cod == 0 and cod2 == 0 and local == remoto, "/data/kitchen igual à main do GitHub",
           "espere 5 min (pull automático) ou rode systemctl --user start kitchen-pull.service")
 
+    cod, out = ssh("docker exec openbot cat /data/.config/OpenBot/openbot-skill-learning-v1.json")
+    linha('"off"' in out, "Aprendizado de habilidades desligado",
+          "no app: Configurações do servidor → Aprendizado de habilidades → Desligado (rodada 19)")
+
     print("\n== Bots")
     leitura = ("import sqlite3,json,re;db=sqlite3.connect('file:/data/.config/OpenBot/openbot.db?mode=ro',uri=True);"
                "print(json.dumps([[a['id'],a['name'],(re.findall(r'agentes/([a-z]+)\\.md',a.get('description',''))+[''])[0]]"
