@@ -1,6 +1,6 @@
 ---
 name: posthog
-description: Instrumentar um produto com o PostHog e ler os dados dele: plano de eventos, nomes, eventos mínimos do funil, sem dado pessoal, UTM, feature flags, experimentos, gravação de sessão, erros, como provar que um evento chega e como ler um número pelo MCP. Use ao instalar o PostHog, criar ou mudar um evento, uma flag ou uma pesquisa, ou ao trazer um número do PostHog para uma decisão.
+description: "Instrumentar um produto com o PostHog e ler os dados dele: plano de eventos, nomes, eventos mínimos do funil, sem dado pessoal, UTM, feature flags, experimentos, gravação de sessão, erros, como provar que um evento chega e como ler um número pelo MCP. Use ao instalar o PostHog, criar ou mudar um evento, uma flag ou uma pesquisa, ou ao trazer um número do PostHog para uma decisão."
 ---
 
 # PostHog

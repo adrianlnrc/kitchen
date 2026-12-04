@@ -1,6 +1,6 @@
 ---
 name: testes-ab
-description: Planejar, acompanhar e ler testes A/B e experimentos de crescimento: hipótese, uma variável, tamanho de amostra, quando parar, métrica principal e de proteção, como ler o resultado e como priorizar a fila de experimentos (ICE). Use ao propor um teste, ao decidir se um resultado é real ou se dá para parar, ou ao comparar uma página, criativo ou fluxo novo com o atual.
+description: "Planejar, acompanhar e ler testes A/B e experimentos de crescimento: hipótese, uma variável, tamanho de amostra, quando parar, métrica principal e de proteção, como ler o resultado e como priorizar a fila de experimentos (ICE). Use ao propor um teste, ao decidir se um resultado é real ou se dá para parar, ou ao comparar uma página, criativo ou fluxo novo com o atual."
 ---
 
 # Testes A/B

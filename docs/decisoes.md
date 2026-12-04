@@ -203,6 +203,15 @@ Depois de ler o handoff da sessão paralela sobre o OpenBot (documento privado, 
 | — | **`cli/mapa-de-funil` confere o rascunho e gera uma única `mm_changes_apply`** com o mapa inteiro, com nós curtos e quebrados em linhas para o mapa respirar. |
 | — | **Regras do MindMeister no time de startup:** plano grátis com 3 mapas, sem mapa de teste, edição em vez de mapa novo, índice em `Shared/startup/marketing/funis.md`, contar tudo o que criou. |
 
+## Rodada 19 — 2026-12-04 (aprendizado automático do OpenBot)
+
+| # | Decisão |
+|---|---|
+| — | **O "Aprendizado de habilidades" do OpenBot fica desligado** (configuração do servidor: `automatic`, o padrão, `ask` ou `off`). No modo automático a revisão em segundo plano criou a skill "Mapas no MindMeister" no Growth e a publicou na biblioteca, contradizendo o padrão do kitchen. O loop da cozinha (reflect por issue, livro de erros) não depende disso. O Adrian muda no app. |
+| — | **Skill do time à parte também não é local:** regra no README do time; a skill do Growth foi desinstalada e apagada da biblioteca. |
+| — | **`cli/conferir-skills` no `cli/testar`:** o OpenBot ignorava 10 skills de domínio por `: ` sem aspas na descrição. Corrigidas e travadas por teste. |
+| — | **`cli/mapa-de-funil --manter-titulo`** para editar mapa existente (o MindMeister recusa regravar título igual). |
+
 ## Backlog
 
 - Outer loop via Linear (avaliar).

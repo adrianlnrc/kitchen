@@ -4,6 +4,7 @@
 Uso:
     cli/mapa-de-funil <rascunho.md>                                    só confere
     cli/mapa-de-funil <rascunho.md> --map-id <id> --revision <n>       confere e imprime o JSON
+    ... --manter-titulo                                                mapa existente: não regrava o título
 
 O rascunho é uma lista com 2 espaços por nível (padrão em
 dominios/marketing/funil-de-marketing/references/mapa-de-funil.md):
@@ -112,8 +113,9 @@ def quebra(txt: str) -> str:
     return "\n".join(linhas + [atual])
 
 
-def changes(titulo: str, nos: list[tuple[int, int, str]], map_id: int) -> list[dict]:
-    saida = [{"entity": "Idea", "operation": "Edit", "ideaId": map_id, "newData": {"title": titulo}}]
+def changes(titulo: str, nos: list[tuple[int, int, str]], map_id: int, manter: bool = False) -> list[dict]:
+    # O MindMeister recusa (hasNotChanged) regravar um título igual: mapa existente usa --manter-titulo.
+    saida = [] if manter else [{"entity": "Idea", "operation": "Edit", "ideaId": map_id, "newData": {"title": titulo}}]
     pais, rank = {-1: map_id}, {}
     for k, (_, nivel, txt) in enumerate(nos, 1):
         pai = pais[nivel - 1]
@@ -144,7 +146,7 @@ def main() -> int:
         return 0
     mid = int(opc["--map-id"])
     print(json.dumps({"mapId": mid, "revision": int(opc.get("--revision", 1)),
-                      "changes": changes(titulo, nos, mid)}, ensure_ascii=False))
+                      "changes": changes(titulo, nos, mid, "--manter-titulo" in a)}, ensure_ascii=False))
     return 0
 
 

@@ -1,6 +1,6 @@
 ---
 name: pesquisa-de-cliente
-description: Pesquisa de cliente e construção de personas a partir de dados: tirar sinal de tickets, entrevistas, pesquisas, cancelamentos e avaliações; jobs to be done; nível de confiança de cada conclusão; personas dentro de um ICP. Use ao montar ou revisar personas, ao ler feedback ou motivos de cancelamento, ou quando alguém perguntar o que os clientes realmente querem.
+description: "Pesquisa de cliente e construção de personas a partir de dados: tirar sinal de tickets, entrevistas, pesquisas, cancelamentos e avaliações; jobs to be done; nível de confiança de cada conclusão; personas dentro de um ICP. Use ao montar ou revisar personas, ao ler feedback ou motivos de cancelamento, ou quando alguém perguntar o que os clientes realmente querem."
 ---
 
 # Pesquisa de cliente

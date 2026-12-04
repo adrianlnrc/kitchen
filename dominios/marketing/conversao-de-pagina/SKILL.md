@@ -1,6 +1,6 @@
 ---
 name: conversao-de-pagina
-description: Diagnosticar por que uma landing page, página de preços ou formulário não converte e o que mudar primeiro: clareza da promessa, título, chamada para ação, prova, objeções e atrito, com ideias de teste. Use ao revisar uma página de captação ou de preço, ou antes de propor trocar uma landing page.
+description: "Diagnosticar por que uma landing page, página de preços ou formulário não converte e o que mudar primeiro: clareza da promessa, título, chamada para ação, prova, objeções e atrito, com ideias de teste. Use ao revisar uma página de captação ou de preço, ou antes de propor trocar uma landing page."
 ---
 
 # Conversão de página

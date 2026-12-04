@@ -1,6 +1,6 @@
 ---
 name: prevencao-de-churn
-description: Reduzir cancelamento em produto por assinatura: separar churn voluntário de pagamento falho, pesquisa de saída, oferta de retenção certa para cada motivo, sinais de risco e saúde do cliente, e recuperação de cobrança. Use quando o churn sobe, ao ler motivos de cancelamento, ao decidir entre desconto, pausa ou troca de plano, ou ao propor um fluxo de cancelamento.
+description: "Reduzir cancelamento em produto por assinatura: separar churn voluntário de pagamento falho, pesquisa de saída, oferta de retenção certa para cada motivo, sinais de risco e saúde do cliente, e recuperação de cobrança. Use quando o churn sobe, ao ler motivos de cancelamento, ao decidir entre desconto, pausa ou troca de plano, ou ao propor um fluxo de cancelamento."
 ---
 
 # Prevenção de churn

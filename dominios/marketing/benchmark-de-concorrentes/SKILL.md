@@ -1,6 +1,6 @@
 ---
 name: benchmark-de-concorrentes
-description: Benchmark de mercado e perfis datados de concorrentes: posicionamento, preço, funcionalidades, avaliações e o que muda ao longo do tempo, separando o observado do inferido. Use ao estudar o mercado, comparar preço ou promessa com concorrentes, responder o que um rival está fazendo, ou antes de afirmar que um concorrente não tem algo.
+description: "Benchmark de mercado e perfis datados de concorrentes: posicionamento, preço, funcionalidades, avaliações e o que muda ao longo do tempo, separando o observado do inferido. Use ao estudar o mercado, comparar preço ou promessa com concorrentes, responder o que um rival está fazendo, ou antes de afirmar que um concorrente não tem algo."
 ---
 
 # Benchmark de concorrentes

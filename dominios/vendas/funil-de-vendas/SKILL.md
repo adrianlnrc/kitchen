@@ -1,6 +1,6 @@
 ---
 name: funil-de-vendas
-description: Funil de vendas e jornada do cliente de uma startup ou SaaS: PLG ou SLG, etapas do trial à compra, bow-tie (reconhecimento, educação, seleção, compromisso, ativação, impacto, expansão), onboarding, métricas de receita e como um achado do funil vira pedido de produto. Use ao analisar conversão, ativação, churn ou expansão, desenhar onboarding, qualificar leads, ou transformar dados de funil e campanha em melhoria de produto.
+description: "Funil de vendas e jornada do cliente de uma startup ou SaaS: PLG ou SLG, etapas do trial à compra, bow-tie (reconhecimento, educação, seleção, compromisso, ativação, impacto, expansão), onboarding, métricas de receita e como um achado do funil vira pedido de produto. Use ao analisar conversão, ativação, churn ou expansão, desenhar onboarding, qualificar leads, ou transformar dados de funil e campanha em melhoria de produto."
 ---
 
 # Vendas

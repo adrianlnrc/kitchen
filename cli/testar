@@ -110,8 +110,14 @@ M="$TMP/funil.md"
 printf '# TESTE · Funil X\n- Inbound\n  - Instagram\n    - Foco: mostrar o produto em uso\n      - Topo de funil\n        - Conteúdo educativo com foco em atrair\n          - Ex: Reels mostrando o carrinho do produto\n' > "$M"
 confere "rascunho no padrão passa"         0 "ok:"           -- "$CLI/mapa-de-funil" "$M"
 confere "gera a chamada com id temporário" 0 '"parentId": -5' -- "$CLI/mapa-de-funil" "$M" --map-id 1 --revision 1
+confere "--manter-titulo começa pelos nós"  0 '"changes": [{"entity": "Idea", "operation": "Add"' -- "$CLI/mapa-de-funil" "$M" --map-id 1 --revision 2 --manter-titulo
 printf '# T\n- Instagram\n  - Foco: x\n    - Topo\n' > "$M"
 confere "fora do padrão é recusado"        1 "Inbound ou Outbound" -- "$CLI/mapa-de-funil" "$M"
+
+# ── conferir-skills ──────────────────────────────────────────────────
+confere "skills do repositório com cabeçalho válido" 0 "todas as skills" -- "$CLI/conferir-skills"
+mkdir -p "$TMP/sk/ruim"; printf -- '---\nname: ruim\ndescription: Funil: topo e fundo\n---\n' > "$TMP/sk/ruim/SKILL.md"
+confere "dois-pontos sem aspas é recusado"   1 "sem aspas"     -- "$CLI/conferir-skills" "$TMP/sk"
 
 echo; [[ $falhas -eq 0 ]] && echo "todos os testes passaram" || echo "$falhas teste(s) falharam"
 exit $falhas

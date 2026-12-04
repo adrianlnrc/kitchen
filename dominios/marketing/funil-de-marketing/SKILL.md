@@ -1,6 +1,6 @@
 ---
 name: funil-de-marketing
-description: Funil de marketing de uma startup ou SaaS: ICP, canais inbound e outbound, topo, meio e fundo de funil, conteúdo e criativo por etapa, experimentos e rastreamento. Use ao analisar campanhas, propor experimento de aquisição, escolher canal, escrever pauta ou briefing de criativo, ou ler os números de um funil de marketing.
+description: "Funil de marketing de uma startup ou SaaS: ICP, canais inbound e outbound, topo, meio e fundo de funil, conteúdo e criativo por etapa, experimentos e rastreamento. Use ao analisar campanhas, propor experimento de aquisição, escolher canal, escrever pauta ou briefing de criativo, ou ler os números de um funil de marketing."
 ---
 
 # Marketing

@@ -33,7 +33,8 @@ Funil de vendas PLG (o produto conduz a venda) usa as etapas `Landing page`, `Ca
 3. Mapa novo: `mm_maps_create` com o título (revisão 1). Mapa existente: `mm_maps_get` para ler a
    revisão.
 4. Gere a chamada: `/data/kitchen/cli/mapa-de-funil <rascunho> --map-id <id> --revision <n>` e passe o
-   JSON inteiro numa única `mm_changes_apply`.
+   JSON inteiro numa única `mm_changes_apply`. Mapa existente: acrescente `--manter-titulo` e, antes,
+   remova numa chamada os ramos que o rascunho substitui.
 5. Leia o mapa de volta (`mm_maps_get`) e confira o número de nós.
 6. Acrescente uma linha ao índice `/data/OpenBot/Shared/startup/marketing/funis.md`: data, nome,
    link, objetivo, quem criou.

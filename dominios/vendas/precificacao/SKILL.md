@@ -1,6 +1,6 @@
 ---
 name: precificacao
-description: Preço e empacotamento de SaaS: os três eixos (o que entra em cada plano, pelo que se cobra, quanto), preço por valor, planos bom-melhor-ótimo, desconto anual, pesquisa de disposição a pagar, quando e como reajustar e a página de preços. Use ao decidir ou revisar preço, criar ou mudar um plano, lançar plano anual, avaliar um reajuste ou ler o efeito de preço no churn.
+description: "Preço e empacotamento de SaaS: os três eixos (o que entra em cada plano, pelo que se cobra, quanto), preço por valor, planos bom-melhor-ótimo, desconto anual, pesquisa de disposição a pagar, quando e como reajustar e a página de preços. Use ao decidir ou revisar preço, criar ou mudar um plano, lançar plano anual, avaliar um reajuste ou ler o efeito de preço no churn."
 ---
 
 # Precificação

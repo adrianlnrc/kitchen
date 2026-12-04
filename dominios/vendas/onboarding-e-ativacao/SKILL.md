@@ -1,6 +1,6 @@
 ---
 name: onboarding-e-ativacao
-description: Onboarding e ativação de um produto self-service: definir o momento "aha" a partir de dados, encurtar o caminho até o primeiro resultado, checklist, estados vazios, e-mails de apoio, usuários parados e métricas de ativação. Use quando os trials não viram pagantes, quando a ativação cai, ao desenhar o primeiro uso de um produto ou ao transformar uma promessa de anúncio em experiência no produto.
+description: "Onboarding e ativação de um produto self-service: definir o momento \"aha\" a partir de dados, encurtar o caminho até o primeiro resultado, checklist, estados vazios, e-mails de apoio, usuários parados e métricas de ativação. Use quando os trials não viram pagantes, quando a ativação cai, ao desenhar o primeiro uso de um produto ou ao transformar uma promessa de anúncio em experiência no produto."
 ---
 
 # Onboarding e ativação

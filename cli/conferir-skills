@@ -1,0 +1,46 @@
+#!/usr/bin/env python3
+"""Confere o cabeçalho (frontmatter) de toda skill da cozinha: o OpenBot ignora a skill com YAML inválido.
+
+Uso:
+    cli/conferir-skills [pasta...]        padrão: skills/ e dominios/ deste repositório
+
+Regra que pega o erro que já aconteceu: valor sem aspas com `: ` ou ` #` dentro (o YAML lê como chave
+nova ou comentário). Também exige `name` e `description`. Sai com 1 listando as skills com erro.
+"""
+import re
+import sys
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parent.parent
+
+
+def erros_de(f: Path) -> list[str]:
+    m = re.match(r"---\n(.*?)\n---", f.read_text(), re.S)
+    if not m:
+        return ["sem cabeçalho ---"]
+    erros, chaves = [], set()
+    for l in m.group(1).splitlines():
+        if not l.strip() or l.startswith((" ", "\t")):
+            continue
+        k, sep, v = l.partition(":")
+        chaves.add(k.strip())
+        v = v.strip()
+        if sep and v and v[0] not in "\"'|>[{" and (": " in v or " #" in v):
+            erros.append(f"{k.strip()}: tem ': ' ou ' #' sem aspas; ponha o valor entre aspas")
+    erros += [f"falta {c}" for c in ("name", "description") if c not in chaves]
+    return erros
+
+
+def main() -> int:
+    pastas = [Path(p) for p in sys.argv[1:]] or [RAIZ / "skills", RAIZ / "dominios"]
+    ruins = 0
+    for f in sorted(p for d in pastas for p in d.rglob("SKILL.md")):
+        if e := erros_de(f):
+            ruins += 1
+            print(f"ERRO {f}: {'; '.join(e)}")
+    print("todas as skills com cabeçalho válido" if not ruins else f"{ruins} skill(s) com cabeçalho inválido")
+    return 1 if ruins else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

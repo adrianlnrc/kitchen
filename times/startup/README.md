@@ -101,6 +101,8 @@ Growth, Marketing e Chefe desenham os funis no MindMeister (MCP `mindmeister`), 
   objetivo, quem criou.
 - **Conte na resposta tudo o que criou ou mudou no MindMeister**, inclusive o que deu errado.
 - Não compartilhe nem apague mapa sem o cartão do Adrian.
+- **O jeito de desenhar é o do guia, não uma skill sua.** Não crie skill local nem publique na
+  biblioteca de skills do OpenBot: o padrão muda por PR no kitchen, e uma cópia sua fica velha.
 
 ## Dados do produto (PostHog)
 
