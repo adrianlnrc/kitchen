@@ -212,6 +212,16 @@ Depois de ler o handoff da sessão paralela sobre o OpenBot (documento privado, 
 | — | **`cli/conferir-skills` no `cli/testar`:** o OpenBot ignorava 10 skills de domínio por `: ` sem aspas na descrição. Corrigidas e travadas por teste. |
 | — | **`cli/mapa-de-funil --manter-titulo`** para editar mapa existente (o MindMeister recusa regravar título igual). |
 
+## Rodada 20 — 2026-12-04 (modelos de reserva)
+
+| # | Decisão |
+|---|---|
+| — | **Todo agente tem modelos de reserva com troca automática** (recurso do OpenBot: no limite de uso ou erro do provedor antes de responder, troca para o primeiro disponível). Automática porque as rotinas rodam sem ninguém olhando. |
+| — | **Ordem: o mesmo Claude pela cota do Google (provedor `antigravity`) e depois `gemini-4-neon`.** O Haiku não existe na Antigravity: quem usa Haiku cai para o Sonnet 5.5. Os agentes que já rodam em Gemini têm `gemini-4-neon` e depois o Claude Sonnet 5.5. |
+| — | **Fora da reserva:** os modelos grátis do OpenCode (qualidade e destino dos dados desconhecidos). |
+| — | **Quem configura é um bot** (`update_profile` com `backupModels`): o app só deixa mudar a reserva no computador que roda o agente. O `cli/conferir-ambiente` acusa agente sem reserva. |
+| — | Risco aceito: nos agentes em Claude, as duas reservas são da Antigravity; se ela cair junto, não há terceira saída. |
+
 ## Backlog
 
 - Outer loop via Linear (avaliar).

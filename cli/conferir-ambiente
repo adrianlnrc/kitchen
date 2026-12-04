@@ -79,6 +79,14 @@ def main() -> int:
                 linha(cod == 0 and md.strip() not in ("", "0"), f"  {nome}: método do pstack no CLAUDE.md",
                       "rode servidor/ligar-instrucoes.py no container")
 
+    reserva = ("import sqlite3,json;db=sqlite3.connect('file:/data/.config/OpenBot/openbot.db?mode=ro',uri=True);"
+               "print(json.dumps([a['name'] for a in (json.loads(j) for (j,) in db.execute('select agent_json from projection_agents'))"
+               " if not (a.get('backupModels') or {}).get('order')]))")
+    cod, out = ssh(f'docker exec -u openbot openbot python3 -c "{reserva}"')
+    sem = json.loads(out) if cod == 0 else ["(não consegui ler)"]
+    linha(not sem, "todo agente tem modelo de reserva" + (f" (faltam: {', '.join(sem)})" if sem else ""),
+          "peça a um bot: update_profile com backupModels (rodada 20)")
+
     print("\n== Projetos (topic cozinha)")
     cod, out = roda(["gh", "api", "--paginate", "user/repos?affiliation=collaborator,owner&per_page=100",
                      "-q", '.[] | select(.topics | index("cozinha")) | .full_name'])
