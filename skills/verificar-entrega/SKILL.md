@@ -20,7 +20,7 @@ Antes de mexer, liste os critérios de aceite como itens observáveis ("o painel
 - produção, migração, exclusão, carga incremental ou algo difícil de desfazer;
 - autenticação, permissão, dado pessoal (LGPD).
 
-O resto é **risco normal**.
+O resto é **risco normal**. Num projeto da cozinha, comece pelo `cli/classificar-risco` do kitchen: ele dá o piso pelos arquivos tocados e diz se a mudança pede fuzz. Você pode subir o risco, com o motivo, nunca baixar.
 **Pronto quando:** o risco está declarado na resposta, com o motivo em uma linha.
 
 ## 3. Prove você mesmo (sempre)
@@ -32,21 +32,32 @@ O resto é **risco normal**.
 
 **Pronto quando:** todo critério tem PASSOU com evidência, ou FALHOU com o passo que reproduz.
 
-## 4. Risco alto: chame um verificador independente
+## 4. Fix + fuzz (mudança que toca tela ou API)
 
-Depois do passo 3, abra um subagente (Agent tool) em contexto novo. Ele é independente só se receber o **ticket e o código**, nunca a sua conclusão. Use o modelo de prompt em [VERIFICADOR.md](VERIFICADOR.md). Para mudança grande, dispare duas lanes em paralelo:
+Os critérios provam o que o ticket pediu; o fuzz procura o que ninguém pediu e quebrou. Depois do passo 3:
+
+1. Use o app como um usuário curioso por até **10 minutos**, com as mesmas ferramentas da skill de verificação do projeto: as telas e rotas que a mudança toca e as vizinhas. Tente o que gente de verdade faz: duplo clique, voltar, recarregar no meio, campo vazio, texto enorme, outro usuário, celular, duas abas.
+2. Cada achado vira uma linha em `verify/evidence/fuzz-<pr>.md`: o passo que reproduz, o que aconteceu, o que era esperado.
+3. Achado que a sua mudança causou: corrija e volte ao passo 3 (**fix + fuzz** até passar). Achado que já existia: follow-up.
+4. Conte os achados e escreva `Fuzz: <n> achados` no relatório (ou `Fuzz: não se aplica (<motivo>)` quando a mudança não toca tela nem API).
+
+**Pronto quando:** o passe terminou sem achado novo causado pela mudança.
+
+## 5. Risco alto: chame um verificador independente
+
+Depois dos passos 3 e 4, abra um subagente (Agent tool) em contexto novo. Ele é independente só se receber o **ticket e o código**, nunca a sua conclusão. Use o modelo de prompt em [VERIFICADOR.md](VERIFICADOR.md). Para mudança grande, dispare duas lanes em paralelo:
 - **lane viva**: prova cada critério no sistema rodando, inclusive casos de borda (duplo clique, requisições em paralelo, recarregar, outro usuário, período sem dado);
 - **lane de portões**: roda os testes, audita o diff contra o ticket e transforma cada suspeita numa falha reproduzida.
 
 Com REPROVADO: corrija o que ele reproduziu e rode **uma** lane viva de novo (até 2 rodadas). Com APROVADO: siga.
 **Pronto quando:** a última rodada termina com `VEREDITO: APROVADO`, ou você reporta o REPROVADO com a reprodução.
 
-## 5. Regras de bloqueio
+## 6. Regras de bloqueio
 
 - **Bloqueia:** falha reproduzida em um critério do ticket, ou regressão que a mudança causou.
 - **Vira follow-up:** problema que já existia antes e que a mudança não toca, atraso de dado esperado, melhoria de estilo. Liste à parte, sem reprovar.
 - Suspeita sem reprodução é pergunta, não bloqueio.
 
-## 6. Reporte
+## 7. Reporte
 
-Na resposta final: o risco, a tabela critério → PASSOU/FALHOU → evidência, o veredito do verificador (se houve), os follow-ups e o que **não** foi verificado. Antes e depois na mesma amostra, quando for correção.
+Na resposta final: o risco, a tabela critério → PASSOU/FALHOU → evidência, os achados do fuzz, o veredito do verificador (se houve), os follow-ups e o que **não** foi verificado. Antes e depois na mesma amostra, quando for correção.

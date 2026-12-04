@@ -18,8 +18,8 @@ Repositório da minha cozinha: o fluxo de desenvolvimento com agentes que vale p
 | `times/` | Times à parte da brigada (ex.: `startup`), com papéis e dados de teste | `cli/gerar-importacao-time <time>` gera o .zip do OpenBot |
 | `modelos/` | Modelos para um projeto novo (`cozinha.yaml`, `labels.json`) | Copiar o `cozinha.yaml`; labels com `cli/padronizar-labels` |
 | `cli/` | Scripts determinísticos da cozinha | Rodar daqui |
-| `metricas/` | Registro e definição das métricas de confiança | — |
-| `docs/` | Desenho, decisões, estudos e prompts | — |
+| `metricas/` | Definição das métricas de confiança (o registro fica no servidor) | — |
+| `docs/` | Desenho, decisões, estudos e prompts; comece por `docs/comece-aqui.md` | — |
 
 ## Regras para mudar a cozinha
 

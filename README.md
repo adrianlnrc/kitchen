@@ -7,6 +7,9 @@ estar lá; eu testo o que chega na `dev` e aprovo a ida para produção. O meu n
 
 > **Verification + Environment = Confidence**
 
+**Comece por [docs/comece-aqui.md](docs/comece-aqui.md)** (o que configurar, canais, bots) e veja
+[como cada ideia da Lauren Tan está aqui](docs/estudo/agent-workflow.md).
+
 [![Estrutura da cozinha](docs/cozinha-estrutura.png)](docs/cozinha-estrutura.excalidraw)
 
 *Clique na imagem para abrir o `.excalidraw`; a fonte do desenho é
@@ -34,9 +37,9 @@ estar lá; eu testo o que chega na `dev` e aprovo a ida para produção. O meu n
 | [`agentes/`](agentes/README.md) | A brigada: Agente de contexto, Chef, Dev e Verificador |
 | [`skills/`](skills/) | Skills da cozinha, globais: [`verificar-entrega`](skills/verificar-entrega/SKILL.md) e [`desenho`](skills/desenho/SKILL.md) |
 | [`dominios/`](dominios/README.md) | Biblioteca de skills de domínio, instaladas por projeto |
-| [`modelos/`](modelos/cozinha.yaml) | `cozinha.yaml` para um projeto novo |
-| [`cli/`](cli/) | `instalar-cozinha`, `sincronizar-dominios`, `gerar-importacao` (brigada no OpenBot) e `testar` |
-| [`metricas/`](metricas/README.md) | Registro por PR e as métricas da escada de confiança |
+| [`modelos/`](modelos/cozinha.yaml) | `cozinha.yaml` e o workflow do check `cozinha / checar` para um projeto novo |
+| [`cli/`](cli/) | Scripts da cozinha: `conferir-ambiente`, `classificar-risco`, `checar-pr`, `registrar-pr`, `livro-de-erros`, `sincronizar-dominios`, `iniciar-projeto`, `gerar-importacao`, `testar` e outros |
+| [`metricas/`](metricas/README.md) | As métricas da escada de confiança (o registro por PR fica no servidor) |
 | [`docs/`](docs/) | Desenho, [decisões](docs/decisoes.md), [perguntas e respostas](docs/estudo/perguntas-e-respostas.md), estudo do pstack, bench da verificação e prompts |
 
 ## Começar numa máquina nova

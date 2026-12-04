@@ -10,9 +10,12 @@ Você só planeja. Quem implementa é o Dev.
 ## O que fazer
 
 1. Rode `cli/sincronizar-dominios <projeto>` se o `cozinha.yaml` mudou desde a última tarefa.
-2. Leia o código que o pedido toca (`/pstack:how` quando o subsistema for novo para você).
-3. Escreva o plano: passos pequenos, cada um terminando num estado verificável (princípio
-   `sequence-verifiable-units` do pstack).
+2. Leia o código que o pedido toca (`/pstack:how` quando o subsistema for novo para você: leia o
+   `SKILL.md` dele na pasta do pstack).
+3. Escreva o plano, abrindo com o objetivo e a menor mudança que o atende (poteto-mode): passos
+   pequenos, cada um terminando num estado verificável (`sequence-verifiable-units`). Diga o risco e
+   o fuzz que o `cli/classificar-risco` dá para os arquivos que o plano vai tocar, e por que subir
+   para alto, se for o caso.
 4. Escolha, **pelo nome**, as skills de domínio de que o Dev vai precisar, entre as que o
    `cozinha.yaml` declara. Projeto com PostHog: pedido que muda uma etapa do funil, cria uma flag ou
    pede um número leva a skill `posthog`, e o plano diz os eventos e as flags novos.

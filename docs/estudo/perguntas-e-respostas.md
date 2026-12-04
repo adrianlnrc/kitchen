@@ -227,6 +227,34 @@ nutrição). **Cliente não é domínio**: o que é de um cliente é projeto.
 Teste: trocou de projeto e continua valendo? Não → projeto. Trocou a forma de trabalhar e continua?
 Sim → não é cozinha. O modelo já faz bem sem ajuda? Então não vira skill.
 
+### Como as skills chegam a cada bot? E por que o pstack não abre pela ferramenta Skill?
+
+| Tipo | Fonte | Como chega | Quem recebe |
+|---|---|---|---|
+| Padrão do OpenBot | o app | instaladas pelo app | todo agente (openbot-data, site-hosting, skill-creator) |
+| Cozinha (como trabalhar) | `kitchen/skills/` | link em `.claude/skills`, por `servidor/ligar-instrucoes.py` | brigada: `verificar-entrega`; o `desenho` fica só no Mac |
+| pstack (método) | plugin em `/data/.claude/plugins` | plugin ligado no `.claude/settings.json` do agente | brigada; os bots **leem** o arquivo |
+| Matt Pocock | plugin, desligado | link só da skill escolhida | `grilling`: Iris e o Chefe da startup |
+| Domínio de projeto | `dominios/` e `kitchen-dominios` | **cópia** em `<projeto>/.claude/skills`, pelo `sincronizar-dominios` | quem trabalha naquele clone, só ali |
+| Domínio de time | `dominios/` | link, pela tabela "Conhecimento de área" do README do time | cada bot só as da linha dele |
+| Do projeto | o repositório do projeto (`verify-<projeto>`) | vem no clone | quem trabalha no clone |
+| Do agente | biblioteca do OpenBot ou criada por ele | instalada pelo app | só aquele agente (ex.: RH Hiring) |
+
+O pstack não abre pela ferramenta Skill porque 58 das 59 skills dele trazem
+`disable-model-invocation: true`: a autora as fez para **uma pessoa** chamar (`/pstack:reflect`), não
+para o modelo decidir sozinho. No OpenBot não há quem digite o comando, então o papel manda o bot ler
+o `SKILL.md` e seguir (`agentes/README.md`). O efeito é o mesmo; muda só quem dispara.
+
+Domínio de projeto é cópia e por projeto (vale só onde o `cozinha.yaml` declara); domínio de time é
+link e por papel, porque o time não trabalha dentro de um repositório.
+
+### Só os bots da cozinha têm o poteto-mode? E quem lidera o canal Melhorias?
+
+Só a brigada, que escreve código: Fábio e Jax com o poteto-mode inteiro, Iris e Bigode com os
+princípios do trabalho deles. Os times à parte (startup, estúdio) não recebem, porque recomendam e não
+mexem em código. No canal Melhorias quem lidera continua sendo o Chefe; a Iris está lá só para cruzar
+cada melhoria com o que já existe no GitHub.
+
 ### Por que skill em vez de um bot por área?
 
 Um agente genérico + uma skill de domínio = um especialista. O mesmo Dev vira especialista em Qlik
@@ -288,8 +316,8 @@ convidada só para os repositórios da cozinha e faz tudo o que um colaborador f
 
 ### Como vou de "eu aprovo cada PR" para merge automático?
 
-Em duas fases. **Fase 1:** a regra é eu aprovar cada PR, e cada um vira uma linha em
-`metricas/registro.tsv` dizendo se concordei. **Fase 2:** quando um tipo de mudança atinge a escada
+Em duas fases. **Fase 1:** a regra é eu aprovar cada PR, e cada um vira uma linha no registro de
+PRs (no servidor, escrito pelo `cli/registrar-pr`) dizendo se concordei. **Fase 2:** quando um tipo de mudança atinge a escada
 (≥ 20 PRs amostrados, 0 escapes, verificação correta ≥ 95 %), o bot passa a dar merge sozinho nesse
 tipo, e eu continuo provando por amostragem.
 

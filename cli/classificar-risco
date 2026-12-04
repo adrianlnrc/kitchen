@@ -1,0 +1,130 @@
+#!/usr/bin/env python3
+"""Diz o risco de uma mudança e se ela precisa de fuzz, pelos arquivos que ela toca.
+
+Uso:
+    cli/classificar-risco <pasta do projeto> [--base origin/dev] [--repo dono/repo] [--json]
+
+Lê o `risco` do `cozinha.yaml` (o semáforo do projeto e os caminhos `alto`) e o diff de
+`<base>...HEAD`. O resultado é o **piso**: o Dev pode subir para alto pelos critérios da skill
+`verificar-entrega` (dinheiro, dado oficial, produção, dado pessoal), com o motivo, e nunca baixar.
+
+- **alto:** um caminho `alto` do `cozinha.yaml`, ou um caminho ou palavra do `vermelho` do semáforo.
+- **normal:** o resto. O `amarelo` do semáforo entra nos motivos como atenção.
+- **fuzz:** sim quando algum arquivo mudado não está em `fuzz.pular` (padrão: doc, teste, CI e
+  evidência). Se as últimas 20 linhas do projeto no registro de PRs tiveram fuzz com 0 achados, o
+  fuzz fica só para risco alto (decisão da rodada 17).
+
+Sai com 0. Com --json, imprime {"risco", "fuzz", "motivos", "arquivos"}.
+"""
+import fnmatch
+import json
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _comum import ler_yaml  # noqa: E402
+
+PULAR = ["*.md", "docs/*", "tests/*", "test/*", ".github/*", ".claude/*", "verify/evidence/*",
+         "verify/evidencias/*", "cozinha.yaml"]
+REGISTRO = Path(os.environ.get("COZINHA_REGISTRO", "/data/OpenBot/Shared/melhoria/registro.tsv"))
+SEM_ACHADOS = 20
+
+
+def casa(caminho: str, padroes) -> str | None:
+    for p in padroes or []:
+        if fnmatch.fnmatch(caminho, p) or fnmatch.fnmatch(caminho.rsplit("/", 1)[-1], p):
+            return p
+    return None
+
+
+def git(pasta: Path, *args: str) -> str:
+    r = subprocess.run(["git", "-C", str(pasta), *args], capture_output=True, text=True)
+    if r.returncode:
+        raise SystemExit(f"FALHOU git {' '.join(args)}: {r.stderr.strip()}")
+    return r.stdout
+
+
+def repo_de(pasta: Path) -> str:
+    url = git(pasta, "remote", "get-url", "origin").strip()
+    m = re.search(r"github\.com[:/](.+?)(\.git)?$", url)
+    return m.group(1) if m else url
+
+
+def fuzz_aliviado(repo: str) -> bool:
+    """True se as últimas SEM_ACHADOS linhas do projeto tiveram fuzz com 0 achados."""
+    if not REGISTRO.is_file():
+        return False
+    linhas = REGISTRO.read_text().splitlines()
+    if not linhas:
+        return False
+    cab = linhas[0].split("\t")
+    if "fuzz" not in cab or "projeto" not in cab:
+        return False
+    ip, iz = cab.index("projeto"), cab.index("fuzz")
+    fuzz = [c[iz] for c in (l.split("\t") for l in linhas[1:]) if len(c) > iz and c[ip] == repo]
+    ultimas = [f for f in fuzz if f != "nao"][-SEM_ACHADOS:]
+    return len(ultimas) == SEM_ACHADOS and all(f == "0" for f in ultimas)
+
+
+def classificar(pasta: Path, base: str, repo: str | None) -> dict:
+    cfg = ler_yaml(pasta / "cozinha.yaml") if (pasta / "cozinha.yaml").is_file() else {}
+    risco_cfg = cfg.get("risco") or {}
+    arquivos = [a for a in git(pasta, "diff", "--name-only", f"{base}...HEAD").splitlines() if a]
+    diff = git(pasta, "diff", "-U0", f"{base}...HEAD")
+    adicionadas = "\n".join(l for l in diff.splitlines() if l[:1] in "+-" and l[:3] not in ("+++", "---"))
+    motivos, risco = [], "normal"
+
+    for a in arquivos:
+        if p := casa(a, risco_cfg.get("alto")):
+            risco = "alto"
+            motivos.append(f"alto: {a} (cozinha.yaml, {p})")
+    sem = risco_cfg.get("semaforo")
+    if sem and (pasta / sem).is_file():
+        regras = json.loads((pasta / sem).read_text())
+        for cor in ("vermelho", "amarelo"):
+            r = regras.get(cor) or {}
+            for a in arquivos:
+                if p := casa(a, r.get("caminhos")):
+                    motivos.append(f"{cor}: {a} ({p})")
+            for w in r.get("palavras_no_diff") or []:
+                if w in adicionadas:
+                    motivos.append(f"{cor}: o diff tem '{w}'")
+            limite = r.get("linhas_alteradas_acima")
+            if limite and len(adicionadas.splitlines()) > int(limite):
+                motivos.append(f"{cor}: mais de {limite} linhas alteradas")
+            if cor == "vermelho" and any(m.startswith("vermelho") for m in motivos):
+                risco = "alto"
+
+    pular = (cfg.get("fuzz") or {}).get("pular") or PULAR
+    tocam_app = [a for a in arquivos if not casa(a, pular)]
+    fuzz = bool(tocam_app)
+    if fuzz and risco != "alto" and fuzz_aliviado(repo or repo_de(pasta)):
+        fuzz = False
+        motivos.append(f"fuzz: {SEM_ACHADOS} PRs seguidos sem achado; fica só para risco alto")
+    elif not fuzz:
+        motivos.append("fuzz: só doc, teste, CI ou evidência mudaram")
+    return {"risco": risco, "fuzz": "sim" if fuzz else "nao", "motivos": motivos, "arquivos": arquivos}
+
+
+def main() -> int:
+    args = sys.argv[1:]
+    opc = {k: args[args.index(k) + 1] for k in ("--base", "--repo") if k in args}
+    pos = [a for i, a in enumerate(args) if not a.startswith("--") and (i == 0 or args[i - 1] not in opc)]
+    if len(pos) != 1:
+        print(__doc__)
+        return 2
+    r = classificar(Path(pos[0]), opc.get("--base", "origin/dev"), opc.get("--repo"))
+    if "--json" in args:
+        print(json.dumps(r, ensure_ascii=False))
+    else:
+        print(f"risco: {r['risco']}\nfuzz: {r['fuzz']}")
+        for m in r["motivos"]:
+            print(f"  - {m}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -14,3 +14,5 @@ este arquivo só resume.
 - Reprova só com falha reproduzida num critério ou regressão causada pela mudança. Problema antigo
   vai em "Follow-ups".
 - Termina com `VEREDITO: APROVADO` ou `VEREDITO: REPROVADO`.
+- Ao fim, faça o reflect por issue (`agentes/README.md`). O que for da skill do projeto vai ao Dev
+  pelo Chef; erro visto vai ao `cli/livro-de-erros`.

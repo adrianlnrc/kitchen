@@ -66,5 +66,44 @@ ls "$CLAUDE_SKILLS_DIR/.trash" | grep -q '^desenho-' && echo "ok    pasta antiga
 confere "rodar de novo não muda nada"      0 "em dia"        -- "$CLI/instalar-cozinha"
 confere "--verificar em dia sai com 0"     0 "em dia"        -- "$CLI/instalar-cozinha" --verificar
 
+# ── classificar-risco ────────────────────────────────────────────────
+R="$TMP/risco"; mkdir -p "$R"; git -C "$R" init -q -b dev; git -C "$R" config user.email t@t; git -C "$R" config user.name t
+printf 'risco:\n  semaforo: semaforo.json\n  alto:\n    - "*auth*"\n' > "$R/cozinha.yaml"
+printf '{"vermelho":{"caminhos":["*pagamento*"],"palavras_no_diff":["SENHA"]},"amarelo":{"caminhos":["server.py"]}}' > "$R/semaforo.json"
+echo "# leia" > "$R/README.md"; git -C "$R" add -A; git -C "$R" commit -qm base
+git -C "$R" checkout -qb f; echo "doc" >> "$R/README.md"; git -C "$R" commit -qam doc
+confere "só doc: normal e sem fuzz"        0 '"fuzz": "nao"' -- "$CLI/classificar-risco" "$R" --base dev --repo t/t --json
+echo "x=1" > "$R/server.py"; git -C "$R" add -A; git -C "$R" commit -qm srv
+confere "amarelo: normal, com fuzz"        0 '"risco": "normal", "fuzz": "sim"' -- "$CLI/classificar-risco" "$R" --base dev --repo t/t --json
+echo "x=1" > "$R/auth.py"; git -C "$R" add -A; git -C "$R" commit -qm auth
+confere "caminho alto do cozinha.yaml"     0 '"risco": "alto"' -- "$CLI/classificar-risco" "$R" --base dev --repo t/t --json
+git -C "$R" checkout -q dev; git -C "$R" checkout -qb g; echo "SENHA=1" > "$R/conf.py"; git -C "$R" add -A; git -C "$R" commit -qm s
+confere "palavra vermelha no diff"         0 '"risco": "alto"' -- "$CLI/classificar-risco" "$R" --base dev --repo t/t --json
+export COZINHA_REGISTRO="$TMP/registro.tsv"
+{ printf 'data\tprojeto\tpr\trisco\tverificador\tfuzz\n'; for i in $(seq 20); do printf 'd\tt/t\tp%s\tnormal\tnao\t0\n' "$i"; done; } > "$COZINHA_REGISTRO"
+git -C "$R" checkout -q dev; git -C "$R" checkout -qb h; echo "y=2" > "$R/server.py"; git -C "$R" add -A; git -C "$R" commit -qm h
+confere "20 PRs sem achado: fuzz só no alto" 0 "só para risco alto" -- "$CLI/classificar-risco" "$R" --base dev --repo t/t
+unset COZINHA_REGISTRO
+
+# ── checar-pr ────────────────────────────────────────────────────────
+C="$TMP/corpo.md"
+printf '## Why\nO pedido não pode ser cobrado duas vezes.\nPrincípios: Make Operations Idempotent, prove-it-works\n\n## Verification\nFuzz: 2 achados\n' > "$C"
+confere "corpo completo passa"             0 "ok:"           -- "$CLI/checar-pr" --corpo-arquivo "$C"
+printf '## Why\nPrincípios: inventado\n\n## Verification\n' > "$C"
+confere "sem objetivo, princípio falso, sem fuzz" 1 "princípio que não existe" -- "$CLI/checar-pr" --corpo-arquivo "$C"
+printf '## Why\nObjetivo.\nPrincípios: prove-it-works\n\n## Verification\nFuzz: não se aplica (só doc)\n' > "$C"
+git -C "$R" checkout -q g
+confere "label baixa com risco alto falha" 1 "o script diz alto" -- "$CLI/checar-pr" --corpo-arquivo "$C" --labels risco:normal --projeto "$R" --base dev
+confere "fuzz pulado quando é preciso falha" 1 "o fuzz é preciso" -- "$CLI/checar-pr" --corpo-arquivo "$C" --labels risco:alto --projeto "$R" --base dev
+
+# ── livro-de-erros ───────────────────────────────────────────────────
+export COZINHA_ERROS="$TMP/erros.tsv" COZINHA_SEM_GH=1
+confere "classe fora do padrão é recusada" 2 "kebab-case"    -- "$CLI/livro-de-erros" registrar "Porta Errada" Jax "subiu na 8765" ev
+confere "1ª ocorrência só registra"        0 "1ª ocorrência" -- "$CLI/livro-de-erros" registrar porta-errada Jax "subiu na 8765" ev --projeto t/t
+confere "2ª ocorrência abre a alavanca"    0 "abriria a issue: alavanca: porta-errada" -- "$CLI/livro-de-erros" registrar porta-errada Bigode "de novo" ev
+confere "status regra-criada"              0 "regra-criada"  -- "$CLI/livro-de-erros" status porta-errada regra-criada
+confere "volta depois da regra: reincidência" 0 "subir o nível de porta-errada" -- "$CLI/livro-de-erros" registrar porta-errada Jax "outra vez" ev
+unset COZINHA_ERROS COZINHA_SEM_GH
+
 echo; [[ $falhas -eq 0 ]] && echo "todos os testes passaram" || echo "$falhas teste(s) falharam"
 exit $falhas

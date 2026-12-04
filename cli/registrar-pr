@@ -1,0 +1,81 @@
+#!/usr/bin/env python3
+"""Escreve no registro de PRs da cozinha uma linha por PR que entrou na `dev`, a partir do GitHub.
+
+Uso:
+    cli/registrar-pr <dono/repo> <número>...    registra esses PRs
+    cli/registrar-pr <dono/repo> --todos         registra os PRs com merge na dev que faltam
+
+A Iris roda `--todos` em cada projeto, na varredura. Rodar de novo não duplica (a chave é o link do PR).
+
+O registro fica no servidor, fora do kitchen público (tem nome de repositório de cliente):
+$COZINHA_REGISTRO, padrão /data/OpenBot/Shared/melhoria/registro.tsv. Colunas em
+metricas/README.md. Do GitHub saem: data do merge, risco (label), veredito do Verificador (as linhas
+`VEREDITO:` no corpo e nos comentários) e os achados do fuzz (linha `Fuzz:` do corpo). O resto fica
+`nd` ou vazio, para a rotina semanal ou o Adrian completarem.
+"""
+import json
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+REGISTRO = Path(os.environ.get("COZINHA_REGISTRO", "/data/OpenBot/Shared/melhoria/registro.tsv"))
+COLUNAS = ["data", "projeto", "pr", "risco", "verificador", "fuzz", "amostrado", "escape",
+           "intervencoes", "turnos", "custo_usd", "regras_novas", "evidencia"]
+
+
+def gh(*args: str) -> str:
+    r = subprocess.run(["gh", *args], capture_output=True, text=True, timeout=120)
+    if r.returncode:
+        raise SystemExit(f"FALHOU gh {' '.join(args)}: {r.stderr.strip()}")
+    return r.stdout
+
+
+def linha(repo: str, d: dict) -> list[str]:
+    textos = [d.get("body") or ""] + [c.get("body") or "" for c in d.get("comments", [])]
+    vereditos = re.findall(r"VEREDITO:\s*(APROVADO|REPROVADO)", "\n".join(textos))
+    verificador = f"{vereditos[-1].lower()}-{len(vereditos)}" if vereditos else "nao"
+    risco = next((l["name"].split(":", 1)[1] for l in d["labels"] if l["name"].startswith("risco:")), "nd")
+    f = re.search(r"^\s*[-*]?\s*Fuzz\s*:\s*(\d+)", d.get("body") or "", re.M | re.I)
+    valores = {"data": (d.get("mergedAt") or "")[:10], "projeto": repo, "pr": d["url"], "risco": risco,
+               "verificador": verificador, "fuzz": f.group(1) if f else "nao", "amostrado": "nao",
+               "escape": "", "intervencoes": "nd", "turnos": "nd", "custo_usd": "nd",
+               "regras_novas": "", "evidencia": d["url"]}
+    return [valores[c] for c in COLUNAS]
+
+
+def main() -> int:
+    a = sys.argv[1:]
+    if len(a) < 2 or "/" not in a[0]:
+        print(__doc__)
+        return 2
+    repo = a[0]
+    if a[1] == "--todos":
+        numeros = [str(p["number"]) for p in json.loads(gh(
+            "pr", "list", "-R", repo, "--state", "merged", "--base", "dev", "--limit", "200",
+            "--json", "number"))]
+    else:
+        numeros = a[1:]
+    REGISTRO.parent.mkdir(parents=True, exist_ok=True)
+    if not REGISTRO.is_file() or not REGISTRO.read_text().strip():
+        REGISTRO.write_text("\t".join(COLUNAS) + "\n")
+    cab = REGISTRO.read_text().splitlines()[0].split("\t")
+    if cab != COLUNAS:
+        raise SystemExit(f"FALHOU: o cabeçalho de {REGISTRO} não é o de metricas/README.md")
+    ja = {l.split("\t")[2] for l in REGISTRO.read_text().splitlines()[1:] if l.count("\t") >= 2}
+    novas = []
+    for n in numeros:
+        d = json.loads(gh("pr", "view", n, "-R", repo, "--json", "url,mergedAt,labels,body,comments,baseRefName"))
+        if d["url"] in ja or not d.get("mergedAt"):
+            continue
+        novas.append(linha(repo, d))
+    with REGISTRO.open("a") as f:
+        for l in novas:
+            f.write("\t".join(l) + "\n")
+    print(f"{repo}: {len(novas)} PR(s) registrado(s) em {REGISTRO}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

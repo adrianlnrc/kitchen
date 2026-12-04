@@ -25,6 +25,7 @@ pastas() {
   sobe  estudio/entregas        Estudio/entregas         # o vídeo pronto
   baixa Startup/para-o-time     startup/drive            # planilhas e documentos para o time ler
   sobe  startup/marketing/rascunhos Startup/rascunhos    # rascunhos do Marketing, para ler no celular
+  sobe  mapa                    Mapa                     # o que cada agente carrega (mapa-agentes.py)
 }
 
 OPC=(--drive-export-formats docx,xlsx,pptx --log-level NOTICE)
@@ -96,6 +97,7 @@ esac
 # Uma cópia de cada vez: um vídeo grande pode levar mais que os 2 min do timer.
 mkdir -p "$HOME/.cache"; exec 9>"$HOME/.cache/drive-sync.lock"
 flock -n 9 || exit 0
+docker exec -u openbot openbot python3 /data/kitchen/servidor/mapa-agentes.py || FALHOU+=(mapa)
 pastas
 if (( ${#FALHOU[@]} )); then
   mkdir -p "$(dirname "$AVISO")"

@@ -1,0 +1,31 @@
+# Checagem do método da cozinha em cada PR de um projeto. Reutilizável: o projeto chama este arquivo
+# com o modelo em modelos/workflow-cozinha.yml. Confere objetivo, princípios, verificação, risco e
+# fuzz com cli/checar-pr (que roda cli/classificar-risco no clone do projeto).
+name: pr-cozinha
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  checar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/checkout@v4
+        with:
+          repository: adrianlnrc/kitchen
+          path: .kitchen
+      - name: Método da cozinha
+        env:
+          CORPO: ${{ github.event.pull_request.body }}
+          LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
+          BASE: origin/${{ github.event.pull_request.base.ref }}
+        run: |
+          printf '%s' "$CORPO" > "$RUNNER_TEMP/corpo.md"
+          python3 .kitchen/cli/checar-pr --corpo-arquivo "$RUNNER_TEMP/corpo.md" \
+            --labels "$LABELS" --projeto . --base "$BASE"

@@ -24,15 +24,18 @@ fluxo de sempre. No teste, a empresa é a fictícia
    recomendação com uma decisão para o Adrian.
 2. **Rotina de cada um.** Cada bot roda a sua rotina e grava o relatório em
    `/data/OpenBot/Shared/startup/relatorios/<bot>-<AAAA-MM-DD>.md`, com um resumo curto no chat.
-3. **Atendimento.** Mensagens de clientes chegam ao chat do Atendimento ou como arquivos em
-   `/data/OpenBot/Shared/startup/caixa-de-entrada/`. O Atendimento responde o que o FAQ cobre e pede
-   ajuda ao especialista quando a pergunta é da área dele.
+3. **Atendimento.** Os relatos dos usuários chegam pelos canais de entrada (abaixo) e o Atendimento
+   faz a triagem: responde o que o FAQ cobre, pede ajuda ao especialista quando a pergunta é da área
+   dele, manda bug para o GitHub do produto (o buffer da cozinha) e ideia de feature ao canal
+   Melhorias.
 
 4. **Feature no canal "Melhorias".** O Adrian lança uma ideia de feature para o Chefe. O Chefe pede a
    parte de Growth, Marketing, Produto, Atendimento e Financeiro (Jurídico quando precisar), faz o grilling com
    o Adrian partindo do que o Growth mostrou nas campanhas e no funil, pede a aprovação em cartão e
-   abre a issue `origem:startup` no repositório do produto. A Iris confere o grilling e passa ao
-   Fábio, e a cozinha constrói pelo git flow.
+   abre a issue `origem:startup` no repositório do produto. A Iris, que também está no canal, cruza
+   cada melhoria com o backlog do GitHub (issue igual, mesma causa, algo em andamento) e avisa ali.
+   O Chefe continua liderando o canal. Depois do cartão, a Iris confere o grilling e passa ao Fábio,
+   e a cozinha constrói pelo git flow.
 
 ```
 Adrian ──ideia──▶ Chefe ──canal Melhorias──▶ Growth · Marketing · Produto · Atendimento · Financeiro
@@ -46,10 +49,25 @@ Adrian ──ideia──▶ Chefe ──canal Melhorias──▶ Growth · Marke
         comentários na issue (dúvida da Iris, entrega do Fábio) ──▶ rotina do Chefe ──▶ Melhorias
 ```
 
+## Canais de entrada
+
+Por onde os relatos dos usuários chegam. Canal novo é uma linha nesta tabela e, se vier do Drive ou de
+outra pasta, uma linha no `servidor/drive.sh`; o Atendimento lê todos do mesmo jeito.
+
+| Canal | Chega em | Quem faz a triagem | Situação |
+|---|---|---|---|
+| Arquivo de ticket | `/data/OpenBot/Shared/startup/caixa-de-entrada/` | Atendimento | existe |
+| Chat do Atendimento no OpenBot | a conversa do bot | Atendimento | existe |
+| E-mail, formulário, WhatsApp | (a definir) | Atendimento | ainda não existe |
+
+Para onde vai o que chega: bug → issue no GitHub do produto; ideia de feature → canal Melhorias;
+dúvida → resposta do Atendimento (FAQ ou especialista).
+
 ## Conhecimento de área
 
-As skills dos domínios `marketing` e `vendas` ficam em `/data/kitchen/dominios/<domínio>/<skill>/SKILL.md`. Leia a do
-assunto antes de responder. Toda análise começa pelo `empresa/contexto-de-produto.md`.
+As skills dos domínios `marketing` e `vendas` ficam em `/data/kitchen/dominios/<domínio>/<skill>/`. Cada bot recebe,
+pela ferramenta Skill, as da linha dele nesta tabela (`servidor/ligar-instrucoes.py` lê a coluna "Quem usa"; "todos"
+vale para todos). Abra a do assunto antes de responder. Toda análise começa pelo `empresa/contexto-de-produto.md`.
 
 | Skill | Domínio | Quem usa |
 |---|---|---|

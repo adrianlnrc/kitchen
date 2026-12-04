@@ -1,0 +1,12 @@
+# Copie para .github/workflows/cozinha.yml no projeto. Roda a checagem do método da cozinha
+# (kitchen/.github/workflows/pr-cozinha.yml) em todo PR para a dev. Para o merge exigir o check, o
+# Adrian marca "cozinha / checar" como obrigatório no ruleset da dev (cli/conferir-ambiente avisa).
+name: cozinha
+on:
+  pull_request:
+    branches: [dev]
+    types: [opened, edited, synchronize, reopened, labeled, unlabeled]
+
+jobs:
+  cozinha:
+    uses: adrianlnrc/kitchen/.github/workflows/pr-cozinha.yml@main

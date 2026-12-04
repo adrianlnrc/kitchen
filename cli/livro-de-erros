@@ -1,0 +1,125 @@
+#!/usr/bin/env python3
+"""Livro de erros da cozinha: registra cada erro e dispara o `correct` na segunda ocorrência.
+
+Uso:
+    cli/livro-de-erros registrar <classe> <agente> "<o que aconteceu>" <evidência> [--projeto dono/repo]
+    cli/livro-de-erros listar
+    cli/livro-de-erros status <classe> regra-criada|resolvida
+
+O livro fica no servidor, fora do kitchen público: $COZINHA_ERROS, padrão
+/data/OpenBot/Shared/melhoria/erros.tsv. Colunas: data, classe, projeto, agente, o_que, evidencia,
+status. A classe é um nome curto e estável em kebab-case (`sobe-app-porta-errada`); reutilize a que já
+existir (`listar`).
+
+Ao registrar:
+- **2ª ocorrência** de uma classe `aberta`: abre (uma vez) a issue `alavanca: <classe>` no kitchen, com
+  a label `tipo:alavanca`. É o `correct` do pstack, sem esperar a rotina semanal.
+- Classe que já estava `regra-criada`: é **reincidência**. A regra não segurou o erro e precisa subir
+  de nível; abre `alavanca: subir o nível de <classe>`.
+
+A issue do kitchen é pública: leva só a classe, as datas e os agentes. Projeto e evidência ficam no
+livro. COZINHA_SEM_GH=1 só mostra a issue que abriria (usado nos testes).
+"""
+import os
+import re
+import subprocess
+import sys
+from datetime import date
+from pathlib import Path
+
+LIVRO = Path(os.environ.get("COZINHA_ERROS", "/data/OpenBot/Shared/melhoria/erros.tsv"))
+COLUNAS = ["data", "classe", "projeto", "agente", "o_que", "evidencia", "status"]
+KITCHEN = "adrianlnrc/kitchen"
+
+
+def ler() -> list[dict]:
+    if not LIVRO.is_file() or not LIVRO.read_text().strip():
+        return []
+    linhas = LIVRO.read_text().splitlines()
+    return [dict(zip(COLUNAS, l.split("\t"))) for l in linhas[1:] if l.strip()]
+
+
+def gravar(linhas: list[dict]) -> None:
+    LIVRO.parent.mkdir(parents=True, exist_ok=True)
+    LIVRO.write_text("\n".join(["\t".join(COLUNAS)] + ["\t".join(l.get(c, "") for c in COLUNAS) for l in linhas]) + "\n")
+
+
+def limpa(s: str) -> str:
+    return re.sub(r"[\t\n\r]+", " ", s).strip()
+
+
+def abre_issue(titulo: str, corpo: str) -> str:
+    if os.environ.get("COZINHA_SEM_GH"):
+        return f"abriria a issue: {titulo}"
+    r = subprocess.run(["gh", "issue", "list", "-R", KITCHEN, "--state", "open", "--search",
+                        f'in:title "{titulo}"', "--json", "title", "-q", ".[].title"],
+                       capture_output=True, text=True, timeout=60)
+    if titulo in r.stdout.splitlines():
+        return f"a issue já está aberta: {titulo}"
+    r = subprocess.run(["gh", "issue", "create", "-R", KITCHEN, "--title", titulo, "--body", corpo,
+                        "--label", "tipo:alavanca"], capture_output=True, text=True, timeout=60)
+    if r.returncode:
+        raise SystemExit(f"FALHOU gh issue create: {r.stderr.strip()}")
+    return f"abri a issue: {r.stdout.strip()}"
+
+
+def registrar(classe: str, agente: str, o_que: str, evid: str, projeto: str) -> int:
+    if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", classe):
+        print(f"FALHOU: classe '{classe}' tem de ser kebab-case, curta e estável")
+        return 2
+    linhas = ler()
+    da_classe = [l for l in linhas if l["classe"] == classe]
+    status_antes = {l["status"] for l in da_classe}
+    reincidente = "regra-criada" in status_antes
+    linhas.append({"data": date.today().isoformat(), "classe": classe, "projeto": limpa(projeto),
+                   "agente": limpa(agente), "o_que": limpa(o_que), "evidencia": limpa(evid),
+                   "status": "regra-criada" if reincidente else "aberta"})
+    gravar(linhas)
+    da_classe = [l for l in linhas if l["classe"] == classe]
+    print(f"registrado: {classe} ({len(da_classe)}ª ocorrência)")
+    datas = ", ".join(sorted({l['data'] for l in da_classe}))
+    agentes = ", ".join(sorted({l['agente'] for l in da_classe}))
+    if reincidente:
+        print("REINCIDÊNCIA: a regra criada não segurou este erro.")
+        print(abre_issue(f"alavanca: subir o nível de {classe}",
+                         f"A classe `{classe}` voltou depois de virar regra ({len(da_classe)} ocorrências: {datas}; "
+                         f"agentes: {agentes}). A regra atual não segura o erro: suba de nível "
+                         "(doc → teste → tipo/lint → arquitetura). Evidência no livro de erros do servidor.\n\n"
+                         "Aberta por `kitchen/cli/livro-de-erros`."))
+    elif len(da_classe) >= 2:
+        print(abre_issue(f"alavanca: {classe}",
+                         f"A classe `{classe}` aconteceu {len(da_classe)} vezes ({datas}; agentes: {agentes}). "
+                         "Proponha o nível mais alto que resolve (arquitetura → tipo/lint → teste → doc) e onde "
+                         "ele mora (`/pstack:correct`). Evidência no livro de erros do servidor.\n\n"
+                         "Aberta por `kitchen/cli/livro-de-erros`."))
+    return 0
+
+
+def main() -> int:
+    a = sys.argv[1:]
+    projeto = a[a.index("--projeto") + 1] if "--projeto" in a else ""
+    a = [x for i, x in enumerate(a) if x != "--projeto" and (i == 0 or a[i - 1] != "--projeto")]
+    if a[:1] == ["registrar"] and len(a) == 5:
+        return registrar(*a[1:], projeto)
+    if a[:1] == ["listar"]:
+        cont = {}
+        for l in ler():
+            n, s = cont.get(l["classe"], (0, ""))
+            cont[l["classe"]] = (n + 1, l["status"])
+        for c, (n, s) in sorted(cont.items(), key=lambda x: -x[1][0]):
+            print(f"{n:3}  {c}  ({s})")
+        return 0
+    if a[:1] == ["status"] and len(a) == 3 and a[2] in ("regra-criada", "resolvida"):
+        linhas = ler()
+        for l in linhas:
+            if l["classe"] == a[1]:
+                l["status"] = a[2]
+        gravar(linhas)
+        print(f"{a[1]}: {a[2]}")
+        return 0
+    print(__doc__)
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -19,6 +19,8 @@ Leia antes: `empresa/contexto-de-produto.md`, os aprendizados aprovados e as ski
      cliente sobre o tema;
    - **Produto:** o que o feedback e o roadmap dizem, e a prioridade contra o que já está na fila;
    - **Atendimento:** o que os clientes pedem ou reclamam sobre o tema, com os tickets;
+   - **Iris (da cozinha):** se já existe no GitHub do produto uma issue igual, de mesma causa ou em
+     andamento. Ela só cruza o backlog; quem conduz o canal e o grilling continua sendo você;
    - **Financeiro:** custo, efeito no preço ou na receita, e o limite de gasto.
    Chame o **Jurídico** só quando a ideia tocar em dado pessoal, termos, cobrança ou contrato.
    Espere as respostas; não responda por ninguém.

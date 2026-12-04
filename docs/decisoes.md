@@ -171,6 +171,29 @@ Depois de ler o handoff da sessão paralela sobre o OpenBot (documento privado, 
 | — | **Decisão do time mora num arquivo, não na memória.** O OpenBot não tem memória de time e cada bot gravava a sua cópia. `Shared/startup/decisoes.md`, gravado pelo líder do canal depois do cartão; nada se apaga, a decisão nova substitui a antiga. Memória do bot só para o que é dele; nada de decisão, prazo, número ou acesso a ferramenta (vale também para a brigada e o estúdio). |
 | — | **A issue também traz a resposta de volta.** A Iris comenta a dúvida na issue `origem:startup` com `estado:aguardando-adrian`; o Fábio comenta o que entrou na promoção; a rotina "Issues da cozinha" do Chefe (dias úteis, 9h30) leva os dois ao canal Melhorias, devolve na issue a resposta do Adrian dada em cartão e marca a leitura da métrica. Estado em `Shared/startup/cozinha.md`. |
 
+## Rodada 16 — 2026-12-04 (skills por papel e mapa no Drive)
+
+| # | Decisão |
+|---|---|
+| — | **A skill `desenho` sai da brigada.** Fica só nas máquinas do Adrian (`SO_NO_MAC` em `servidor/ligar-instrucoes.py`). Quem precisa ver um desenho é o time que monta campanha e funil. |
+| — | **Skill de domínio dos times à parte vira skill de verdade.** `ligar-instrucoes.py` lê a tabela "Conhecimento de área" do README do time e liga em cada bot só as skills da linha dele. A tabela continua sendo a única fonte. |
+| — | **Funil e campanha do time de startup vão para o MindMeister**, que é colaborativo: Growth, Marketing e Chefe desenham e ajustam o mesmo mapa. Entra pelo MCP oficial (`mcp.mindmeister.com`, beta), dado pelo Adrian no app só para esses três. Falta testar se o MCP edita um mapa que já existe. |
+| — | **Mapa do OpenBot no Drive, gerado, não espelhado.** `servidor/mapa-agentes.py` escreve em `Shared/mapa` o que cada agente carrega (instruções, skills e origem, plugins, MCP, memórias, rotinas, pastas) e o `drive.sh` sobe para `Cozinha/Mapa`. Espelhar `/data/OpenBot` foi descartado: levaria clones de repositório de cliente e configurações dos bots. |
+
+## Rodada 17 — 2026-12-04 (método no contexto, loop curto, fix + fuzz)
+
+| # | Decisão |
+|---|---|
+| — | **O poteto-mode entra no contexto, não no texto.** Na issue #7 o Jax recebeu "comece com o poteto-mode" e nunca o abriu. Agora o `CLAUDE.md` gerado pelo `ligar-instrucoes.py` importa: Fábio e Jax, o poteto-mode inteiro (o Jax também o `worker.md`); Iris, `attack-the-premise` e `fix-root-causes`; Bigode, `prove-it-works` e `attack-the-premise`. Só a brigada: os times à parte não escrevem código. Onde o método e a cozinha divergem, vale a cozinha (aprovação é cartão). |
+| — | **O check `cozinha / checar` prova que o método foi seguido.** `cli/checar-pr`, num workflow reutilizável do kitchen que cada projeto chama: objetivo no `## Why`, linha `Princípios:` com nomes do pstack, `Fuzz:` no `## Verification`, label de risco não abaixo do script. Em repositório privado no plano Free o GitHub não trava o merge: o Dev não dá merge com o check vermelho. |
+| — | **Risco e fuzz saem de script.** `cli/classificar-risco` lê o `cozinha.yaml` e o semáforo e dá o piso; o agente só sobe, com motivo. |
+| — | **Fix + fuzz em todo PR que toca tela ou API**, no Dev: até 10 min usando o app como usuário, corrige o que a mudança causou. Depois de 20 PRs seguidos de um projeto sem achado, o fuzz fica só para risco alto nele. |
+| — | **Loop curto de melhoria.** `reflect` ao fim de toda issue, por quem trabalhou: skill do projeto vira PR direto; cozinha e domínio, cartão. `cli/livro-de-erros` abre a alavanca (`correct`) na 2ª ocorrência e marca reincidência. A rotina semanal fica com números, reincidência e verificação desatualizada. |
+| — | **Registro de PRs e livro de erros no servidor, fora do kitchen público** (`Shared/melhoria/`): levam nome de repositório de cliente. O `cli/registrar-pr` escreve o registro a partir do GitHub, na varredura da Iris. |
+| — | **Canais de entrada numa tabela** do README do time de startup: canal novo é uma linha. O Atendimento faz a triagem: bug → GitHub, ideia → Melhorias. |
+| — | **A Iris entra no canal Melhorias** para cruzar cada melhoria com o backlog do GitHub. O Chefe continua liderando o canal e o grilling. O Adrian adiciona a Iris ao canal no app. |
+| — | **Onboarding:** `docs/comece-aqui.md` (as cinco perguntas e o que configurar) e `cli/conferir-ambiente`, que confere tudo e lista o que ainda não existe. |
+
 ## Backlog
 
 - Outer loop via Linear (avaliar).

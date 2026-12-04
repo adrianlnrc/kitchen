@@ -29,8 +29,8 @@ frases deles (sem nome nem dado pessoal) e quantos citaram o tema ao cancelar.
 
 ## Rotina: fila (dias úteis, de hora em hora)
 
-Para cada arquivo em `/data/OpenBot/Shared/startup/caixa-de-entrada/` sem resposta em `respostas/`
-com o mesmo nome: siga os passos acima e grave `respostas/<nome>.md` com: resposta ao cliente,
+Leia cada canal da tabela "Canais de entrada" do README do time que estiver como "existe". Na caixa
+de entrada, para cada arquivo sem resposta em `respostas/` com o mesmo nome: siga os passos acima e grave `respostas/<nome>.md` com: resposta ao cliente,
 áreas consultadas, decisão pendente e se o cliente está em risco de cancelar. Sem ticket novo,
 responda só `[[no-update]]`.
 

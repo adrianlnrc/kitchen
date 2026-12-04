@@ -28,10 +28,12 @@ CORPO = """O repositório recebeu o topic `cozinha`. Antes do primeiro pedido, e
 - [ ] `cozinha.yaml` na raiz, a partir de `kitchen/modelos/cozinha.yaml`: domínios, branches,
       prévia (como subir o app no servidor **sem segredos**, porta e páginas) e regras de risco.
 - [ ] skill `verify-<projeto>` (`/pstack:create-verification-skill`): como subir e provar o app.
+- [ ] `.github/workflows/cozinha.yml`, copiado de `kitchen/modelos/workflow-cozinha.yml`: o check
+      `cozinha / checar` em todo PR para a `dev` (objetivo, princípios, risco, fuzz).
 
 **Contexto:** faça o grilling com o Adrian aqui (é projeto novo): quais domínios, como o app roda
 sem segredos, o que é produção e o que é risco alto.
-**Dev:** um PR para a `dev` com os dois itens; a promoção leva o `cozinha.yaml` para a `main`.
+**Dev:** um PR para a `dev` com os três itens; a promoção leva o `cozinha.yaml` para a `main`.
 
 Aberta por `kitchen/cli/iniciar-projeto`."""
 

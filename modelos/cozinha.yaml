@@ -31,7 +31,15 @@ analytics:
 # Skill de verificação do projeto (gerada com /pstack:create-verification-skill).
 verificacao: verify-app
 
-# O que torna uma mudança de risco alto (chama o Verificador independente).
+# Fuzz: o Dev roda o app como usuário fora dos critérios do ticket em todo PR que toca tela ou API.
+# `pular` lista o que não pede fuzz (padrão do cli/classificar-risco: doc, teste, CI, evidência).
+# fuzz:
+#   pular:
+#     - "*.md"
+#     - "tests/*"
+
+# O que torna uma mudança de risco alto (chama o Verificador independente). Quem lê é o
+# cli/classificar-risco, que dá o piso do risco; o Dev pode subir, nunca baixar.
 risco:
   # Arquivo de regras do próprio projeto, quando houver (ex.: semaforo.json da loja-mini).
   semaforo: semaforo.json

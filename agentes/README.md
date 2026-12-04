@@ -19,11 +19,27 @@ Claude Code puro, o prompt de um subagente (`Agent`). As regras comuns valem par
   `confirm` para uma decisão (o que, onde, o que não faz, recomendação); uma escolha com várias opções
   marcáveis para uma lista (por exemplo, os itens do `reflect`, um por opção). No Claude Code puro, a
   ferramenta de pergunta com opções. Ele aprova com um clique.
-- **Skill do pstack é um arquivo para ler.** As skills do pstack (`/pstack:<nome>` nos papéis) não
-  abrem pela ferramenta Skill: só uma pessoa pode chamá-las. No OpenBot, leia uma vez por sessão
-  `/data/.claude/plugins/marketplaces/cursor-plugins/pstack/docs/harness/claude-code.md` e depois
-  `…/pstack/skills/<nome>/SKILL.md`, e siga. As outras skills (`verificar-entrega`, `desenho`;
-  `grilling` só no Contexto e no Chefe do time de startup) abrem pela ferramenta Skill.
+- **O método é o pstack, e ele já está no seu contexto.** O `CLAUDE.md` de cada um importa: Chef e
+  Dev, o poteto-mode inteiro (o Dev também o `worker.md`); Contexto, os princípios
+  `attack-the-premise` e `fix-root-causes`; Verificador, `prove-it-works` e `attack-the-premise`.
+  Onde o método e estas regras divergem, valem estas: aprovação do Adrian é cartão, mesmo onde o
+  poteto-mode diz para seguir sem perguntar.
+- **Skill do pstack é um arquivo para ler.** As outras skills do pstack (`/pstack:<nome>` nos papéis)
+  não abrem pela ferramenta Skill: a autora as fez para uma pessoa chamar. Leia
+  `<pasta do pstack>/skills/<nome>/SKILL.md` (a pasta está no seu `CLAUDE.md`) e siga. As skills da
+  cozinha (`verificar-entrega`; `grilling` só no Contexto e no Chefe do time de startup) abrem pela
+  ferramenta Skill.
+- **Reflect por issue.** Ao fim de toda issue em que trabalhou, cada um lê
+  `<pasta do pstack>/skills/reflect/SKILL.md` sobre a própria sessão e encaminha cada aprendizado:
+  - na skill do projeto (`verify-<projeto>`, `.claude/` do projeto): o Dev abre o PR direto para a
+    `dev`, como qualquer mudança (quem não edita o projeto passa o aprendizado ao Dev pelo Chef);
+  - na cozinha ou num domínio: cartão ao Adrian; aprovado, vira issue `tipo:melhoria` ou
+    `tipo:alavanca`;
+  - um erro (seu ou que você viu): `/data/kitchen/cli/livro-de-erros registrar <classe> <agente>
+    "<o que>" <evidência> --projeto <repo>`. Reutilize a classe que existir (`listar`). Na segunda
+    ocorrência o script abre a alavanca (`correct`) sozinho.
+
+  Sem aprendizado, não escreva nada.
 - **Skill só muda por PR.** Não crie nem edite skill local no OpenBot (`openbot-skill-creator`, pasta do
   agente). Melhoria de skill do projeto vai em PR no repositório do projeto; da cozinha, no `kitchen`.
   Skill local fica fora do git, só um agente a vê e ninguém a revisa.

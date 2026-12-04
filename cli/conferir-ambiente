@@ -1,0 +1,104 @@
+#!/usr/bin/env python3
+"""Confere, do Mac, se o ambiente da cozinha está pronto e diz o que falta. É o onboarding que roda.
+
+Uso:
+    COZINHA_SERVIDOR=<usuário@host> cli/conferir-ambiente
+
+O host vem da variável (o endereço do servidor não fica neste repositório público). Cada linha é ✓
+(pronto) ou ✗ (falta, com o que fazer). O passo a passo explicado está em docs/comece-aqui.md.
+Só lê: não muda nada em lugar nenhum. Sai com 1 se faltar algo.
+"""
+import json
+import os
+import subprocess
+import sys
+
+SERV = os.environ.get("COZINHA_SERVIDOR", "")
+CLI = "node /opt/OpenBot/app/resources/cli/openbot-cli.mjs"
+PAPEIS = ("contexto", "chef", "dev", "verificador")
+faltas = 0
+
+
+def roda(cmd: list[str], timeout: int = 60) -> tuple[int, str]:
+    try:
+        r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
+        return r.returncode, (r.stdout + r.stderr).strip()
+    except (subprocess.TimeoutExpired, FileNotFoundError) as e:
+        return 1, str(e)
+
+
+def ssh(comando: str) -> tuple[int, str]:
+    return roda(["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=10", SERV, comando])
+
+
+def linha(ok: bool, texto: str, falta: str = "") -> bool:
+    global faltas
+    print(f"{'✓' if ok else '✗'} {texto}" + ("" if ok or not falta else f"\n    → {falta}"))
+    faltas += not ok
+    return ok
+
+
+def main() -> int:
+    print("== GitHub (no Mac)")
+    cod, _ = roda(["gh", "auth", "status"])
+    linha(cod == 0, "gh autenticado", "rode `gh auth login` com a sua conta")
+
+    print("\n== Servidor")
+    if not linha(bool(SERV), "COZINHA_SERVIDOR definido", "export COZINHA_SERVIDOR=<usuário@host> (o servidor da tailnet)"):
+        return 1
+    cod, _ = ssh("true")
+    if not linha(cod == 0, f"ssh em {SERV}", "confira a tailnet e a chave ssh (docs/comece-aqui.md, passo 1)"):
+        return 1
+    cod, out = ssh("docker ps --format '{{.Names}}'")
+    linha("openbot" in out.split(), "container do OpenBot rodando", "servidor/subir.sh no servidor")
+    for t in ("kitchen-pull", "drive-sync"):
+        cod, _ = ssh(f"systemctl --user is-active {t}.timer")
+        linha(cod == 0, f"timer {t} ligado", f"~/kitchen-servidor/{'atualizar-kitchen' if t == 'kitchen-pull' else 'drive'}.sh --instalar")
+    cod, local = ssh("docker exec openbot git -C /data/kitchen rev-parse HEAD")
+    cod2, remoto = roda(["gh", "api", "repos/adrianlnrc/kitchen/commits/main", "-q", ".sha"])
+    linha(cod == 0 and cod2 == 0 and local == remoto, "/data/kitchen igual à main do GitHub",
+          "espere 5 min (pull automático) ou rode systemctl --user start kitchen-pull.service")
+
+    print("\n== Bots")
+    leitura = ("import sqlite3,json,re;db=sqlite3.connect('file:/data/.config/OpenBot/openbot.db?mode=ro',uri=True);"
+               "print(json.dumps([[a['id'],a['name'],(re.findall(r'agentes/([a-z]+)\\.md',a.get('description',''))+[''])[0]]"
+               " for a in (json.loads(j) for (j,) in db.execute('select agent_json from projection_agents'))]))")
+    cod, out = ssh(f'docker exec -u openbot openbot python3 -c "{leitura}"')
+    agentes = json.loads(out) if cod == 0 else []
+    _, lista = ssh(f"docker exec -u openbot openbot {CLI} list")
+    for papel in PAPEIS:
+        achados = [a for a in agentes if a[2] == papel]
+        if linha(bool(achados), f"papel {papel} tem agente", "importe a brigada: cli/gerar-importacao"):
+            for aid, nome, _ in achados:
+                linha(aid in lista, f"  {nome}: scripts locais ligados", f"no app, ligue Local scripts do {nome}")
+                cod, md = ssh(f"docker exec openbot grep -c poteto-mode\\|principle- /data/OpenBot/Agents/{aid}/CLAUDE.md")
+                linha(cod == 0 and md.strip() not in ("", "0"), f"  {nome}: método do pstack no CLAUDE.md",
+                      "rode servidor/ligar-instrucoes.py no container")
+
+    print("\n== Projetos (topic cozinha)")
+    cod, out = roda(["gh", "api", "--paginate", "user/repos?affiliation=collaborator,owner&per_page=100",
+                     "-q", '.[] | select(.topics | index("cozinha")) | .full_name'])
+    projetos = out.split() if cod == 0 else []
+    linha(bool(projetos), f"{len(projetos)} projeto(s) com o topic", "ponha o topic `cozinha` no repositório")
+    for repo in projetos:
+        print(f"  {repo}")
+        _, padrao = roda(["gh", "repo", "view", repo, "--json", "defaultBranchRef", "-q", ".defaultBranchRef.name"])
+        cod, _ = roda(["gh", "api", f"repos/{repo}/contents/cozinha.yaml?ref={padrao}"])
+        linha(cod == 0, "    cozinha.yaml na branch padrão", "a Iris roda cli/iniciar-projeto na varredura")
+        cod, _ = roda(["gh", "api", f"repos/{repo}/branches/dev"])
+        linha(cod == 0, "    branch dev", "cli/iniciar-projeto <repo> --aplicar")
+        cod, _ = roda(["gh", "api", f"repos/{repo}/contents/.github/workflows/cozinha.yml?ref=dev"])
+        linha(cod == 0, "    check `cozinha / checar` na dev", "copie modelos/workflow-cozinha.yml para .github/workflows/cozinha.yml (PR na dev)")
+        cod, out = roda(["gh", "label", "list", "-R", repo, "--search", "risco:alto", "--json", "name", "-q", ".[].name"])
+        linha("risco:alto" in out, "    labels padrão", "cli/padronizar-labels <repo> --aplicar")
+
+    print("\n== Ainda não existe (de propósito, por enquanto)")
+    print("  - escutar canais de mensagem (Discord, Slack): a Iris só varre as issues do GitHub")
+    print("  - e-mail, formulário ou WhatsApp como canal de entrada do Atendimento")
+    print("  - check obrigatório na dev de repositório privado no plano Free (o GitHub não trava)")
+    print(f"\n{'Tudo pronto.' if not faltas else f'Faltam {faltas} item(ns).'}")
+    return 1 if faltas else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

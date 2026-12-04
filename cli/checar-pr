@@ -1,0 +1,127 @@
+#!/usr/bin/env python3
+"""Confere que um PR da cozinha seguiu o método: objetivo, princípios, verificação, risco e fuzz.
+
+Uso:
+    cli/checar-pr <dono/repo> <número>                       lê o PR pelo gh
+    cli/checar-pr --corpo-arquivo <f> [--labels a,b] [--projeto <pasta> --base origin/dev]
+
+O segundo jeito é o do CI (.github/workflows/pr-cozinha.yml): o corpo vem do evento do GitHub e o
+projeto já está clonado.
+
+Confere:
+1. `## Why` existe e a primeira linha dele é o objetivo (poteto-mode: abra com o objetivo).
+2. Uma linha `Princípios:` com pelo menos um princípio do pstack, todos com nome que existe.
+3. `## Verification` existe e tem uma linha `Fuzz:` (`Fuzz: <n> achados` ou `Fuzz: não se aplica
+   (<motivo>)`).
+4. Com --projeto: a label de risco não é mais baixa que a do `cli/classificar-risco`, e "não se aplica"
+   no fuzz só vale quando o script diz que o fuzz não é preciso.
+
+Sai com 0 quando passa e com 1 listando o que falta.
+"""
+import json
+import re
+import subprocess
+import sys
+import unicodedata
+from pathlib import Path
+
+PRINCIPIOS = {
+    "attack-the-premise", "boundary-discipline", "build-the-lever", "encode-lessons-in-structure",
+    "exhaust-the-design-space", "experience-first", "explain-the-number", "fix-root-causes",
+    "foundational-thinking", "guard-the-context-window", "laziness-protocol",
+    "make-operations-idempotent", "migrate-callers-then-delete-legacy-apis", "minimize-reader-load",
+    "model-the-domain", "never-block-on-the-human", "outcome-oriented-execution", "prove-it-works",
+    "redesign-from-first-principles", "separate-before-serializing-shared-state",
+    "sequence-verifiable-units", "subtract-before-you-add", "test-behavior-not-implementation",
+    "type-system-discipline",
+}
+# Nomes do poteto-mode que diferem do nome da pasta.
+APELIDOS = {"sequence-work-into-verifiable-units": "sequence-verifiable-units"}
+
+
+def chave(nome: str) -> str:
+    s = unicodedata.normalize("NFD", nome.strip().strip("`*").lower())
+    s = "".join(c for c in s if unicodedata.category(c) != "Mn")
+    s = re.sub(r"^principle-", "", re.sub(r"[^a-z0-9]+", "-", s).strip("-"))
+    return APELIDOS.get(s, s)
+
+
+def secao(corpo: str, titulo: str) -> str | None:
+    m = re.search(rf"^##\s+{titulo}\s*$(.*?)(?=^##\s|\Z)", corpo, re.M | re.S | re.I)
+    return m.group(1) if m else None
+
+
+def checar(corpo: str, labels: list[str], classe: dict | None) -> list[str]:
+    erros = []
+    why = secao(corpo, "Why")
+    if why is None:
+        erros.append("falta `## Why`")
+    else:
+        primeira = next((l.strip() for l in why.splitlines() if l.strip()), "")
+        if not primeira or primeira.lower().startswith(("princípios", "principios", "principles")):
+            erros.append("a primeira linha do `## Why` tem de ser o objetivo")
+    m = re.search(r"^\s*[-*]?\s*(?:Princípios|Principios|Principles)\s*:\s*(.+)$", corpo, re.M | re.I)
+    if not m:
+        erros.append("falta a linha `Princípios:` com os princípios do pstack que guiaram as decisões")
+    else:
+        nomes = [n for n in re.split(r"[,;]", m.group(1)) if n.strip()]
+        desconhecidos = [n.strip() for n in nomes if chave(n) not in PRINCIPIOS]
+        if not nomes:
+            erros.append("`Princípios:` está vazio")
+        if desconhecidos:
+            erros.append(f"princípio que não existe no pstack: {', '.join(desconhecidos)}")
+    ver = secao(corpo, "Verification")
+    fuzz = re.search(r"^\s*[-*]?\s*Fuzz\s*:\s*(.+)$", ver or "", re.M | re.I)
+    if ver is None:
+        erros.append("falta `## Verification`")
+    elif not fuzz:
+        erros.append("falta a linha `Fuzz:` no `## Verification` (`Fuzz: <n> achados` ou `Fuzz: não se aplica (<motivo>)`)")
+    if classe:
+        rotulo = next((l.split(":", 1)[1] for l in labels if l.startswith("risco:")), None)
+        if rotulo is None:
+            erros.append(f"falta a label `risco:` (o script diz {classe['risco']})")
+        elif classe["risco"] == "alto" and rotulo != "alto":
+            erros.append(f"label `risco:{rotulo}`, mas o script diz alto: {'; '.join(classe['motivos'][:3])}")
+        if fuzz and classe["fuzz"] == "sim" and not re.match(r"\d+", fuzz.group(1).strip()):
+            erros.append("o fuzz é preciso nesta mudança (toca tela ou API): rode e escreva `Fuzz: <n> achados`")
+    return erros
+
+
+def main() -> int:
+    a = sys.argv[1:]
+    opc = {k: a[a.index(k) + 1] for k in ("--corpo-arquivo", "--labels", "--projeto", "--base") if k in a}
+    pos = [x for i, x in enumerate(a) if not x.startswith("--") and (i == 0 or a[i - 1] not in opc)]
+    if "--corpo-arquivo" in opc:
+        corpo = Path(opc["--corpo-arquivo"]).read_text()
+        labels = [l for l in opc.get("--labels", "").split(",") if l]
+    elif len(pos) == 2:
+        r = subprocess.run(["gh", "pr", "view", pos[1], "-R", pos[0], "--json", "body,labels"],
+                           capture_output=True, text=True)
+        if r.returncode:
+            raise SystemExit(f"FALHOU gh pr view: {r.stderr.strip()}")
+        d = json.loads(r.stdout)
+        corpo, labels = d["body"] or "", [l["name"] for l in d["labels"]]
+    else:
+        print(__doc__)
+        return 2
+    classe = None
+    if "--projeto" in opc:
+        r = subprocess.run([sys.executable, str(Path(__file__).with_name("classificar-risco")),
+                            opc["--projeto"], "--base", opc.get("--base", "origin/dev"), "--json"],
+                           capture_output=True, text=True)
+        if r.returncode:
+            raise SystemExit(f"FALHOU classificar-risco: {r.stderr.strip() or r.stdout.strip()}")
+        classe = json.loads(r.stdout)
+    erros = checar(corpo, labels, classe)
+    if erros:
+        print("O PR não segue o método da cozinha:")
+        for e in erros:
+            print(f"  - {e}")
+        print("Formato: agentes/dev.md, passo 5.")
+        return 1
+    print("ok: objetivo, princípios, verificação" + (f", risco {classe['risco']} e fuzz {classe['fuzz']}" if classe else ""))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
