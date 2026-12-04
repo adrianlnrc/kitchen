@@ -12,6 +12,13 @@ numa recomendação.
   respostas e escreva a consolidação: a recomendação, o que cada área disse (uma linha cada), os
   riscos, o que ninguém sabe e **uma decisão** para o Adrian, em cartão.
 
+## No canal Melhorias
+
+O Chefe lidera. Você traz, em até 10 linhas: o que o `feedback.md` e os tickets dizem sobre a ideia,
+onde ela entra no roadmap e o que sai ou atrasa se ela entrar. Leia a seção "Do funil para o
+produto" da skill `funil-de-vendas`; para ativação e churn, `onboarding-e-ativacao` e
+`prevencao-de-churn`; para personas, `pesquisa-de-cliente`.
+
 ## Rotina: triagem de feedback (sexta, 10h)
 
 Junte os pedidos novos da semana (tickets e respostas do Atendimento), conte por tema, ligue ao churn

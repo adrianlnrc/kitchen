@@ -2,9 +2,13 @@
 """Gera o .zip que cria um time de agentes à parte da brigada no OpenBot (Server settings → Import).
 
 Uso:
-    cli/gerar-importacao-time <time> [saida.zip]   (padrão: ~/Downloads/openbot-time-<time>-<data>.zip)
+    cli/gerar-importacao-time <time> [saida.zip] [--so <chave>[,<chave>...]]
+    (padrão: ~/Downloads/openbot-time-<time>-<data>.zip)
 
-Lê times/<time>/time.json. Como na brigada, as instruções não são copiadas: a descrição manda o
+--so gera só esses agentes e os canais que eles lideram, para acrescentar a um time já importado sem
+duplicar os outros. Os membros que já existem no OpenBot são listados para pôr no canal pelo app.
+
+Lê times/<time>/time.json (agentes e "canais", cada um com membros e líder). Como na brigada, as instruções não são copiadas: a descrição manda o
 agente ler /data/kitchen/times/<time>/README.md e <papel>.md, então o repositório é a única fonte e
 o pull automático do servidor atualiza o time. A rotina de cada agente só diz "siga a seção Rotina
 do seu arquivo". Formato: openbot-agent-import, versão 1 (veja cli/gerar-importacao).
@@ -31,7 +35,12 @@ CANAL = ("A fonte da verdade do time são os arquivos: antes de agir, leia {past
 
 
 def main() -> int:
-    a = sys.argv[1:]
+    a = [x for x in sys.argv[1:] if not x.startswith("--")]
+    so = None
+    if "--so" in sys.argv:
+        i = sys.argv.index("--so")
+        so = set(sys.argv[i + 1].split(","))
+        a = [x for x in a if x != sys.argv[i + 1]]
     if not a:
         print(__doc__)
         return 2
@@ -43,7 +52,12 @@ def main() -> int:
     pasta = f"{KITCHEN}/times/{nome}"
     fuso = spec["fuso"]
     agentes = []
+    if so and so - {x["key"] for x in spec["agentes"]}:
+        print(f"ERRO: --so com chave desconhecida: {sorted(so - {x['key'] for x in spec['agentes']})}")
+        return 2
     for ag in spec["agentes"]:
+        if so and ag["key"] not in so:
+            continue
         if not (base / f"{ag['papel']}.md").is_file():
             print(f"ERRO: falta times/{nome}/{ag['papel']}.md")
             return 2
@@ -58,22 +72,37 @@ def main() -> int:
         agentes.append({"key": ag["key"], "name": ag["name"], "title": ag["title"], "description": desc,
                         "avatar": None, "skills": [], "routines": rotinas,
                         "memories": spec["memorias"], "files": None})
-    c = spec["canal"]
-    canal = {"key": c["key"], "name": c["name"], "title": c["title"], "instructions": CANAL.format(pasta=pasta),
-             "members": [x["key"] for x in spec["agentes"]], "lead": c["lead"],
-             "routines": [{"name": r["name"], "instruction": r["instruction"],
-                           "active": r.get("active", True), "timezone": fuso,
-                           "schedule": r["schedule"]} for r in c.get("rotinas", [])],
-             "memories": spec["memorias"]}
-    assert len(canal["instructions"]) <= 2000
+    chaves = {x["key"] for x in spec["agentes"]}
+    canais = []
+    for c in spec.get("canais") or [spec["canal"]]:
+        membros = c.get("membros") or sorted(chaves)
+        fora = set(membros) - chaves
+        if fora or c["lead"] not in membros:
+            print(f"ERRO: canal {c['key']}: membros desconhecidos {sorted(fora)} ou líder fora do canal")
+            return 2
+        if so:
+            if c["lead"] not in so:
+                continue
+            ja = [m for m in membros if m not in so]
+            if ja:
+                print(f"canal {c['name']}: ponha pelo app os membros que já existem: {', '.join(ja)}")
+            membros = [m for m in membros if m in so]
+        canal = {"key": c["key"], "name": c["name"], "title": c["title"],
+                 "instructions": CANAL.format(pasta=pasta), "members": membros, "lead": c["lead"],
+                 "routines": [{"name": r["name"], "instruction": r["instruction"],
+                               "active": r.get("active", True), "timezone": fuso,
+                               "schedule": r["schedule"]} for r in c.get("rotinas", [])],
+                 "memories": spec["memorias"]}
+        assert len(canal["instructions"]) <= 2000
+        canais.append(canal)
     manifesto = {"format": "openbot-agent-import", "version": 1,
                  "source": {"app": "kitchen", "exportedAt": relogio.strftime("%Y-%m-%dT%H:%M:%SZ", relogio.gmtime())},
-                 "agents": agentes, "channels": [canal]}
+                 "agents": agentes, "channels": canais}
     parcial = saida.with_name("." + saida.name + ".part")
     with zipfile.ZipFile(parcial, "w", zipfile.ZIP_DEFLATED) as z:
         z.writestr("openbot-import.json", json.dumps(manifesto, ensure_ascii=False, indent=2))
     parcial.replace(saida)
-    print(f"gerado: {saida}  ({len(agentes)} agentes, 1 canal)")
+    print(f"gerado: {saida}  ({len(agentes)} agentes, {len(canais)} canal(is))")
     return 0
 
 

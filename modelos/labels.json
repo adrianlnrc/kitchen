@@ -32,7 +32,8 @@
       "cor": "c5def5",
       "valores": {
         "follow-up": "Problema antigo achado numa verificação, fora do escopo do pedido",
-        "reflect": "Proposta do reflect ou da melhoria semanal"
+        "reflect": "Proposta do reflect ou da melhoria semanal",
+        "startup": "Feature pedida pelo Chefe da startup, com o grilling fechado no canal Melhorias"
       }
     }
   },

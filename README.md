@@ -58,5 +58,5 @@ temporária.
 ## Base
 
 - [pstack](https://github.com/cursor/plugins/tree/main/pstack) (Lauren Tan): `poteto-mode`, verificação, `correct`, `reflect`.
-- [skills do Matt Pocock](https://github.com/mattpocock/skills): só o `grilling`, e só no Agente de contexto.
+- [skills do Matt Pocock](https://github.com/mattpocock/skills): só o `grilling`, e só no Agente de contexto e no Chefe do time de startup.
 - [OpenBot](https://github.com/nightly-labs/openbot): agentes persistentes, filas e navegador (runtime).

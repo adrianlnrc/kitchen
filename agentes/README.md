@@ -23,7 +23,7 @@ Claude Code puro, o prompt de um subagente (`Agent`). As regras comuns valem par
   abrem pela ferramenta Skill: só uma pessoa pode chamá-las. No OpenBot, leia uma vez por sessão
   `/data/.claude/plugins/marketplaces/cursor-plugins/pstack/docs/harness/claude-code.md` e depois
   `…/pstack/skills/<nome>/SKILL.md`, e siga. As outras skills (`verificar-entrega`, `desenho`;
-  `grilling` só no Contexto) abrem pela ferramenta Skill.
+  `grilling` só no Contexto e no Chefe do time de startup) abrem pela ferramenta Skill.
 - **Skill só muda por PR.** Não crie nem edite skill local no OpenBot (`openbot-skill-creator`, pasta do
   agente). Melhoria de skill do projeto vai em PR no repositório do projeto; da cozinha, no `kitchen`.
   Skill local fica fora do git, só um agente a vê e ninguém a revisa.

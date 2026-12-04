@@ -16,6 +16,9 @@ acabando; o pedido sai por WhatsApp para o fornecedor.
 | Básico | R$ 109/mês (era R$ 89 até ago/2026) | 1 unidade, estoque, lista de compras |
 | Pro | R$ 189/mês | até 3 unidades, pedidos por WhatsApp, relatório de desperdício |
 
+**Ativação:** o cliente fotografa a primeira nota e recebe o primeiro alerta de estoque em até 7
+dias de trial. Pedido por WhatsApp é só do Pro.
+
 Trial de 14 dias, sem cartão. Cobrança mensal no cartão ou boleto. Cancelamento a qualquer momento,
 sem multa; não há reembolso proporcional (termos, seção 6).
 
@@ -26,6 +29,14 @@ sem multa; não há reembolso proporcional (termos, seção 6).
 - **Alerta:** depois do reajuste do Básico (set/2026), o churn foi de ~4% para 6,8% (out) e 7,1% (nov),
   e o CAC dos anúncios passou de R$ 151 para R$ 353.
 - Indicação traz ~69 clientes novos por mês, sem custo direto.
+
+- Campanhas de out–nov em `growth/campanhas.csv`: canal, promessa do criativo, trials, ativação e
+  CAC de cada uma.
+
+## Repositório do produto
+
+Nenhum: a empresa é fictícia. Para testar o caminho até a cozinha, o Adrian põe aqui um repositório
+de teste com o topic `cozinha`, e o Chefe abre a issue nele.
 
 ## Time (pessoas fictícias)
 

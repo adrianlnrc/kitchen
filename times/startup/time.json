@@ -4,9 +4,17 @@
   "memorias": [
     "O dono é o Adrian. Respostas em português do Brasil, curtas, com número e fonte.",
     "A empresa do teste é a Comandinha, fictícia: SaaS de estoque e pedidos para restaurantes pequenos. Os dados estão em /data/kitchen/times/startup/empresa/.",
-    "O time recomenda; o Adrian decide e executa. Nenhum bot fala com cliente real, move dinheiro ou assina contrato."
+    "O time recomenda; o Adrian decide e executa. Nenhum bot fala com cliente real, move dinheiro ou assina contrato.",
+    "O Chefe lidera o canal Melhorias: ideias de feature do Adrian viram, depois do grilling guiado pelo Growth e do cartão aprovado, uma issue origem:startup no repositório do produto, e a cozinha constrói."
   ],
   "agentes": [
+    {
+      "key": "chefe",
+      "papel": "chefe",
+      "name": "Chefe",
+      "title": "Startup · Chefe",
+      "rotinas": []
+    },
     {
       "key": "growth",
       "papel": "growth",
@@ -87,21 +95,45 @@
       ]
     }
   ],
-  "canal": {
-    "key": "startup",
-    "name": "Startup",
-    "title": "Time de startup",
-    "lead": "produto",
-    "rotinas": [
-      {
-        "name": "Reunião de segunda",
-        "instruction": "Reunião semanal: cada área traz, em até 5 linhas, o que mudou desde a última segunda nos números dela e um risco. O Produto consolida e propõe no máximo 3 prioridades da semana para o Adrian aprovar.",
-        "schedule": {
-          "kind": "weekly",
-          "weekday": 1,
-          "time": "10:00"
+  "canais": [
+    {
+      "key": "startup",
+      "name": "Startup",
+      "title": "Time de startup",
+      "lead": "produto",
+      "rotinas": [
+        {
+          "name": "Reunião de segunda",
+          "instruction": "Reunião semanal: cada área traz, em até 5 linhas, o que mudou desde a última segunda nos números dela e um risco. O Produto consolida e propõe no máximo 3 prioridades da semana para o Adrian aprovar.",
+          "schedule": {
+            "kind": "weekly",
+            "weekday": 1,
+            "time": "10:00"
+          }
         }
-      }
-    ]
-  }
+      ],
+      "membros": [
+        "growth",
+        "produto",
+        "atendimento",
+        "juridico",
+        "financeiro"
+      ]
+    },
+    {
+      "key": "melhorias",
+      "name": "Melhorias",
+      "title": "Melhorias do produto",
+      "lead": "chefe",
+      "membros": [
+        "chefe",
+        "growth",
+        "produto",
+        "atendimento",
+        "financeiro",
+        "juridico"
+      ],
+      "rotinas": []
+    }
+  ]
 }

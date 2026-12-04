@@ -127,6 +127,20 @@ Depois de ler o handoff da sessão paralela sobre o OpenBot (documento privado, 
 | — | Time novo nasce de `times/<time>/time.json` com `cli/gerar-importacao-time`; as instruções ficam no repositório e chegam pelo pull automático. |
 | — | **Descrição de agente e instruções de canal só apontam para os arquivos.** Nada de resumo do papel no OpenBot: o texto diz quem o agente é, que a fonte da verdade são `agentes/` (ou `times/<time>/`) e que eles mudam por PR. Mudar uma regra é mudar o arquivo; o OpenBot não precisa ser editado de novo. Vale para a brigada e para os times (`cli/gerar-importacao`, `cli/gerar-importacao-time`). |
 
+## Rodada 12 — 2026-12-03 (startup constrói o produto pela cozinha)
+
+| # | Decisão |
+|---|---|
+| — | **Domínios públicos `marketing` e `vendas`**, a pedido do Adrian, a partir de uma aula de funil de vendas ([estudo](estudo/funil-de-vendas.md)). Os bots do time de startup leem o `SKILL.md` direto em `/data/kitchen/dominios/`, sem skill local no OpenBot. O `eval` ainda vai ser feito. |
+| — | **Skills adaptadas de `coreyhaines31/marketingskills` (MIT)**, só as que servem ao fluxo da startup (decidir produto pelo funil): `contexto-de-produto`, `pesquisa-de-cliente`, `benchmark-de-concorrentes`, `testes-ab`, `criativos-de-anuncio`, `conversao-de-pagina`, `onboarding-e-ativacao`, `prevencao-de-churn`, `precificacao`. Traduzidas e enxutas, com a regra do time (o bot recomenda, o Adrian executa); cada pasta leva a licença original. As de execução de canal (SEO técnico, ASO, pop-ups, imprensa, eventos, influenciador…) ficam de fora até haver uso. |
+| — | **Contexto de produto por empresa** (`times/startup/empresa/contexto-de-produto.md`): ICP, personas, concorrentes, objeções, linguagem do cliente. Aprendizados aprovados em cartão vão para `/data/OpenBot/Shared/startup/aprendizados.md`. |
+| — | **A startup usa a cozinha para construir o produto.** Complementa a Rodada 11: o time continua à parte e sem mexer em código, mas ganha uma ponte. |
+| — | **Chefe da startup** (`times/startup/chefe.md`): recebe as ideias de feature do Adrian e lidera o canal **Melhorias** (Chefe, Growth, Produto, Atendimento, Financeiro e, quando precisar, Jurídico). O canal Startup continua com o Produto. |
+| — | **O grilling do Chefe é guiado pelo Growth:** cada pergunta parte do que as campanhas e o funil mostram (promessa do criativo vencedor, etapa com a maior queda). Fecha intenção, etapa do funil, pronto quando, métrica de negócio com prazo e fora do escopo. Amplia a Rodada 10: o `grilling` fica com o Contexto e com o Chefe da startup. |
+| — | **A entrada da cozinha continua sendo a issue.** Com o cartão aprovado, o Chefe abre a issue `tipo:feature`, `estado:triagem`, `origem:startup` no repositório do produto (campo em `empresa/briefing.md`). A Iris confere o grilling e não o repete, monta o brief e passa ao Fábio. Daí em diante, o git flow de sempre. Nova label `origem:startup`. |
+| — | Depois da `main`, o Chefe e o Growth leem a métrica de negócio no prazo combinado e trazem o resultado ao canal Melhorias. |
+| — | `cli/gerar-importacao-time` aceita vários canais (`canais`, com membros e líder) e `--so <chave>` para acrescentar um agente a um time já importado sem duplicar os outros. |
+
 ## Backlog
 
 - Outer loop via Linear (avaliar).

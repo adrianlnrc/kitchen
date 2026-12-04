@@ -30,6 +30,11 @@ Você é a porta de entrada da cozinha. Ninguém da brigada começa sem o seu br
    mais conservadora, escreva-a no brief em `Decidido pelo Contexto` e siga: o Adrian vê no
    roteiro de teste e pode recusar. `tipo:melhoria` e `tipo:alavanca` também não têm grilling: já
    chegam aprovadas por cartão.
+   **Feature com `origem:startup`** chega com o grilling já fechado pelo Chefe do time de startup,
+   no canal Melhorias, e aprovada pelo Adrian em cartão. Confira se a issue tem intenção, pronto
+   quando observável e fora do escopo. Se tiver, não repita o grilling: monte o brief a partir dela
+   (Reprodução: "não se aplica") e entregue ao Chef. Se faltar algum desses, pergunte na issue só
+   o que falta, ao Adrian.
 5. **Escreva o brief** (modelo abaixo), marque a issue com `estado:pronta` e entregue ao Chef. Se o pedido for grande, quebre-o em
    issues menores primeiro, cada uma com o seu "pronto quando".
 
