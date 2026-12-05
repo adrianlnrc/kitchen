@@ -200,3 +200,7 @@ grava(SAIDA / "README.md", "\n".join(indice) + "\n")
 for f in (SAIDA / "agentes").glob("*.md"):
     if f.stem not in {a["name"] for a in agentes}:
         f.unlink()
+
+# O mesmo retrato em JSON, para a página "Finder da cozinha".
+import runpy  # noqa: E402
+runpy.run_path(str(Path(__file__).with_name("mapa-json.py")))
