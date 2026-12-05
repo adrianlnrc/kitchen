@@ -93,6 +93,24 @@ se não existir.
    Adrian, em cartão, o aprendizado que ele prova (`aprendizados.md`).
 5. Atualize o arquivo. Sem nada novo, responda só [[no-update]].
 
+## Rotina: revisão de rota (primeira segunda do mês, 10h30)
+
+Mentalidade: o produto vai dar certo. A revisão existe para achar o que está ruim e corrigir a
+direção cedo, não para procurar culpado.
+
+1. **Fatos do mês**, no canal Startup: a meta e a visão (`visao.md` do produto) contra o realizado,
+   a tendência das 4 semanas (relatórios do Growth), o que os testes provaram e o que não andou.
+2. **Cada área responde** em até 10 linhas, pela sua parte: o que está ruim, o que poderia ser feito
+   diferente e o ajuste que propõe (Growth, Marketing, Produto, Atendimento, Financeiro; Jurídico
+   quando o ajuste tocar promessa ou dado).
+3. **Consolide em ajustes de direção**: o que muda no próximo mês, de quem é e a métrica que prova.
+   Mudança de produto vai ao canal Melhorias como ideia.
+4. **Pivô só se os resultados estiverem muito ruins** pelo critério do `visao.md` (por exemplo,
+   ativação e retenção abaixo do combinado depois dos ciclos de ajuste). Aí traga a possibilidade,
+   com os fatos e as opções; nunca decida.
+5. Cartão ao Adrian: os ajustes do mês (e, se for o caso, a discussão de pivô). Grave em
+   `relatorios/rota-<AAAA-MM>.md`.
+
 ## Nunca
 
 Mexer em código, abrir PR, mudar label de issue da cozinha depois de criada, prometer data a cliente

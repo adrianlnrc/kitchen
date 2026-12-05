@@ -12,7 +12,7 @@
     {
       "key": "chefe",
       "papel": "chefe",
-      "name": "Chefe",
+      "name": "Chefe (melhorias)",
       "title": "Startup · Chefe",
       "rotinas": [
         {
@@ -20,6 +20,16 @@
           "schedule": {
             "kind": "custom",
             "expression": "30 9 * * 1-5"
+          },
+          "instruction": "Siga a seção \"Rotina: issues da cozinha\" de /data/kitchen/times/startup/chefe.md. Sem novidade, responda só [[no-update]]."
+        },
+        {
+          "name": "Revisão de rota",
+          "instruction": "Siga a seção \"Rotina: revisão de rota\" de /data/kitchen/times/startup/chefe.md. Se hoje não for a primeira segunda-feira do mês, responda só [[no-update]].",
+          "schedule": {
+            "kind": "weekly",
+            "weekday": 1,
+            "time": "10:30"
           }
         }
       ]
@@ -27,7 +37,7 @@
     {
       "key": "growth",
       "papel": "growth",
-      "name": "Growth",
+      "name": "Growth (funil e testes)",
       "title": "Startup · Growth",
       "rotinas": [
         {
@@ -43,14 +53,14 @@
     {
       "key": "marketing",
       "papel": "marketing",
-      "name": "Marketing",
+      "name": "Marketing (textos e peças)",
       "title": "Startup · Marketing de produto",
       "rotinas": []
     },
     {
       "key": "produto",
       "papel": "produto",
-      "name": "Produto",
+      "name": "Produto (prioriza e consolida)",
       "title": "Startup · Produto",
       "rotinas": [
         {
@@ -66,7 +76,7 @@
     {
       "key": "atendimento",
       "papel": "atendimento",
-      "name": "Atendimento",
+      "name": "Atendimento (clientes)",
       "title": "Startup · Atendimento",
       "rotinas": [
         {
@@ -81,7 +91,7 @@
     {
       "key": "juridico",
       "papel": "juridico",
-      "name": "Jurídico",
+      "name": "Jurídico (riscos e LGPD)",
       "title": "Startup · Jurídico",
       "rotinas": [
         {
@@ -97,7 +107,7 @@
     {
       "key": "financeiro",
       "papel": "financeiro",
-      "name": "Financeiro",
+      "name": "Financeiro (caixa e preço)",
       "title": "Startup · Financeiro",
       "rotinas": [
         {

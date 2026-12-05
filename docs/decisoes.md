@@ -222,8 +222,20 @@ Depois de ler o handoff da sessão paralela sobre o OpenBot (documento privado, 
 | — | **Quem configura é um bot** (`update_profile` com `backupModels`): o app só deixa mudar a reserva no computador que roda o agente. O `cli/conferir-ambiente` acusa agente sem reserva. |
 | — | Risco aceito: nos agentes em Claude, as duas reservas são da Antigravity; se ela cair junto, não há terceira saída. |
 
+## Rodada 21 — 2026-12-05 (nomes, volante e rota)
+
+| # | Decisão |
+|---|---|
+| — | **Nome do bot é `Apelido (o que faz)`**: Iris (triagem), Fábio (plano e entrega), Jax (código), Bigode (verificação), Chefe (melhorias), Growth (funil e testes), Marketing (textos e peças), Produto (prioriza e consolida), Atendimento (clientes), Jurídico (riscos e LGPD), Financeiro (caixa e preço), Editor (vídeo), Designer (visual), RH (contratação). As regras seguem o papel (descrição), não o nome. |
+| — | **A meta principal é MRR**, com valor e prazo no `visao.md` do produto (fora deste repositório). O primeiro produto é o SaaS de fidelidade real do Adrian, que vai ganhar um nome novo, e é nele que o PostHog entra primeiro. |
+| — | **Volante semanal (Growth, segunda 9h):** o que está dando certo e exatamente o quê, o que está ruim, até 3 ajustes com base nos dados e o resultado dos testes anteriores. |
+| — | **Revisão de rota mensal (Chefe, primeira segunda, 10h30, canal Startup):** fatos contra a meta e a visão, cada área diz o que está ruim e o que faria diferente, ajustes de direção. Pivô só como possibilidade, com fatos, se os resultados estiverem muito ruins pelo critério do `visao.md`; quem decide é o Adrian. Mentalidade: dar certo. |
+| — | **Números:** painel por script (o placar, igual para todos) e MCP do PostHog para investigar o porquê. |
+
 ## Backlog
 
+- **Painel semanal por script** sobre a API do PostHog (chave pessoal só leitura no servidor, fora do
+  container), depois de o PostHog entrar no primeiro produto.
 - Outer loop via Linear (avaliar).
 - Outer loop via WhatsApp e e-mail (Discord já entra como canal do grilling).
 - Bot de customer support, caso surja um produto.

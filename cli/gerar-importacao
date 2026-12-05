@@ -38,7 +38,7 @@ CANAL = (
 
 AGENTES = [
     {
-        "key": "contexto", "papel": "contexto", "name": "Contexto",
+        "key": "contexto", "papel": "contexto", "name": "Iris (triagem)",
         "title": "Agente de contexto (outer loop)",
         "routines": [{
             "name": "Varredura de issues",
@@ -51,15 +51,15 @@ AGENTES = [
         }],
     },
     {
-        "key": "chef", "papel": "chef", "name": "Chef",
+        "key": "chef", "papel": "chef", "name": "Fábio (plano e entrega)",
         "title": "Chef (inner loop)",
     },
     {
-        "key": "dev", "papel": "dev", "name": "Dev",
+        "key": "dev", "papel": "dev", "name": "Jax (código)",
         "title": "Dev (inner loop)",
     },
     {
-        "key": "verificador", "papel": "verificador", "name": "Verificador",
+        "key": "verificador", "papel": "verificador", "name": "Bigode (verificação)",
         "title": "Verificador (risco alto)",
     },
 ]

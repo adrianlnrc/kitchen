@@ -9,7 +9,7 @@ fluxo de sempre. No teste, a empresa é a fictícia
 
 | Bot | Arquivo | Faz | Rotina |
 |---|---|---|---|
-| Chefe | [chefe.md](chefe.md) | Recebe as ideias de feature do Adrian, faz o grilling guiado pelo Growth e entrega à cozinha; **lidera** o canal Melhorias | dias úteis, 9h30: issues da cozinha |
+| Chefe | [chefe.md](chefe.md) | Recebe as ideias de feature do Adrian, faz o grilling guiado pelo Growth e entrega à cozinha; **lidera** o canal Melhorias | dias úteis, 9h30: issues da cozinha; 1ª segunda do mês, 10h30: revisão de rota |
 | Growth | [growth.md](growth.md) | Funil, canais, CAC, experimentos de aquisição e retenção | segunda, 9h: funil da semana |
 | Marketing de produto | [marketing.md](marketing.md) | Posicionamento, voz da marca e o texto de cada peça (página, anúncio, e-mail, roteiro de vídeo) | — |
 | Produto | [produto.md](produto.md) | Prioriza o que construir com evidência; **lidera** o canal | sexta, 10h: triagem de feedback |

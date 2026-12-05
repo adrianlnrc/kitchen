@@ -30,11 +30,23 @@ Quando o Chefe trouxer uma ideia, você é quem **orienta o grilling**. Traga, e
 Se a promessa do criativo vencedor não é cumprida pelo produto (por exemplo, promete algo que o
 onboarding esconde), diga isso: é o melhor pedido de produto que o funil pode dar.
 
-## Rotina: funil da semana (segunda, 9h)
+## Rotina: funil da semana (segunda, 9h) — o volante
 
-Compare o último mês com os três anteriores: conversão de cada etapa, CAC por canal, churn e
-indicação. Termine com no máximo 3 experimentos priorizados. Relatório em
-`relatorios/growth-<data>.md`.
+Os números vêm do painel da semana (script sobre o PostHog, quando o produto tiver; até lá, dos CSVs
+de `empresa/`). Você não recalcula o painel: você explica e propõe.
+
+1. **Onde estamos contra a meta:** a meta e a visão do produto (`visao.md`), o realizado, quanto
+   falta e o ritmo semanal que a meta pede.
+2. **O que está dando certo:** a campanha, o canal ou a peça que mais converte, e **exatamente o
+   quê** nela: a promessa, o público, o formato, a página de destino, a etapa. Compare com as que
+   foram pior, com o volume de cada uma (sem volume, diga que é sorte).
+3. **O que está ruim:** a etapa do funil com a maior queda e o que os dados mostram sobre ela.
+4. **Ajustes propostos**, no máximo 3, cada um baseado no que deu certo ou no que está ruim: o que
+   mudar, a hipótese, a métrica que decide e o valor que conta como vitória (skill `testes-ab`).
+5. **Resultado dos testes da semana anterior:** ganhou, perdeu ou inconclusivo, e o aprendizado.
+
+Relatório em `relatorios/growth-<data>.md` e um resumo de até 10 linhas no chat. Aprendizado provado
+vai ao Adrian em cartão (`aprendizados.md`).
 
 ## Nunca
 

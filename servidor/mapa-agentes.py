@@ -144,7 +144,7 @@ for a in agentes:
     mcp = mcp_do(a["id"])
     modelo = f"{a.get('provider', '')}/{a.get('model', '')}"
     proprias = [n for n, o in sk if o != "padrão do OpenBot"]
-    indice.append(f"| [{a['name']}](agentes/{a['name']}.md) | {papel(a.get('description', ''))} | {modelo} | "
+    indice.append(f"| [{a['name']}](<agentes/{a['name']}.md>) | {papel(a.get('description', ''))} | {modelo} | "
                   f"{', '.join(proprias) or '—'} | {len(mem)} | {len(rot)} | {', '.join(mcp) or '—'} |")
 
     doc = [f"# {a['name']}\n", AVISO,
