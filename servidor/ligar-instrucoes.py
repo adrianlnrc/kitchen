@@ -107,7 +107,7 @@ def dominios_do_papel(time: str, papel: str) -> dict[str, Path]:
             continue
         quem = {sem_acento(re.sub(r"\(.*?\)", "", q)).strip()
                 for q in re.split(r"[,;]", cols[2])}
-        if papel not in quem and "todos" not in quem:
+        if papel not in quem and papel.replace("-", " ") not in quem and "todos" not in quem:
             continue
         origem = next((d / cols[1] / nome.group(1) for d in DOMINIOS
                        if (d / cols[1] / nome.group(1) / "SKILL.md").is_file()), None)

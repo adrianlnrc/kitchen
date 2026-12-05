@@ -232,6 +232,17 @@ Depois de ler o handoff da sessão paralela sobre o OpenBot (documento privado, 
 | — | **Revisão de rota mensal (Chefe, primeira segunda, 10h30, canal Startup):** fatos contra a meta e a visão, cada área diz o que está ruim e o que faria diferente, ajustes de direção. Pivô só como possibilidade, com fatos, se os resultados estiverem muito ruins pelo critério do `visao.md`; quem decide é o Adrian. Mentalidade: dar certo. |
 | — | **Números:** painel por script (o placar, igual para todos) e MCP do PostHog para investigar o porquê. |
 
+## Rodada 22 — 2026-12-05 (criativos e Mesa de criativos)
+
+| # | Decisão |
+|---|---|
+| — | **O Editor vira "Editor (criativos)"** e continua no Estúdio, no Gemini (`gemini-4-hydrogen`, reservas `gemini-4-neon` e Claude Sonnet). Faz vídeo, imagem, carrossel, thumbnail e imagens da landing. |
+| — | **Fluxo do criativo:** Growth decide o teste e as variantes → Marketing escreve texto e roteiro e abre o pedido (é o dono da peça) → Editor produz → Adrian aprova na mesa e publica → Growth mede pelo `utm_content`. O Chefe não entra: ele leva features para a cozinha. |
+| — | **Imagem gerada por IA só para fundo, objeto e ilustração**; nunca pessoa, rosto ou depoimento. |
+| — | **Mesa de criativos:** página à parte em que o Adrian vê o post em cada lugar (feed, Reels, YouTube), a thumb com camadas, o animatic e o link do vídeo, ajusta e aprova. Os lugares e campos ficam num arquivo de configuração da página, fácil de mudar. |
+| — | **Sincronização da mesa pelo Drive:** o servidor empacota cada entrega (`servidor/mesa-criativos.py`, imagens reduzidas em base64) e o `drive.sh` sobe `Estudio/entregas`; a página grava a resposta e a thumb ajustada em `Estudio/aprovacoes`, que o `drive.sh` traz para o servidor e a rotina do Editor lê. |
+| — | **Figma fica de fora por ora:** o conector do Figma no OpenBot exige o app do Figma instalado no computador que roda os agentes, e o servidor é Linux sem tela. |
+
 ## Backlog
 
 - **Painel semanal por script** sobre a API do PostHog (chave pessoal só leitura no servidor, fora do

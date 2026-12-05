@@ -22,7 +22,8 @@ AVISO="$S/melhoria/drive.falhou"
 # Pastas ligadas: "baixa <Drive> <Shared>" traz para o servidor; "sobe <Shared> <Drive>" leva.
 pastas() {
   baixa Estudio/brutos          estudio/brutos           # o bruto que o Adrian grava
-  sobe  estudio/entregas        Estudio/entregas         # o vídeo pronto
+  sobe  estudio/entregas        Estudio/entregas         # os criativos prontos (com o mesa.txt)
+  baixa Estudio/aprovacoes      estudio/aprovacoes       # a resposta do Adrian na Mesa de criativos
   baixa Startup/para-o-time     startup/drive            # planilhas e documentos para o time ler
   sobe  startup/marketing/rascunhos Startup/rascunhos    # rascunhos do Marketing, para ler no celular
   sobe  mapa                    Mapa                     # o que cada agente carrega (mapa-agentes.py)
@@ -98,6 +99,7 @@ esac
 mkdir -p "$HOME/.cache"; exec 9>"$HOME/.cache/drive-sync.lock"
 flock -n 9 || exit 0
 docker exec -u openbot openbot python3 /data/kitchen/servidor/mapa-agentes.py || FALHOU+=(mapa)
+docker exec -u openbot openbot python3 /data/kitchen/servidor/mesa-criativos.py || FALHOU+=(mesa)
 pastas
 if (( ${#FALHOU[@]} )); then
   mkdir -p "$(dirname "$AVISO")"

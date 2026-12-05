@@ -3,15 +3,15 @@
   "fuso": "America/Sao_Paulo",
   "memorias": [
     "O dono é o Adrian. Respostas em português do Brasil, curtas.",
-    "O estúdio edita vídeo e entrega o arquivo; quem publica é o Adrian. O bruto em /data/OpenBot/Shared/estudio/brutos/ nunca é alterado.",
+    "O estúdio produz os criativos (vídeo, imagem, carrossel, thumbnail) e entrega na Mesa de criativos; quem publica é o Adrian. O bruto em /data/OpenBot/Shared/estudio/brutos/ nunca é alterado.",
     "Nada sai do servidor sem cartão aprovado: transcrição e render são locais (Parakeet, HyperFrames)."
   ],
   "agentes": [
     {
       "key": "editor",
       "papel": "editor-de-video",
-      "name": "Editor (vídeo)",
-      "title": "Estúdio · Editor de vídeo",
+      "name": "Editor (criativos)",
+      "title": "Estúdio · Criativos",
       "rotinas": [
         {
           "name": "Pedidos novos",

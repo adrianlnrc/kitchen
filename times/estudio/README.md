@@ -1,13 +1,15 @@
 # Estúdio
 
-Um time à parte da brigada para editar vídeo. Por enquanto tem um bot, o
-**Editor de vídeo** ([editor-de-video.md](editor-de-video.md)): ele recebe o bruto que o Adrian
-gravou, propõe o plano de edição, corta, legenda, monta e entrega o arquivo pronto. Quem publica é o
-Adrian. O estúdio não mexe em código nem fala com cliente.
+Um time à parte da brigada que produz os criativos da startup: vídeo, imagem, carrossel, thumbnail
+e imagens da landing. Por enquanto tem um bot, o **Editor (criativos)**
+([editor-de-video.md](editor-de-video.md)), no Gemini. Ele recebe o pedido (texto e variantes do
+Marketing e do Growth) ou o bruto que o Adrian gravou, produz e entrega na **Mesa de criativos**,
+onde o Adrian vê como fica em cada lugar, ajusta e aprova. Quem publica é o Adrian. O estúdio não
+mexe em código nem fala com cliente.
 
 | Bot | Arquivo | Faz | Rotina |
 |---|---|---|---|
-| Editor de vídeo | [editor-de-video.md](editor-de-video.md) | Corte, legenda, texto na tela, trilha e entrega conferida | dias úteis, de hora em hora: pedidos novos |
+| Editor (criativos) | [editor-de-video.md](editor-de-video.md) | Vídeo, imagem, carrossel e thumbnail, entregues na mesa | dias úteis, de hora em hora: respostas da mesa e pedidos novos |
 
 ## De onde vêm os pedidos
 
@@ -28,7 +30,8 @@ Tudo em `/data/OpenBot/Shared/estudio/`:
 | `brutos/` | O material gravado. **Nunca é alterado nem apagado** | Adrian (pelo Drive) |
 | `pedidos/` | Pedidos com roteiro | Marketing, Adrian |
 | `projetos/<AAAA-MM-DD>-<tema>/` | O trabalho de cada vídeo: plano, cortes, transcrição, projeto HyperFrames | Editor |
-| `entregas/` | O vídeo pronto e a nota de entrega | Editor |
+| `entregas/<id>/` | Cada criativo pronto, no contrato da mesa (`post.json`, thumb, quadros, vídeo, nota) | Editor |
+| `aprovacoes/` | A resposta do Adrian na Mesa de criativos (`<id>.json` e a thumb ajustada) | Adrian, pela mesa |
 | `referencias/` | Vídeos baixados para estudar estilo. Nunca entram numa entrega | Editor |
 
 ## Ferramentas
@@ -44,6 +47,13 @@ Instaladas no servidor por `servidor/ferramentas.sh`, em `/data/.local/bin`:
 - **yt-dlp:** só para baixar uma referência para estudo, em `referencias/`.
 
 Por que HyperFrames e não Remotion: está na Rodada 13 de `docs/decisoes.md`.
+
+## Conhecimento de área
+
+| Skill | Domínio | Quem usa |
+|---|---|---|
+| `criativos-de-anuncio` | marketing | Editor de vídeo |
+| `contexto-de-produto` | marketing | Editor de vídeo |
 
 ## Regras de todos
 
