@@ -1,0 +1,35 @@
+{
+  "time": "loja",
+  "fuso": "America/Sao_Paulo",
+  "memorias": [
+    "O dono do time é o Adrian. Respostas em português do Brasil, curtas, com número e fonte.",
+    "Os dados da loja ficam em /data/OpenBot/Shared/loja/, nunca no kitchen.",
+    "Sem cartão aprovado nada muda em loja nenhuma; senha, certificado, banco, termos e conta são sempre da pessoa."
+  ],
+  "agentes": [
+    {
+      "key": "vitrine",
+      "papel": "vitrine",
+      "name": "Vitrine (anúncios e canais)",
+      "title": "Loja · Vitrine",
+      "rotinas": [
+        {
+          "name": "Checagem do dia",
+          "schedule": { "kind": "custom", "expression": "0 9 * * *" },
+          "instruction": "Siga a seção \"Rotina: checagem do dia\" de /data/kitchen/times/loja/vitrine.md. Sem novidade, responda só [[no-update]]."
+        },
+        {
+          "name": "Melhorias",
+          "schedule": { "kind": "weekly", "weekday": 1, "time": "09:30" },
+          "instruction": "Siga a seção \"Rotina: melhorias\" de /data/kitchen/times/loja/vitrine.md."
+        },
+        {
+          "name": "Canais",
+          "schedule": { "kind": "weekly", "weekday": 4, "time": "10:00" },
+          "instruction": "Siga a seção \"Rotina: canais\" de /data/kitchen/times/loja/vitrine.md."
+        }
+      ]
+    }
+  ],
+  "canais": []
+}
