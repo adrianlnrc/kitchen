@@ -243,6 +243,14 @@ Depois de ler o handoff da sessão paralela sobre o OpenBot (documento privado, 
 | — | **Sincronização da mesa pelo Drive:** o servidor empacota cada entrega (`servidor/mesa-criativos.py`, imagens reduzidas em base64) e o `drive.sh` sobe `Estudio/entregas`; a página grava a resposta e a thumb ajustada em `Estudio/aprovacoes`, que o `drive.sh` traz para o servidor e a rotina do Editor lê. |
 | — | **Figma fica de fora por ora:** o conector do Figma no OpenBot exige o app do Figma instalado no computador que roda os agentes, e o servidor é Linux sem tela. |
 
+## Rodada 23 — 2026-12-07 (time de loja)
+
+| # | Decisão |
+|---|---|
+| — | **Time de loja à parte da brigada** (`times/loja/`), com um bot, a **Vitrine (anúncios e canais)**: anúncios em marketplaces, checagem diária, melhorias e canais novos de clientes. Os dados da loja ficam em `/data/OpenBot/Shared/loja/`, nunca neste repositório. |
+| — | **A Vitrine altera anúncios com cartão aprovado:** preço, estoque, título, foto, descrição, criar, pausar ou reativar anúncio, responder comprador e agendar post. Exceção, só para este time, à regra de que o bot recomenda e a pessoa executa (Rodadas 11 e 13). Um cartão vale para a mudança que ele descreve. |
+| — | **Continua só com a pessoa:** senha e código, certificado digital, banco e pagamento, dados fiscais da empresa, termos, criar conta, gasto com anúncio, emitir ou cancelar nota, apagar anúncio e CAPTCHA. |
+
 ## Backlog
 
 - **Painel semanal por script** sobre a API do PostHog (chave pessoal só leitura no servidor, fora do
