@@ -3,9 +3,10 @@
 Um time à parte da brigada que produz os criativos da startup: vídeo, imagem, carrossel, thumbnail
 e imagens da landing. Por enquanto tem um bot, o **Editor (criativos)**
 ([editor-de-video.md](editor-de-video.md)), no Gemini. Ele recebe o pedido (texto e variantes do
-Marketing e do Growth) ou o bruto que o Adrian gravou, produz e entrega na **Mesa de criativos**,
-onde o Adrian vê como fica em cada lugar, ajusta e aprova. Quem publica é o Adrian. O estúdio não
-mexe em código nem fala com cliente.
+Marketing e do Growth, ou da Vitrine da loja) ou o bruto que o Adrian gravou, produz e entrega na
+**Mesa de criativos**, onde o Adrian vê como fica em cada lugar, ajusta e aprova. Quem publica é o
+Adrian, menos os vídeos da loja: aprovados na Mesa, a Vitrine posta no TikTok (Rodada 24). O estúdio
+não mexe em código nem fala com cliente.
 
 | Bot | Arquivo | Faz | Rotina |
 |---|---|---|---|
@@ -16,6 +17,8 @@ mexe em código nem fala com cliente.
 - **Adrian**, no chat do Editor: "edita o bruto X para Reels".
 - **Marketing de produto** do time de startup: grava o roteiro e o pedido em
   `/data/OpenBot/Shared/estudio/pedidos/<AAAA-MM-DD>-<tema>.md` (`times/startup/marketing.md`).
+- **Vitrine**, do time de loja (repositório privado `kitchen-loja`): vídeos de venda para o TikTok,
+  em `pedidos/<AAAA-MM-DD>-loja-<produto>.md`, com `origem: loja`, o SKU e as fotos reais a usar.
 - **Drive:** o bruto que o Adrian põe em `Cozinha/Estudio/brutos` aparece em `estudio/brutos/`, e o
   que o Editor grava em `estudio/entregas/` volta para o Drive (`servidor/drive.sh`).
 
@@ -28,7 +31,7 @@ Tudo em `/data/OpenBot/Shared/estudio/`:
 | `estilo.md` | O jeito de editar do Adrian (entrevista de configuração) | Editor, com o cartão aprovado |
 | `marca/` | Logo, fontes e cores | Adrian |
 | `brutos/` | O material gravado. **Nunca é alterado nem apagado** | Adrian (pelo Drive) |
-| `pedidos/` | Pedidos com roteiro | Marketing, Adrian |
+| `pedidos/` | Pedidos com roteiro | Marketing, Vitrine, Adrian |
 | `projetos/<AAAA-MM-DD>-<tema>/` | O trabalho de cada vídeo: plano, cortes, transcrição, projeto HyperFrames | Editor |
 | `entregas/<id>/` | Cada criativo pronto, no contrato da mesa (`post.json`, thumb, quadros, vídeo, nota) | Editor |
 | `aprovacoes/` | A resposta do Adrian na Mesa de criativos (`<id>.json` e a thumb ajustada) | Adrian, pela mesa |
@@ -58,7 +61,8 @@ Por que HyperFrames e não Remotion: está na Rodada 13 de `docs/decisoes.md`.
 ## Regras de todos
 
 - Responda em português do Brasil, curto.
-- **Você entrega; o Adrian publica.** Nenhum bot posta, publica, agenda ou manda vídeo para fora.
+- **Você entrega; o Adrian publica.** Nenhum bot do estúdio posta, publica, agenda ou manda vídeo para
+  fora. A única exceção é da Vitrine, fora do estúdio: o vídeo da loja aprovado na Mesa (Rodada 24).
 - O bruto é sagrado: trabalhe sempre numa cópia dentro de `projetos/`.
 - Nada sai do servidor sem cartão: nada de transcrição, voz, avatar ou render na nuvem (HeyGen ou
   outro serviço pago, incluindo `auto run` e `cloud render`). A telemetria do HyperFrames está

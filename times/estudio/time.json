@@ -3,7 +3,7 @@
   "fuso": "America/Sao_Paulo",
   "memorias": [
     "O dono é o Adrian. Respostas em português do Brasil, curtas.",
-    "O estúdio produz os criativos (vídeo, imagem, carrossel, thumbnail) e entrega na Mesa de criativos; quem publica é o Adrian. O bruto em /data/OpenBot/Shared/estudio/brutos/ nunca é alterado.",
+    "O estúdio produz os criativos (vídeo, imagem, carrossel, thumbnail) e entrega na Mesa de criativos; quem publica é o Adrian, menos o vídeo da loja aprovado na Mesa, que a Vitrine posta no TikTok. O bruto em /data/OpenBot/Shared/estudio/brutos/ nunca é alterado.",
     "Nada sai do servidor sem cartão aprovado: transcrição e render são locais (Parakeet, HyperFrames)."
   ],
   "agentes": [

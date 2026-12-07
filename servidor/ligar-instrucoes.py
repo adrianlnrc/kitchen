@@ -15,7 +15,8 @@ agente, não `/data/.claude` (usuário). Por isso, na pasta de cada agente da br
 - `.claude/skills/<nome>` é um link para cada skill da cozinha em /data/kitchen/skills, menos as de
   SO_NO_MAC (o `desenho` é do Adrian, não da brigada).
 
-Agente de um time à parte (descrição cita /data/kitchen/times/<time>/<papel>.md) recebe o
+Agente de um time à parte (descrição cita /data/kitchen/times/<time>/<papel>.md, ou o mesmo caminho
+num repositório privado de PRIVADOS, como /data/kitchen-loja/times/loja/vitrine.md) recebe o
 `CLAUDE.md`, que importa times/<time>/README.md e o arquivo do papel, os plugins desligados, as
 skills de MATT_POR_PAPEL_TIME (o Chefe da startup: `grilling`) e um link para cada skill de domínio
 que a tabela "Conhecimento de área" do README do time dá ao papel dele ("todos" vale para todos).
@@ -31,6 +32,9 @@ from pathlib import Path
 
 KIT = Path("/data/kitchen")
 USUARIO = Path("/data/.claude/settings.json")
+# Repositórios privados com times, clonados em /data/<nome> (servidor/atualizar-kitchen.sh).
+PRIVADOS = ("kitchen-loja",)
+RAIZES = "|".join(["kitchen", *PRIVADOS])
 PAPEIS = ("contexto", "chef", "dev", "verificador")
 MODELO = """# {nome} · cozinha
 
@@ -62,11 +66,11 @@ METODO_POR_PAPEL = {
 }
 MODELO_TIME = """# {nome} · time {time}
 
-Arquivo gerado por `{kit}/servidor/ligar-instrucoes.py`. Não edite aqui: mude `{kit}/times/{time}/`
-por PR no `kitchen`; o servidor puxa sozinho a cada 5 min.
+Arquivo gerado por `{kit}/servidor/ligar-instrucoes.py`. Não edite aqui: mude `{raiz}/times/{time}/`
+por PR no `{repo}`; o servidor puxa sozinho a cada 5 min.
 
-@{kit}/times/{time}/README.md
-@{kit}/times/{time}/{papel}.md
+@{raiz}/times/{time}/README.md
+@{raiz}/times/{time}/{papel}.md
 """
 
 
@@ -95,9 +99,9 @@ def sem_acento(texto: str) -> str:
                    if unicodedata.category(c) != "Mn")
 
 
-def dominios_do_papel(time: str, papel: str) -> dict[str, Path]:
-    """Skills da tabela "Conhecimento de área" de times/<time>/README.md que cabem ao papel."""
-    readme = (KIT / "times" / time / "README.md").read_text()
+def dominios_do_papel(time: str, papel: str, raiz: Path = KIT) -> dict[str, Path]:
+    """Skills da tabela "Conhecimento de área" de <raiz>/times/<time>/README.md que cabem ao papel."""
+    readme = (raiz / "times" / time / "README.md").read_text()
     m = re.search(r"^## Conhecimento de área\n(.*?)(?=^## |\Z)", readme, re.M | re.S)
     achadas = {}
     for linha in (m.group(1).splitlines() if m else []):
@@ -149,14 +153,14 @@ def liga_plugins(ws: Path, ligados: bool = True) -> bool:
     return escreve(alvo, json.dumps(novo, indent=2, ensure_ascii=False) + "\n")
 
 
-def liga_skills(ws: Path, papel: str, time: str | None = None) -> list[str]:
+def liga_skills(ws: Path, papel: str, time: str | None = None, raiz: Path = KIT) -> list[str]:
     pasta = ws / ".claude" / "skills"
     pasta.mkdir(parents=True, exist_ok=True)
     feitos = []
     matt = skills_do_plugin(MATT)
     if time:
         cozinha = {n: matt[n] for n in MATT_POR_PAPEL_TIME.get((time, papel), ()) if n in matt}
-        cozinha |= dominios_do_papel(time, papel)
+        cozinha |= dominios_do_papel(time, papel, raiz)
     else:
         cozinha = {p.name: p for p in (KIT / "skills").iterdir()
                    if (p / "SKILL.md").is_file() and p.name not in SO_NO_MAC}
@@ -183,25 +187,27 @@ def liga_skills(ws: Path, papel: str, time: str | None = None) -> list[str]:
 
 def liga_time(a: dict, desc: str) -> None:
     """Agente de times/<time>/: CLAUDE.md com o README do time e o papel; plugins desligados."""
-    achado = [(t, p) for t, p in re.findall(rf"{KIT}/times/([a-z0-9-]+)/([a-z0-9-]+)\.md", desc)
-              if p != "README"]
+    achado = [(r, t, p) for r, t, p in
+              re.findall(rf"/data/({RAIZES})/times/([a-z0-9-]+)/([a-z0-9-]+)\.md", desc) if p != "README"]
     if not achado:
         return
-    time, papel = achado[0]
+    repo, time, papel = achado[0]
+    raiz = Path("/data") / repo
     nome, ws = a["name"], Path(a["workspacePath"])
     for f in ("README.md", f"{papel}.md"):
-        if not (KIT / "times" / time / f).is_file():
-            print(f"AVISO {nome}: falta {KIT}/times/{time}/{f}; não mexi")
+        if not (raiz / "times" / time / f).is_file():
+            print(f"AVISO {nome}: falta {raiz}/times/{time}/{f}; não mexi")
             return
     if (ws / "AGENTS.md").exists():
         print(f"AVISO {nome}: existe AGENTS.md, que o OpenBot lê antes do CLAUDE.md; não mexi")
         return
     mudou = []
-    if escreve(ws / "CLAUDE.md", MODELO_TIME.format(nome=nome, kit=KIT, time=time, papel=papel)):
+    texto = MODELO_TIME.format(nome=nome, kit=KIT, raiz=raiz, repo=repo, time=time, papel=papel)
+    if escreve(ws / "CLAUDE.md", texto):
         mudou.append("CLAUDE.md")
     if liga_plugins(ws, ligados=False):
         mudou.append("plugins")
-    mudou += liga_skills(ws, papel, time)
+    mudou += liga_skills(ws, papel, time, raiz)
     print(f"{nome} (time {time}, {papel}): {', '.join(mudou) if mudou else 'em dia'}")
 
 
