@@ -51,7 +51,7 @@ for (j,) in db.execute("select agent_json from projection_agents"):
     a = json.loads(j); nomes[a["id"]] = a["name"]
 for (j,) in db.execute("select agent_json from projection_agents"):
     a = json.loads(j); ws = Path(a["workspacePath"]); d = a.get("description", "")
-    m = re.search(r"/data/kitchen/(agentes|times/[a-z0-9-]+)/([a-z0-9-]+)\.md", d)
+    m = re.search(r"/data/kitchen(?:-[a-z]+)?/(agentes|times/[a-z0-9-]+)/([a-z0-9-]+)\.md", d)
     time = "Cozinha" if m and m.group(1) == "agentes" else (m.group(1)[6:].capitalize() if m else "Avulso")
     sk = {}
     for base in (ws / ".claude" / "skills", ws / ".agents" / "skills"):

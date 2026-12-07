@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Fase 2: mantém /data/kitchen e /data/kitchen-dominios (as cópias dentro do container) iguais ao
-# GitHub. Rode no desktop, sem sudo (usuário no grupo docker), de dentro da pasta servidor/ do
+# Fase 2: mantém /data/kitchen, /data/kitchen-dominios e /data/kitchen-loja (as cópias dentro do
+# container) iguais ao GitHub. Rode no desktop, sem sudo (usuário no grupo docker), de dentro da pasta servidor/ do
 # kitchen.
 #
 #   ./atualizar-kitchen.sh              atualiza agora
@@ -70,7 +70,12 @@ atualiza() {  # atualiza <pasta>; imprime "mudou" quando a cópia avançou
 
 k=$(atualiza "$K")
 atualiza /data/kitchen-dominios >/dev/null
-[[ -n "$k" ]] || exit 0
+# Repositório privado de um time (regras da loja): mudou, refaz os links das skills de domínio.
+l=$(atualiza /data/kitchen-loja)
+if [[ -z "$k" ]]; then
+  [[ -z "$l" ]] || no_container python3 "$K/servidor/ligar-instrucoes.py"
+  exit 0
+fi
 # Skill nova ou apagada na cozinha, regra nova ou agente novo: refaz os links e os CLAUDE.md.
 no_container env CLAUDE_SKILLS_DIR=/data/.claude/skills "$K/cli/instalar-cozinha" >/dev/null
 no_container python3 "$K/servidor/ligar-instrucoes.py"

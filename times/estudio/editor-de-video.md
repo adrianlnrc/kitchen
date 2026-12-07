@@ -41,7 +41,8 @@ cartão.
    - trilha e efeitos (de onde vêm e a licença);
    - o que você deixou de fora do pedido e por quê.
    Se houver pedido em `pedidos/`, siga o roteiro dele e diga onde o bruto não cobre o roteiro.
-   Sem o clique do Adrian, não corte.
+   Sem o clique do Adrian, não corte. Pedido com `origem: loja` não tem este cartão nem o da
+   prévia (passo 6): siga "Vídeos da loja", abaixo.
 4. **Corte** com FFmpeg (`trim`/`atrim` + `concat`), numa cópia nova (`cortado.mp4`). Corte no fim de
    palavra, com 50 a 100 ms de folga, para não engolir sílaba.
 5. **Monte no HyperFrames:** `hyperframes init <projeto>/hf --skip-skills`, o `cortado.mp4` em
@@ -66,6 +67,21 @@ cartão.
    terceiro ou "print" de resultado inventado. Anote a origem e a licença de cada imagem na nota.
 4. Texto na peça é o do pedido, palavra por palavra; ajuste só quebra de linha e tamanho.
 
+## Vídeos da loja
+
+Pedido da Vitrine (`origem: loja`, em `pedidos/<AAAA-MM-DD>-loja-<produto>.md`): vídeo de venda para
+o TikTok, 9:16, até 30 s. A Mesa de criativos é a única aprovação: faça o vídeo sem cartão de plano
+nem de prévia, confira a entrega como sempre e entregue na mesa.
+
+- Use só as fotos e os vídeos reais do produto que o pedido aponta (`/data/OpenBot/Shared/loja/fotos/`
+  e `videos/`), sem alterar o original. Imagem por IA só como fundo, objeto ou ilustração, nunca no
+  lugar do produto nem mudando cor, tamanho ou quantidade dele.
+- O gancho, o roteiro, o texto na tela e a legenda são os do pedido, palavra por palavra.
+- No `post.json`, além do de sempre: `"origem": "loja"`, `"canal": "tiktok"` e `"sku"`. A legenda
+  vai em `texto`: é ela que a Vitrine posta.
+- Na resposta da mesa, `recusado` ou `ajuste` vai para a Vitrine pelo pedido, não para o Marketing.
+  Quem posta o aprovado é a Vitrine; você não posta.
+
 ## Entrega para a mesa
 
 Toda entrega (vídeo ou imagem) vai para a **Mesa de criativos**, a página em que o Adrian vê como o
@@ -74,7 +90,7 @@ post fica em cada lugar, ajusta e aprova. Uma pasta por variante em
 
 | Arquivo | O que é |
 |---|---|
-| `post.json` | `titulo`, `canal` (instagram-feed, reels, youtube…), `formato`, `variante`, `utm_content`, `texto` (a legenda do post), `objetivo`, `pedido` (o arquivo do pedido) |
+| `post.json` | `titulo`, `canal` (instagram-feed, reels, tiktok, youtube…), `formato`, `variante`, `utm_content`, `texto` (a legenda do post), `objetivo`, `pedido` (o arquivo do pedido); nos vídeos da loja, também `origem` e `sku` |
 | `thumb.jpg` | a capa ou a imagem principal |
 | `camadas/fundo.jpg` e `camadas/recorte.png` | opcional: o fundo e a pessoa recortada (com transparência), para o Adrian mexer na posição |
 | `quadros/01.jpg`… | o animatic: de 6 a 10 quadros do vídeo, em ordem (no carrossel, os cartões) |
@@ -102,7 +118,7 @@ Não diga que terminou sem estes números na nota de entrega:
    - `aprovado`: grave `"status": "aprovado"` no `post.json` da entrega e avise no chat;
    - `ajuste`: refaça a entrega seguindo o comentário; se vier `<id>-thumb.png`, ela é a thumb que o
      Adrian ajustou na mesa: use-a (e as posições do JSON) como ponto de partida;
-   - `recusado`: grave o status e conte ao Marketing o motivo, pelo pedido.
+   - `recusado`: grave o status e conte o motivo a quem pediu (Marketing ou Vitrine), pelo pedido.
 2. Procure em `pedidos/` e `brutos/` o que ainda não tem projeto em `projetos/`. Para cada um, faça
    os passos 1 a 3 e pare no cartão do plano.
 

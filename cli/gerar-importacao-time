@@ -8,8 +8,10 @@ Uso:
 --so gera só esses agentes e os canais que eles lideram, para acrescentar a um time já importado sem
 duplicar os outros. Os membros que já existem no OpenBot são listados para pôr no canal pelo app.
 
-Lê times/<time>/time.json (agentes e "canais", cada um com membros e líder). Como na brigada, as instruções não são copiadas: a descrição manda o
-agente ler /data/kitchen/times/<time>/README.md e <papel>.md, então o repositório é a única fonte e
+Lê times/<time>/time.json (agentes e "canais", cada um com membros e líder) do kitchen ou, para um
+time privado, de um repositório irmão em PRIVADOS (../kitchen-loja). Como na brigada, as instruções não
+são copiadas: a descrição manda o agente ler /data/<repositório>/times/<time>/README.md e <papel>.md,
+então o repositório é a única fonte e
 o pull automático do servidor atualiza o time. A rotina de cada agente só diz "siga a seção Rotina
 do seu arquivo". Formato: openbot-agent-import, versão 1 (veja cli/gerar-importacao).
 """
@@ -22,7 +24,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _comum import RAIZ  # noqa: E402
 
-KITCHEN = "/data/kitchen"
+# Repositórios com times: o kitchen (público) e os privados clonados ao lado dele. No servidor, cada
+# um fica em /data/<nome> (servidor/atualizar-kitchen.sh).
+PRIVADOS = ("kitchen-loja",)
 # Descrição e instruções do canal só apontam para os arquivos: eles são a fonte da verdade e mudam
 # por PR, então nada precisa ser editado de novo no OpenBot.
 LEIA = ("Você é o {nome} do time {time}. A fonte da verdade do seu trabalho são os arquivos, não este "
@@ -45,11 +49,16 @@ def main() -> int:
         print(__doc__)
         return 2
     nome = a[0]
-    base = RAIZ / "times" / nome
+    fontes = [("kitchen", RAIZ)] + [(r, RAIZ.parent / r) for r in PRIVADOS]
+    achados = [(r, d / "times" / nome) for r, d in fontes if (d / "times" / nome / "time.json").is_file()]
+    if not achados:
+        print(f"ERRO: time {nome} não existe em times/ do kitchen nem de {', '.join(PRIVADOS)}")
+        return 2
+    repo, base = achados[0]
     spec = json.loads((base / "time.json").read_text(encoding="utf-8"))
     saida = Path(a[1]) if len(a) > 1 else \
         Path.home() / "Downloads" / f"openbot-time-{nome}-{relogio.strftime('%Y-%m-%d')}.zip"
-    pasta = f"{KITCHEN}/times/{nome}"
+    pasta = f"/data/{repo}/times/{nome}"
     fuso = spec["fuso"]
     agentes = []
     if so and so - {x["key"] for x in spec["agentes"]}:

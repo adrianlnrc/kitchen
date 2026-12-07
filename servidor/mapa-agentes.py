@@ -104,7 +104,7 @@ def pastas(ws: Path) -> list[str]:
 
 
 def papel(desc: str) -> str:
-    m = re.search(r"/data/kitchen/(agentes|times/[a-z0-9-]+)/([a-z0-9-]+)\.md", desc)
+    m = re.search(r"/data/kitchen(?:-[a-z]+)?/(agentes|times/[a-z0-9-]+)/([a-z0-9-]+)\.md", desc)
     if not m:
         return "fora da cozinha"
     return f"brigada · {m.group(2)}" if m.group(1) == "agentes" else f"time {m.group(1)[6:]} · {m.group(2)}"

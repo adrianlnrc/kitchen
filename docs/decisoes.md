@@ -248,8 +248,17 @@ Depois de ler o handoff da sessão paralela sobre o OpenBot (documento privado, 
 | # | Decisão |
 |---|---|
 | — | **Time de loja à parte da brigada** (`times/loja/`), com um bot, a **Vitrine (anúncios e canais)**: anúncios em marketplaces, checagem diária, melhorias e canais novos de clientes. Os dados da loja ficam em `/data/OpenBot/Shared/loja/`, nunca neste repositório. |
-| — | **A Vitrine altera anúncios com cartão aprovado:** preço, estoque, título, foto, descrição, criar, pausar ou reativar anúncio, responder comprador e agendar post. Exceção, só para este time, à regra de que o bot recomenda e a pessoa executa (Rodadas 11 e 13). Um cartão vale para a mudança que ele descreve. |
+| — | **A Vitrine altera anúncios com cartão aprovado:** preço, estoque, título, foto, descrição, criar, pausar ou reativar anúncio, responder comprador e agendar post. Exceção, só para este time, à regra de que o bot recomenda e a pessoa executa (Rodada 11). Um cartão vale para a mudança que ele descreve. |
 | — | **Continua só com a pessoa:** senha e código, certificado digital, banco e pagamento, dados fiscais da empresa, termos, criar conta, gasto com anúncio, emitir ou cancelar nota, apagar anúncio e CAPTCHA. |
+
+## Rodada 24 — 2026-12-07 (loja pessoal e vídeos de venda)
+
+| # | Decisão |
+|---|---|
+| — | **O time de loja sai do `kitchen` para o repositório privado `kitchen-loja`**, porque cuida da loja pessoal do Adrian (Mercado Livre e TikTok Shop). O servidor o clona em `/data/kitchen-loja` e o atualiza com o `kitchen`; `gerar-importacao-time`, `ligar-instrucoes.py` e os mapas acham times nos dois. Os dados continuam em `/data/OpenBot/Shared/loja/`. |
+| — | **A Vitrine pede vídeos de venda ao Editor (criativos)** por `estudio/pedidos/`, com `origem: loja`. Para esses pedidos, a Mesa de criativos é a única aprovação: o Editor não manda cartão de plano nem de prévia. |
+| — | **Aprovou na Mesa, a Vitrine posta no TikTok** com o produto do TikTok Shop marcado, a legenda aprovada e a capa da Mesa, até 2 vídeos por dia, sem cartão novo. Exceção, só para vídeos da loja, à Rodada 13 (o Estúdio nunca publica) e ao cartão por post da Rodada 23. Impulsionar ou anunciar continua só com o Adrian. Outros canais (Reels, Shorts, Clips do Mercado Livre) ficam de fora por ora. |
+| — | A Rodada 23 citava as Rodadas 11 e 13 para a regra "o bot recomenda, a pessoa executa"; a regra é da 11. |
 
 ## Backlog
 

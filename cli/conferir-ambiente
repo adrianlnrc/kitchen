@@ -54,10 +54,13 @@ def main() -> int:
     for t in ("kitchen-pull", "drive-sync"):
         cod, _ = ssh(f"systemctl --user is-active {t}.timer")
         linha(cod == 0, f"timer {t} ligado", f"~/kitchen-servidor/{'atualizar-kitchen' if t == 'kitchen-pull' else 'drive'}.sh --instalar")
-    cod, local = ssh("docker exec openbot git -C /data/kitchen rev-parse HEAD")
-    cod2, remoto = roda(["gh", "api", "repos/adrianlnrc/kitchen/commits/main", "-q", ".sha"])
-    linha(cod == 0 and cod2 == 0 and local == remoto, "/data/kitchen igual à main do GitHub",
-          "espere 5 min (pull automático) ou rode systemctl --user start kitchen-pull.service")
+    for repo in ("kitchen", "kitchen-loja"):
+        cod, local = ssh(f"docker exec openbot git -C /data/{repo} rev-parse HEAD")
+        cod2, remoto = roda(["gh", "api", f"repos/adrianlnrc/{repo}/commits/main", "-q", ".sha"])
+        linha(cod == 0 and cod2 == 0 and local == remoto, f"/data/{repo} igual à main do GitHub",
+              "espere 5 min (pull automático) ou rode systemctl --user start kitchen-pull.service"
+              if repo == "kitchen" else
+              f"clone com a conta dos bots: docker exec -u openbot openbot gh repo clone adrianlnrc/{repo} /data/{repo}")
 
     cod, out = ssh("docker exec openbot cat /data/.config/OpenBot/openbot-skill-learning-v1.json")
     linha('"off"' in out, "Aprendizado de habilidades desligado",

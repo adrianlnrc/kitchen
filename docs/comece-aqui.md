@@ -13,7 +13,7 @@ COZINHA_SERVIDOR=<usuário@host> cli/conferir-ambiente
 |---|---|
 | **Onde eu trabalho?** | No GitHub (issues e PRs) e no app do OpenBot (canais e cartões de aprovação). Código você não escreve. |
 | **Qual é o meu ambiente?** | Um servidor na tailnet com o OpenBot em Docker. O kitchen fica em `/data/kitchen` e se atualiza sozinho a cada 5 min. |
-| **Quais bots eu tenho?** | A brigada (Iris, Fábio, Jax, Bigode), que constrói. Os times à parte (startup, estúdio), que recomendam e não mexem em código. |
+| **Quais bots eu tenho?** | A brigada (Iris, Fábio, Jax, Bigode), que constrói. Os times à parte, que não mexem em código: startup e estúdio, que recomendam e produzem; e a loja (Vitrine, no repositório privado `kitchen-loja`), que altera anúncios com cartão e posta no TikTok o vídeo aprovado na Mesa. |
 | **Quais são os canais?** | Issues do GitHub (bugs e pedidos, o buffer), canal Cozinha (a brigada), canal Startup (decisões), canal Melhorias (features e backlog) e caixa de entrada do Atendimento (relatos dos usuários). |
 | **O que eu decido?** | Cartões no app, a review que libera a `main` e o teste da prévia. O resto anda sozinho. |
 
